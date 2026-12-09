@@ -474,6 +474,7 @@ html[lang="en"] .hero-text { width: 100%; max-width: none; }
   height: 100%;
   object-fit: contain;
 }
+.project-visual > .focus-image-button { position: absolute; inset: 0; }
 .project-copy { min-width: 0; padding: 17px 24px 10px; }
 .project-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 5px; }
 .project-title-row h2 { margin: 0; color: var(--project-ink); font-size: min(1.65rem, var(--section-title-size)); }

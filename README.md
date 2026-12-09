@@ -344,6 +344,8 @@ The `.projects-section` appears between Research Identity and Experience on both
 
 Link only to the public SajiloDesk website, using `/en/` on the English homepage and `/ne/` on the Nepali homepage. Do not add its source repository or internal project details to the public portfolio.
 
+The SajiloDesk illustration contains a real QR code for `https://sajilodesk.com/`; the standalone vector is `assets/images/sajilodesk-qr.svg`. Preserve its white quiet zone and verify it scans after any visual change. The illustration can be enlarged using the site's shared image viewer.
+
 ### Research metrics
 
 Google Scholar numbers live in the homepage `.metrics-band` in both languages. Update the article count, citation count, h-index, and the date in `.metrics-note` together, using the latest verified CV or profile. These are dated figures, not a live feed. The current figures (9 December 2026) are 58 articles, 2,142 citations, and an h-index of 20.
