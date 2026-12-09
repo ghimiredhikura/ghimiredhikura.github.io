@@ -100,16 +100,7 @@ main { width: min(var(--max), calc(100% - var(--page-gutter) - var(--page-gutter
   box-shadow: 0 5px 20px rgba(18, 61, 66, .035);
 }
 .brand { gap: 11px; line-height: 1.12; color: var(--ink); white-space: nowrap; }
-.brand > span:last-child { display: grid; gap: 3px; font-size: .98rem; font-weight: 800; }
-.brand > span:last-child::after {
-  content: "Computer vision · AI research";
-  color: var(--muted);
-  font-size: var(--minimum-text-size);
-  font-weight: 800;
-  letter-spacing: normal;
-}
-html[lang="en"] .brand > span:last-child::after { font-size: calc(var(--minimum-text-size) - 2pt); }
-html[lang="ne"] .brand > span:last-child::after { content: "कम्प्युटर दृष्टि · कृत्रिम बुद्धिमत्ता"; }
+.brand > span:last-child { font-size: .98rem; font-weight: 800; }
 .brand-mark {
   width: 43px; height: 43px;
   flex: 0 0 43px;
@@ -256,10 +247,6 @@ html[lang="ne"] .brand > span:last-child::after { content: "कम्प्य�
   .quick-menu-top { width: 100%; }
 }
 
-@media (min-width: 901px) and (max-width: 1100px) {
-  .has-quick-menu .brand > span:last-child::after { display: none; }
-}
-
 /* Hero */
 .hero {
   min-height: 0;
@@ -291,7 +278,8 @@ html[lang="ne"] .brand > span:last-child::after { content: "कम्प्य�
 .eyebrow,
 .section-kicker,
 .writing-section-heading .section-kicker { font-size: var(--section-kicker-size); }
-html[lang="en"] .section-kicker { text-transform: uppercase; }
+html[lang="en"] .section-kicker,
+html[lang="en"] .hero .eyebrow { text-transform: uppercase; }
 .hero .eyebrow { margin-bottom: 15px; }
 .hero h1 { max-width: none; margin-bottom: 15px; font-size: calc(clamp(2.5rem, 4vw, 4.2rem) - 6pt); }
 html[lang="en"] .hero h1 { font-size: calc(clamp(2.5rem, 4vw, 4.2rem) - 12pt); }
@@ -1118,7 +1106,6 @@ html[lang="ne"] .pub-details[open] summary::before { content: "लुकाउ�
   .site-header { width: 100%; min-height: 66px; gap: 10px; padding: 9px 18px; }
   .site-nav { right: 18px; width: min(310px, calc(100vw - 36px)); }
   .brand > span:last-child { font-size: .88rem; white-space: normal; line-height: 1.35; }
-  .brand > span:last-child::after { display: none; }
   .brand-mark { width: 36px; height: 36px; flex-basis: 36px; }
   h1 { font-size: clamp(2.25rem, 10vw, 3.05rem); }
   h2 { font-size: 1.82rem; }
