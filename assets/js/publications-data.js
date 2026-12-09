@@ -24,6 +24,35 @@
 window.PUBLICATIONS = [
   {
     "topic": "edge-ai",
+    "venue": "Mathematics, 2026 · MDPI Journal",
+    "title": "Detail–Context Adaptive Structured Pruning Under Spatial Dependence for Multitemporal Landslide Segmentation",
+    "summary": "Introduces DCAP to make deep learning models for landslide mapping smaller and faster. It combines task-aware channel pruning with spatially separated evaluation of pre- and post-event satellite imagery, reducing computation by about 70% and parameters by about 89% in the evaluated configuration.",
+    "image": "assets/images/mathematics-14-04304-g001.webp",
+    "imageAlt": "Published DCAP framework: shared-gate learning, channel pruning, model recovery, and final landslide predictions",
+    "icon": "",
+    "links": [
+      { "label": "Paper", "url": "https://www.mdpi.com/2227-7390/14/23/4304", "type": "paper" },
+      { "label": "PDF", "url": "https://www.mdpi.com/2227-7390/14/23/4304/pdf", "type": "pdf" },
+      { "label": "GitHub", "url": "https://github.com/ghimiredhikura/DCAP", "type": "github" }
+    ],
+    "detailsHtml": "<dl><div><dt>Venue</dt><dd>Mathematics, 2026, 14(23), 4304. Published 23 November 2026. DOI: <a href=\"https://doi.org/10.3390/math14234304\" target=\"_blank\" rel=\"noopener\">10.3390/math14234304</a>.</dd></div><div><dt>Authors</dt><dd class=\"author-list\"><strong>Deepak Ghimire<sup>1</sup></strong>, Byoungjun Kim<sup>1</sup>, Seong-heum Kim<sup>2,*</sup>, Sunghwan Jeong<sup>1</sup></dd></div><div><dt>Affiliations</dt><dd><ol class=\"affiliation-list\"><li>AI Application Research Center, Korea Electronics Technology Institute, Jeonju 54853, Republic of Korea</li><li>Department of Intelligent Semiconductors, Soongsil University, Seoul 06978, Republic of Korea</li></ol><span class=\"corresponding-note\">* Corresponding author: Seong-heum Kim.</span></dd></div><div><dt>Evaluation</dt><dd>Test Dice was 0.4791 versus 0.4760 for the dense model; average precision decreased slightly. Results are specific to the evaluated dataset; transfer to independent landslide events remains unestablished.</dd></div><div><dt>Figure</dt><dd>Original Figure 1 from Ghimire et al. (2026), <a href=\"https://www.mdpi.com/2227-7390/14/23/4304\" target=\"_blank\" rel=\"noopener\">Mathematics</a>. <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>.</dd></div></dl>"
+  },
+  {
+    "topic": "health",
+    "venue": "Scientific Reports, 2026 · Published online",
+    "title": "CDAI and DAS28-CRP agreement in rheumatoid arthritis: a tertiary-care cross-sectional study with exploratory machine learning",
+    "summary": "Compares two measures of rheumatoid arthritis activity in 139 patients in Nepal, alongside exploratory machine learning. The findings inform assessment where laboratory testing is limited; the machine-learning analyses are preliminary and require external validation.",
+    "image": "assets/images/s41598-026-79823-1-fig1.webp",
+    "imageAlt": "Published study workflow for patient selection, CDAI and DAS28-CRP agreement, statistical validation, and exploratory machine learning",
+    "icon": "",
+    "links": [
+      { "label": "Paper", "url": "https://www.nature.com/articles/s41598-026-79823-1", "type": "paper" },
+      { "label": "PDF", "url": "https://www.nature.com/articles/s41598-026-79823-1_reference.pdf", "type": "pdf" }
+    ],
+    "detailsHtml": "<dl><div><dt>Venue</dt><dd>Scientific Reports, published online 20 November 2026 (Article in Press). DOI: <a href=\"https://doi.org/10.1038/s41598-026-79823-1\" target=\"_blank\" rel=\"noopener\">10.1038/s41598-026-79823-1</a>.</dd></div><div><dt>Authors</dt><dd class=\"author-list\">Santosh Ghimire<sup>1,2</sup>, Buddhi Paudyal<sup>1</sup>, <strong>Deepak Ghimire<sup>3</sup></strong>, Lucky Sharma<sup>1</sup>, Kanshiram B. K.<sup>4</sup>, Md Abdus Samad<sup>5,*</sup>, A. S. M. Sanwar Hosen<sup>6,*</sup></dd></div><div><dt>Affiliations</dt><dd><ol class=\"affiliation-list\"><li>Department of Internal Medicine, Patan Academy of Health Sciences, Lalitpur, Nepal</li><li>Department of Internal Medicine, Tinau International Hospital Pvt. Ltd., Butwal, Nepal</li><li>IT Application Research Center, Korea Electronics Technology Institute, Jeonju 54853, Republic of Korea</li><li>Department of Internal Medicine, Maharajgunj Medical Campus, Kathmandu, Nepal</li><li>Department of Information and Communication Engineering, Yeungnam University, Gyeongsan 38541, Republic of Korea</li><li>Department of Artificial Intelligence and Big Data, Woosong University, Daejeon 34606, Republic of Korea</li></ol><span class=\"corresponding-note\">* Corresponding authors: Md Abdus Samad and A. S. M. Sanwar Hosen.</span></dd></div><div><dt>Study</dt><dd>A cross-sectional study of treated rheumatoid arthritis at Patan Hospital. Clinical score agreement is the primary analysis; machine-learning classification and regression are exploratory.</dd></div><div><dt>Figure</dt><dd>Figure 1 reproduced without changes from Santosh Ghimire et al. (2026), <a href=\"https://www.nature.com/articles/s41598-026-79823-1\" target=\"_blank\" rel=\"noopener\">Scientific Reports</a>, under <a href=\"https://creativecommons.org/licenses/by-nc-nd/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-NC-ND 4.0</a>.</dd></div></dl>"
+  },
+  {
+    "topic": "edge-ai",
     "venue": "Electronics, 2026 · MDPI Journal",
     "title": "GeoBASP: Geography-Aware Structured Pruning for Landslide-Scar Segmentation in the Nepal Himalaya",
     "summary": "Introduces GeoBASP, a geography-, boundary-, and scar-aware structured pruning method for compact landslide-scar segmentation in Nepal's Koshi Basin. Across ResNet-50 U-Net, ConvNeXt-V2-Tiny U-Net, and SegFormer-B2, moderate pruning reduced computation while retaining competitive segmentation accuracy under spatially separated validation.",
@@ -128,7 +157,7 @@ window.PUBLICATIONS = [
   {
     "topic": "edge-ai",
     "venue": "WACV 2026, Tucson, USA · IEEE/CVF Conference",
-    "title": "One-cycle Structured Pruning with Stability Driven Subnetwork Search",
+    "title": "One-Cycle Structured Pruning via Stability-Driven Subnetwork Search",
     "summary": "Introduces a one-cycle structured pruning strategy that searches for stable subnetworks while the model is being compressed. The goal is to make deep vision models lighter and more deployable without relying on a long, multi-stage pruning pipeline.",
     "image": "assets/images/ocspruner.webp",
     "imageAlt": "Graphical abstract for OCSPruner",

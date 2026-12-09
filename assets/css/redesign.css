@@ -405,6 +405,7 @@ html[lang="en"] .hero-text { width: 100%; max-width: none; }
 .metrics-band a:hover { background: var(--surface-hover); }
 .metrics-band strong { color: var(--night); font-size: calc(1.72rem - 2pt); font-weight: 850; letter-spacing: -.05em; white-space: nowrap; }
 .metrics-band span { font-size: var(--minimum-text-size); font-weight: 700; line-height: 1.3; }
+.metrics-note { margin: -24px 0 28px; color: var(--muted); font-size: var(--minimum-text-size); }
 .section-grid, .news-section, .projects-section, .timeline-section, .two-column, .profiles, .contact-section, .origin-band {
   margin-bottom: 39px;
 }
@@ -448,12 +449,13 @@ html[lang="en"] .hero-text { width: 100%; max-width: none; }
   --project-accent: #d43f22;
   --project-ink: #302a50;
   display: grid;
-  grid-template-columns: minmax(230px, .36fr) minmax(0, 1fr);
+  grid-template-columns: minmax(210px, .3fr) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(24px, 3vw, 40px);
-  padding: 20px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  gap: clamp(20px, 2.4vw, 32px);
+  padding: 16px 20px;
+  border: 1px solid #e4e2eb;
+  border-radius: 10px;
+  background: linear-gradient(110deg, #fcfaf8, #fff 48%, #f8f7fb);
 }
 .project-visual {
   width: 100%;
@@ -464,12 +466,16 @@ html[lang="en"] .hero-text { width: 100%; max-width: none; }
   background: #fcfbf9;
 }
 .project-copy { min-width: 0; }
-.project-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 5px; }
+.project-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 5px; }
 .project-title-row h2 { margin: 0; color: var(--project-ink); font-size: min(1.65rem, var(--section-title-size)); }
-.project-status { display: inline-flex; align-items: center; gap: 6px; color: #8b422e; font-size: var(--minimum-text-size); font-weight: 650; }
-.project-status::before { content: ""; width: 6px; height: 6px; flex: 0 0 6px; border-radius: 50%; background: var(--project-accent); }
-.project-copy .project-role { margin: 0 0 9px; color: var(--project-ink); font-size: var(--minimum-text-size); font-weight: 700; }
-.project-copy > p:not(.project-role) { margin: 0 0 12px; color: var(--muted); font-size: .95rem; line-height: 1.6; }
+.project-status { display: inline-flex; align-items: center; gap: 6px; color: #4d6c59; font-size: var(--minimum-text-size); font-weight: 650; }
+.project-status::before { content: ""; width: 6px; height: 6px; flex: 0 0 6px; border-radius: 50%; background: #598269; }
+.project-copy .project-role { margin: 0; color: var(--muted); font-size: var(--minimum-text-size); font-weight: 600; }
+.project-copy > p { margin: 0 0 12px; color: var(--muted); font-size: .95rem; line-height: 1.5; }
+.project-features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; }
+.project-features h3 { margin: 0 0 5px; color: var(--project-ink); font-size: var(--minimum-text-size); font-weight: 750; }
+.project-features p { margin: 0; color: var(--muted); font-size: var(--minimum-text-size); line-height: 1.5; }
+.project-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; margin-top: 8px; }
 .project-visit {
   display: inline-flex;
   align-items: center;
@@ -930,7 +936,8 @@ html[lang="ne"] .pub-details[open] summary::before { content: "लुकाउ�
   .metrics-band strong { font-size: calc(1.58rem - 2pt); }
   .metrics-band span { font-size: var(--minimum-text-size); }
   .section-grid, .news-section, .projects-section, .timeline-section, .credentials-section, .two-column, .profiles, .contact-section, .origin-band { margin-bottom: 30px; }
-  .project-feature { grid-template-columns: 1fr; gap: 18px; padding: 18px 0; }
+  .project-feature { grid-template-columns: 1fr; gap: 16px; padding: 16px; }
+  .project-features { grid-template-columns: 1fr; gap: 12px; }
   .focus-grid { grid-template-columns: 1fr; }
   .focus-card { min-height: 0; padding: 18px 20px; }
   .focus-card-image { width: 100%; height: auto; margin: 13px 0 0; padding: 0; }

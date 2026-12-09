@@ -1,6 +1,18 @@
 // Nepali copy for the same dated updates shown on the English homepage.
 window.NEWS = [
   {
+    date: "2026-11", tag: "journal", tagLabel: "प्रकाशित",
+    text: "भूउपग्रह तस्वीरबाट पहिरो छुट्याउने एआई मोडेल हलुका बनाउने DCAP अध्ययन MDPI Mathematics मा प्रकाशित भयो।",
+    url: "https://www.mdpi.com/2227-7390/14/23/4304",
+    linkLabel: "शोधपत्र पढ्नुहोस्"
+  },
+  {
+    date: "2026-11", tag: "journal", tagLabel: "प्रकाशित",
+    text: "रुमेटोइड बाथरोगको सक्रियता मापन र यन्त्र सिकाइको प्रारम्भिक अध्ययन Scientific Reports मा प्रकाशित भयो।",
+    url: "https://www.nature.com/articles/s41598-026-79823-1",
+    linkLabel: "शोधपत्र पढ्नुहोस्"
+  },
+  {
     date: "2026-10", tag: "journal", tagLabel: "प्रकाशित",
     text: "नेपाल हिमालयमा पहिरोका दाग छुट्याउने एआई मोडेललाई भूगोलअनुसार हलुका बनाउने GeoBASP अध्ययन MDPI Electronics मा प्रकाशित भयो।",
     url: "https://www.mdpi.com/2079-9292/15/20/4792",

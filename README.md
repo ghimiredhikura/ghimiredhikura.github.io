@@ -340,9 +340,13 @@ When changing one of these areas, update both files in the same edit. Keep dates
 
 ### Independent projects
 
-The `.projects-section` appears between Research Identity and Experience on both homepages. Each `.project-feature` contains an illustration, project name, development status, role, concise description, and public website link. SajiloDesk uses `assets/images/sajilodesk-project.svg`, based on its public logo and coral/purple palette. Keep project colors scoped to the feature in `redesign.css`.
+The `.projects-section` appears between Research Identity and Experience on both homepages. Each `.project-feature` contains an illustration, project name, development status, role, concise description, and public website link. Its `.project-features` grid has two compact columns on larger screens and stacks on phones. Verify features against the live public website before updating them. SajiloDesk uses `assets/images/sajilodesk-project.svg`, based on its public logo and coral/purple palette. Keep project colors scoped to the feature in `redesign.css`.
 
 Link only to the public SajiloDesk website, using `/en/` on the English homepage and `/ne/` on the Nepali homepage. Do not add its source repository or internal project details to the public portfolio.
+
+### Research metrics
+
+Google Scholar numbers live in the homepage `.metrics-band` in both languages. Update the article count, citation count, h-index, and the date in `.metrics-note` together, using the latest verified CV or profile. These are dated figures, not a live feed. The current figures (9 December 2026) are 58 articles, 2,142 citations, and an h-index of 20.
 
 ### Replace the CV files
 
@@ -355,7 +359,7 @@ assets/docs/deepak-ghimire-full-cv.pdf
 
 Replace the first file with the one-page CV and the second with the complete CV. Confirm their displayed page counts remain accurate in `index.html` and `ne/index.html`.
 
-Update the `?v=...` value on all four homepage CV links whenever replacing the PDFs (for example, `?v=20261104`). Use a fresh date or revision for each replacement so browsers request the updated files instead of reusing cached copies. Preserve `target="_blank"` so visitors can view each PDF before downloading it.
+Update the `?v=...` value on all four homepage CV links whenever replacing the PDFs (for example, `?v=20261209`). Use a fresh date or revision for each replacement so browsers request the updated files instead of reusing cached copies. Preserve `target="_blank"` so visitors can view each PDF before downloading it. The picker closes on an outside click or Escape; keep this behavior when changing its markup.
 
 ## Add a Gallery Image
 

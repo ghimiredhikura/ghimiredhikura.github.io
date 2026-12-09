@@ -27,6 +27,37 @@ if (navToggle && siteNav) {
   });
 }
 
+// Keep the CV picker open while it is in use, and dismiss it outside the menu.
+const cvMenus = document.querySelectorAll(".cv-download-menu");
+if (cvMenus.length) {
+  const positionCVMenu = (menu) => {
+    if (!menu.open) return;
+    const options = menu.querySelector(".cv-download-options");
+    if (!options) return;
+    options.style.removeProperty("left");
+    options.style.removeProperty("right");
+    if (options.getBoundingClientRect().left < 12) {
+      options.style.left = "0";
+      options.style.right = "auto";
+    }
+  };
+  cvMenus.forEach((menu) => menu.addEventListener("toggle", () => positionCVMenu(menu)));
+  window.addEventListener("resize", () => cvMenus.forEach(positionCVMenu));
+  document.addEventListener("click", (event) => {
+    cvMenus.forEach((menu) => {
+      if (!menu.contains(event.target)) menu.open = false;
+    });
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    cvMenus.forEach((menu) => {
+      if (!menu.open) return;
+      menu.open = false;
+      menu.querySelector("summary")?.focus();
+    });
+  });
+}
+
 // Reuse each page's navigation so nested pages retain their language and paths.
 if (siteNav) {
   const quickMenu = document.createElement("nav");
@@ -333,6 +364,8 @@ const newsHighlights = [
   "MDPI Sensors",
   "MDPI Agriculture",
   "MDPI Electronics",
+  "MDPI Mathematics",
+  "Scientific Reports",
   "Clickmandu",
   "क्लिकमान्डु",
   "Diagnostics",

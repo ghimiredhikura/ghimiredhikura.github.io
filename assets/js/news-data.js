@@ -18,6 +18,22 @@
 
 window.NEWS = [
   {
+    date: "2026-11",
+    tag: "journal",
+    tagLabel: "Published",
+    text: "DCAP for compact landslide segmentation from satellite imagery published in MDPI Mathematics.",
+    url: "https://www.mdpi.com/2227-7390/14/23/4304",
+    linkLabel: "Read paper"
+  },
+  {
+    date: "2026-11",
+    tag: "journal",
+    tagLabel: "Published",
+    text: "Rheumatoid arthritis assessment study with exploratory machine learning published in Scientific Reports.",
+    url: "https://www.nature.com/articles/s41598-026-79823-1",
+    linkLabel: "Read paper"
+  },
+  {
     date: "2026-10",
     tag: "journal",
     tagLabel: "Published",
