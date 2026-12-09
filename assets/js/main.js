@@ -19,6 +19,9 @@ if (navToggle && siteNav) {
   siteNav.addEventListener("click", (event) => {
     if (event.target.closest("a")) setMenuExpanded(false);
   });
+  document.addEventListener("click", (event) => {
+    if (!siteNav.contains(event.target) && !navToggle.contains(event.target)) setMenuExpanded(false);
+  });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && siteNav.classList.contains("open")) {
       setMenuExpanded(false);
@@ -62,25 +65,56 @@ if (cvMenus.length) {
 if (siteNav) {
   const quickMenu = document.createElement("nav");
   quickMenu.className = "quick-menu";
-  quickMenu.setAttribute("aria-label", isNepali ? "छिटो पहुँच" : "Quick menu");
+  quickMenu.setAttribute("aria-label", isNepali ? "छोटो मेनु" : "Quick menu");
   quickMenu.hidden = true;
+
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "quick-menu-toggle";
+  toggle.textContent = isNepali ? "छोटो मेनु" : "Quick menu";
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-controls", "quick-menu-links");
+  quickMenu.appendChild(toggle);
+
+  const links = document.createElement("div");
+  links.id = "quick-menu-links";
+  links.className = "quick-menu-links";
+  links.hidden = true;
+  quickMenu.appendChild(links);
+
+  const setQuickMenuExpanded = (expanded) => {
+    toggle.setAttribute("aria-expanded", String(expanded));
+    links.hidden = !expanded;
+    quickMenu.classList.toggle("is-expanded", expanded);
+    if (expanded) restoreQuickMenuPosition();
+  };
+  toggle.addEventListener("click", () => setQuickMenuExpanded(links.hidden));
+  document.addEventListener("click", (event) => {
+    if (!links.hidden && !quickMenu.contains(event.target)) setQuickMenuExpanded(false);
+  });
+  quickMenu.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !links.hidden) {
+      setQuickMenuExpanded(false);
+      toggle.focus();
+    }
+  });
 
   const heading = document.createElement("button");
   heading.type = "button";
   heading.className = "quick-menu-heading";
-  heading.textContent = isNepali ? "छिटो पहुँच" : "Quick menu";
+  heading.textContent = isNepali ? "मेनु सार्नुहोस्" : "Move menu";
   heading.title = isNepali
-    ? "मेनु सार्न समातेर तान्नुहोस्; दिशासूचक कुञ्जी पनि प्रयोग गर्न सकिन्छ"
+    ? "मेनु सार्न तान्नुहोस् वा किबोर्डका तीर भएका बटन थिच्नुहोस्"
     : "Drag to move; arrow keys also move the menu";
   heading.setAttribute("aria-label", heading.title);
-  quickMenu.appendChild(heading);
+  links.appendChild(heading);
 
   siteNav.querySelectorAll(":scope > a").forEach((link) => {
     const quickLink = link.cloneNode(true);
     if (quickLink.classList.contains("active")) {
       quickLink.setAttribute("aria-current", "page");
     }
-    quickMenu.appendChild(quickLink);
+    links.appendChild(quickLink);
   });
 
   const homeLink = document.querySelector(".site-header .brand");
@@ -90,7 +124,7 @@ if (siteNav) {
       ? "#contact"
       : `${homeLink.getAttribute("href")}#contact`;
     contactLink.textContent = isNepali ? "सम्पर्क" : "Contact";
-    quickMenu.appendChild(contactLink);
+    links.appendChild(contactLink);
   }
 
   const backToTop = document.createElement("button");
@@ -98,13 +132,17 @@ if (siteNav) {
   backToTop.className = "quick-menu-top";
   backToTop.textContent = isNepali ? "↑ माथि जानुहोस्" : "↑ Back to top";
   backToTop.addEventListener("click", () => {
+    setQuickMenuExpanded(false);
     homeLink?.focus({ preventScroll: true });
     window.scrollTo({
       top: 0,
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
     });
   });
-  quickMenu.appendChild(backToTop);
+  links.appendChild(backToTop);
+  links.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setQuickMenuExpanded(false);
+  });
   document.body.appendChild(quickMenu);
   document.body.classList.add("has-quick-menu");
 
@@ -136,18 +174,16 @@ if (siteNav) {
     const nextLeft = Math.min(Math.max(quickMenuMargin, left), maxLeft);
     const nextTop = Math.min(Math.max(quickMenuMargin, top), maxTop);
 
-    quickMenu.style.left = `${nextLeft}px`;
-    quickMenu.style.top = `${nextTop}px`;
-    quickMenu.style.right = "auto";
-    quickMenu.style.transform = "none";
+    quickMenu.style.setProperty("--quick-menu-x", `${nextLeft}px`);
+    quickMenu.style.setProperty("--quick-menu-y", `${nextTop}px`);
+    quickMenu.classList.add("is-positioned");
     if (persist) saveQuickMenuPosition(nextLeft, nextTop);
   };
 
   const resetQuickMenuPosition = () => {
-    quickMenu.style.removeProperty("left");
-    quickMenu.style.removeProperty("top");
-    quickMenu.style.removeProperty("right");
-    quickMenu.style.removeProperty("transform");
+    quickMenu.classList.remove("is-positioned");
+    quickMenu.style.removeProperty("--quick-menu-x");
+    quickMenu.style.removeProperty("--quick-menu-y");
     try {
       localStorage.removeItem(quickMenuPositionKey);
     } catch {
@@ -213,9 +249,8 @@ if (siteNav) {
 
   const updateQuickMenu = () => {
     const shouldShow = desktopQuery.matches && window.scrollY >= 240;
-    const wasHidden = quickMenu.hidden;
     quickMenu.hidden = !shouldShow;
-    if (shouldShow && wasHidden) window.requestAnimationFrame(restoreQuickMenuPosition);
+    if (!shouldShow && !links.hidden) setQuickMenuExpanded(false);
   };
   let scrollQueued = false;
   window.addEventListener("scroll", () => {
@@ -236,7 +271,7 @@ if (siteNav) {
   });
   let resizeQueued = false;
   window.addEventListener("resize", () => {
-    if (resizeQueued || quickMenu.hidden || !quickMenu.style.left) return;
+    if (resizeQueued || quickMenu.hidden || links.hidden || !quickMenu.classList.contains("is-positioned")) return;
     resizeQueued = true;
     window.requestAnimationFrame(() => {
       const rect = quickMenu.getBoundingClientRect();
@@ -255,6 +290,21 @@ const newsToggle = document.querySelector("[data-news-toggle]");
 const newsList = document.querySelector("[data-news-list]");
 const experienceToggle = document.querySelector("[data-experience-toggle]");
 const experienceExtraItems = document.querySelectorAll(".timeline-extra");
+
+document.querySelectorAll(".writing-section").forEach((section) => {
+  const toggle = section.querySelector(".explore-more");
+  const olderEntries = [...section.querySelectorAll(".writing-entry")].slice(20);
+  if (!toggle || !olderEntries.length) return;
+  olderEntries.forEach((entry) => { entry.hidden = true; });
+  const moreLabel = toggle.textContent;
+  toggle.hidden = false;
+  toggle.addEventListener("click", () => {
+    const expanded = toggle.getAttribute("aria-expanded") === "true";
+    olderEntries.forEach((entry) => { entry.hidden = expanded; });
+    toggle.setAttribute("aria-expanded", String(!expanded));
+    toggle.textContent = expanded ? moreLabel : (isNepali ? "थप सामग्री लुकाउनुहोस्" : "Show fewer entries");
+  });
+});
 
 const escapeHtml = (value = "") =>
   String(value)
@@ -295,7 +345,7 @@ const renderPublicationCard = (publication) => {
     ? `<button class="pub-image-button" type="button" data-full-image="${fullImage}" data-image-title="${imageTitle}" aria-label="${isNepali ? `चित्रात्मक सार ठूलो बनाएर हेर्नुहोस्: ${imageTitle}` : `Expand graphical abstract for ${imageTitle}`}">
         <picture>
           <source media="(max-width: 700px)" srcset="${fullImage}">
-          <img class="pub-abstract" src="${thumbImage}" loading="lazy" decoding="async" alt="${imageAlt}">
+          <img class="pub-abstract" src="${thumbImage}" loading="${publication === window.PUBLICATIONS[0] ? "eager" : "lazy"}" decoding="async" alt="${imageAlt}">
         </picture>
       </button>`
     : `<span class="pub-icon ${escapeHtml(publication.icon || "chip")}"></span>`;
@@ -437,17 +487,17 @@ if (experienceToggle) {
   }
 }
 
-const lightboxTriggers = document.querySelectorAll(".pub-image-button, .focus-image-button");
+const lightboxTriggers = document.querySelectorAll("button[data-full-image]");
 
 if (lightboxTriggers.length) {
-  const lightbox = document.createElement("div");
+  const lightbox = document.createElement("dialog");
   lightbox.className = "image-lightbox";
-  lightbox.setAttribute("aria-hidden", "true");
+  lightbox.setAttribute("aria-labelledby", "expanded-image-title");
   lightbox.innerHTML = `
-    <div class="image-lightbox-panel" role="dialog" aria-modal="true" aria-label="${isNepali ? "ठूलो तस्वीर" : "Expanded image"}">
-      <button class="image-lightbox-close" type="button" aria-label="${isNepali ? "तस्वीर बन्द गर्नुहोस्" : "Close expanded image"}">&times;</button>
+    <div class="image-lightbox-panel">
+      <button class="image-lightbox-close" type="button" autofocus aria-label="${isNepali ? "चित्र बन्द गर्नुहोस्" : "Close expanded image"}">&times;</button>
       <img class="image-lightbox-img" alt="">
-      <p class="image-lightbox-title"></p>
+      <p class="image-lightbox-title" id="expanded-image-title"></p>
     </div>`;
   document.body.appendChild(lightbox);
 
@@ -455,50 +505,73 @@ if (lightboxTriggers.length) {
   const lightboxTitle = lightbox.querySelector(".image-lightbox-title");
   const lightboxClose = lightbox.querySelector(".image-lightbox-close");
 
-  const closeLightbox = () => {
-    lightbox.classList.remove("open");
-    lightbox.setAttribute("aria-hidden", "true");
+  lightbox.addEventListener("close", () => {
     document.body.classList.remove("lightbox-open");
-  };
+  });
 
   document.addEventListener("click", (event) => {
-    const button = event.target.closest(".pub-image-button, .focus-image-button");
+    const button = event.target.closest("button[data-full-image]");
     if (!button) return;
     lightboxImage.src = button.dataset.fullImage;
     lightboxImage.alt = button.querySelector("img")?.alt || "";
     lightboxTitle.textContent = button.dataset.imageTitle || "";
-    lightbox.classList.add("open");
-    lightbox.setAttribute("aria-hidden", "false");
+    lightbox.showModal();
     document.body.classList.add("lightbox-open");
-    lightboxClose.focus();
   });
 
   lightbox.addEventListener("click", (event) => {
     if (event.target === lightbox || event.target === lightboxClose) {
-      closeLightbox();
-    }
-  });
-
-  window.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && lightbox.classList.contains("open")) {
-      closeLightbox();
+      lightbox.close();
     }
   });
 }
 
-filterButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    const filter = button.dataset.filter;
-    filterButtons.forEach((item) => item.classList.remove("active"));
-    button.classList.add("active");
+const search = document.querySelector("[data-publication-search]");
+const additionalPapers = document.querySelector("#additional-papers");
+if (search && publicationList && additionalPapers) {
+  const cards = [...publicationList.querySelectorAll(".publication-card")];
+  const archive = [...additionalPapers.querySelectorAll(".other-pub-list > li")];
+  const count = document.querySelector("[data-publication-count]");
+  const empty = document.querySelector("[data-publication-empty]");
+  const normalizeSearch = (text) =>
+    text.normalize("NFC").toLocaleLowerCase()
+      .replace(/[०-९]/g, (digit) => "०१२३४५६७८९".indexOf(digit));
+  const entries = [...cards, ...archive].map((element) => ({
+    element,
+    searchText: normalizeSearch(element.textContent),
+  }));
+  let topic = "all";
 
-    const publicationCards = document.querySelectorAll(".publication-card");
-    publicationCards.forEach((card) => {
-      const visible = filter === "all" || card.dataset.topic === filter;
-      card.hidden = !visible;
+  const updatePublications = () => {
+    const words = normalizeSearch(search.value.trim()).split(/\s+/).filter(Boolean);
+    entries.forEach(({ element, searchText }) => {
+      element.hidden = (topic !== "all" && element.dataset.topic !== topic) ||
+        !words.every((word) => searchText.includes(word));
+    });
+    const visibleCards = cards.filter((card) => !card.hidden).length;
+    const visibleArchive = archive.filter((paper) => !paper.hidden).length;
+    const visibleCount = visibleCards + visibleArchive;
+    publicationList.hidden = visibleCards === 0;
+    additionalPapers.hidden = visibleArchive === 0;
+    count.textContent = isNepali
+      ? `${nepaliDigits(visibleCount)} / ${nepaliDigits(entries.length)} छानिएका शोधपत्र`
+      : `${visibleCount} of ${entries.length} papers`;
+    empty.hidden = visibleCount > 0;
+  };
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      topic = button.dataset.filter;
+      filterButtons.forEach((item) => {
+        item.classList.toggle("active", item === button);
+        item.setAttribute("aria-pressed", String(item === button));
+      });
+      updatePublications();
     });
   });
-});
+  search.addEventListener("input", updatePublications);
+  updatePublications();
+}
 
 if (scrollCue) {
   const footer = document.querySelector(".site-footer");

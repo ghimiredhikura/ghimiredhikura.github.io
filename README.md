@@ -348,7 +348,7 @@ The SajiloDesk illustration contains a real QR code for `https://sajilodesk.com/
 
 ### Research metrics
 
-Google Scholar numbers live in the homepage `.metrics-band` in both languages. Update the article count, citation count, h-index, and the date in `.metrics-note` together, using the latest verified CV or profile. These are dated figures, not a live feed. The current figures (9 December 2026) are 58 articles, 2,142 citations, and an h-index of 20.
+Google Scholar numbers live in the homepage `.metrics-band` in both languages. Use the latest verified CV or profile when updating the article count, citation threshold, or h-index. The homepage currently shows 58 articles, more than 2,100 citations, and an h-index of 20.
 
 ### Replace the CV files
 
@@ -368,18 +368,21 @@ Update the `?v=...` value on all four homepage CV links whenever replacing the P
 1. Put the optimized image in `assets/images/`.
 2. Copy a `<figure class="gallery-item">...</figure>` block in `gallery.html`.
 3. Add the corresponding block to `ne/gallery.html`.
-4. Update the path, meaningful `alt` text, and caption.
+4. Use a brief caption and meaningful `alt` text. Set `data-full-image` to the image you want visitors to see when they enlarge it.
+5. Replace a `.gallery-topic` tile when you have a photo for that category. Remove the updating notice when the gallery is ready.
 
 English example:
 
 ```html
 <figure class="gallery-item">
-  <img src="assets/images/project-fieldwork.webp" alt="Field test of an agricultural monitoring system">
+  <button class="focus-image-button" type="button" data-full-image="assets/images/project-fieldwork.webp" data-image-title="Agricultural field testing" aria-label="Enlarge agricultural field testing photo">
+    <img src="assets/images/project-fieldwork.webp" alt="Field test of an agricultural monitoring system" loading="lazy" decoding="async">
+  </button>
   <figcaption>Agricultural field testing</figcaption>
 </figure>
 ```
 
-The Nepali page uses `../assets/images/project-fieldwork.webp`.
+Use `../assets/images/project-fieldwork.webp` for both image paths on the Nepali page.
 
 ## Cache Versioning
 
@@ -405,7 +408,7 @@ rg -n "redesign.css|main.js|news-data.js|publications-data.js" -g "*.html"
 2. Test desktop and mobile widths.
 3. Confirm newest-first ordering.
 4. Check that images and publisher logos load without 404 errors.
-5. Test publication filters, expansion panels, Recent News, and image lightboxes.
+5. Test publication search and filters, expansion panels, Recent News, and image lightboxes.
 6. Open every new internal and external link.
 7. Confirm English and Nepali content agree on dates and facts.
 8. Check JavaScript syntax:

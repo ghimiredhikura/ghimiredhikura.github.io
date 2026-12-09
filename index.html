@@ -6,9 +6,10 @@
   <meta name="description" content="Deepak Ghimire, Ph.D. - Computer vision, edge AI, robotics, autonomous systems, ADAS, and efficient machine learning.">
   <title>Deepak Ghimire, Ph.D. - Computer Vision, Edge AI, Robotics, and Autonomous Systems</title>
   <link rel="stylesheet" href="assets/css/styles.css?v=7">
-  <link rel="stylesheet" href="assets/css/redesign.css?v=78">
+  <link rel="stylesheet" href="assets/css/redesign.css?v=89">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="Deepak Ghimire, Ph.D. home">
       <span class="brand-mark"><img src="assets/images/deepak-portrait.jpg" alt="" width="43" height="43"></span>
@@ -26,7 +27,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="hero">
       <div class="hero-copy">
         <p class="eyebrow">Computer vision · Edge AI · Robotics</p>
@@ -73,7 +74,7 @@
         <span>Research and engineering</span>
       </div>
       <a href="https://scholar.google.com/citations?user=pkJSvXwAAAAJ&amp;hl=en" target="_blank" rel="noopener">
-        <strong>2,142</strong>
+        <strong>&gt; 2,100</strong>
         <span>Google Scholar citations</span>
       </a>
       <a href="https://scholar.google.com/citations?user=pkJSvXwAAAAJ&amp;hl=en" target="_blank" rel="noopener">
@@ -94,9 +95,16 @@
       </div>
     </section>
 
-    <p class="metrics-note">Google Scholar figures as of 9 December 2026.</p>
+    <nav class="page-sections" aria-label="On this page">
+      <a href="#recent-news">Recent news</a>
+      <a href="#research-identity">Research areas</a>
+      <a href="#independent-projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#credentials">Education &amp; skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
 
-    <section class="news-section" aria-label="News and updates">
+    <section class="news-section" id="recent-news" aria-label="News and updates">
       <div class="section-heading">
         <p class="section-kicker">Recent News</p>
       </div>
@@ -186,7 +194,7 @@
       </article>
     </section>
 
-    <section class="timeline-section">
+    <section class="timeline-section" id="experience">
       <div class="section-heading">
         <p class="section-kicker">Experience</p>
         <h2>Academic depth with industry-facing delivery.</h2>
@@ -333,7 +341,7 @@
 
 
 
-    <section class="credentials-section">
+    <section class="credentials-section" id="credentials">
       <div class="section-heading">
         <p class="section-kicker">Education, Academic Service &amp; Technical Skills</p>
         <h2>Research training, academic service, and applied AI.</h2>
@@ -381,6 +389,10 @@
           <div class="service-row service-row-group">
             <span>Guest Editor</span>
             <div class="service-sublist">
+              <a href="https://www.mdpi.com/journal/medsci/special_issues/A7EKM49JGP" target="_blank" rel="noopener">
+                <span>Medical Sciences, MDPI</span>
+                <strong>Advances in AI-Driven Healthcare: Medical Imaging, Biomarker Discovery, and Predictive Medicine</strong>
+              </a>
               <a href="https://www.mdpi.com/journal/applsci/special_issues/Computer_Vision_Variational_Methods" target="_blank" rel="noopener">
                 <span>Applied Sciences, MDPI</span>
                 <strong>Scale Space and Variational Methods in Computer Vision</strong>
@@ -506,7 +518,7 @@
           <input type="email" name="email" autocomplete="email" required>
         </label>
         <label>
-          <span>Contact number</span>
+          <span>Phone number <small>(optional)</small></span>
           <input type="tel" name="phone" autocomplete="tel">
         </label>
         <label>
@@ -535,6 +547,6 @@
   </footer>
 
   <script src="assets/js/news-data.js?v=8"></script>
-  <script src="assets/js/main.js?v=11"></script>
+  <script src="assets/js/main.js?v=13"></script>
 </body>
 </html>

@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Writing, opinion, vlog, and public commentary by Deepak Ghimire.">
-  <title>Deepak Ghimire, Ph.D. - Computer Vision, Edge AI, Robotics, and Autonomous Systems</title>
+  <meta name="description" content="Published articles and research notes by Deepak Ghimire on technology, public policy, and everyday life in Nepal.">
+  <title>Writing | Deepak Ghimire, Ph.D.</title>
   <link rel="stylesheet" href="assets/css/styles.css?v=7">
-  <link rel="stylesheet" href="assets/css/redesign.css?v=78">
+  <link rel="stylesheet" href="assets/css/redesign.css?v=89">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="index.html"><span class="brand-mark"><img src="assets/images/deepak-portrait.jpg" alt="" width="43" height="43"></span><span>Deepak Ghimire, Ph.D.</span></a>
     <span class="language-switch" role="group" aria-label="Language"><a class="active-lang" href="writing.html" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a><span aria-hidden="true">|</span><a href="ne/writing.html" lang="ne" hreflang="ne">नेपाली</a></span>
@@ -21,12 +22,11 @@
     </nav>
   </header>
 
-  <main>
-    <section class="page-hero writing-hero">
-      <p class="eyebrow">Writing, Opinion, and Vlog</p>
-      <h1>Technology, Nepal, and public life.</h1>
-      <p>Essays and public commentary on technology, governance, AI, Nepal, research, and life beyond work.</p>
-    </section>
+  <main id="main-content" tabindex="-1">
+    <header class="page-hero writing-hero">
+      <h1>Writing</h1>
+      <p>Articles and research notes on technology, public policy, and everyday life in Nepal.</p>
+    </header>
 
     <section class="writing-section" aria-label="Published articles">
       <div class="writing-section-heading">
@@ -97,7 +97,7 @@
             </div>
           </div>
         </article>
-        <a class="explore-more" href="#" hidden>Explore published articles</a>
+        <button class="explore-more" type="button" aria-expanded="false" hidden>Show older articles</button>
       </div>
     </section>
 
@@ -116,20 +116,7 @@
             <p>A pilot proposal using 279 publicly released Hello Sarkar complaints to show how privacy-conscious grievance analytics could identify citizen priorities, recurring service-delivery problems, response pathways, and opportunities for explainable AI-assisted routing. <a href="writing/hello-sarkar-grievance-ai-pilot.html">Read note</a></p>
           </div>
         </article>
-        <a class="explore-more" href="#" hidden>Explore travel and notes</a>
-      </div>
-    </section>
-
-    <section class="editorial-guide">
-      <p class="section-kicker">Suggested Categories</p>
-      <div class="tag-cloud">
-        <span>AI for Nepal</span>
-        <span>Edge AI Notes</span>
-        <span>Research Life</span>
-        <span>Public Opinion</span>
-        <span>Academic Mentoring</span>
-        <span>Travel and Memory</span>
-        <span>Robotics Field Notes</span>
+        <button class="explore-more" type="button" aria-expanded="false" hidden>Show older notes</button>
       </div>
     </section>
   </main>
@@ -138,19 +125,6 @@
     <p>Deepak Ghimire, Ph.D. - Computer Vision, Edge AI, Robotics, and Autonomous Systems</p>
     <p class="copyright">&copy; 2026 Deepak Ghimire. All rights reserved.</p>
   </footer>
-  <script>
-    const visibleWritingEntryCount = 20;
-    document.querySelectorAll(".writing-section").forEach((section) => {
-      const entries = Array.from(section.querySelectorAll(".writing-entry"));
-      const explore = section.querySelector(".explore-more");
-      entries.slice(visibleWritingEntryCount).forEach((entry) => {
-        entry.hidden = true;
-      });
-      if (explore) {
-        explore.hidden = entries.length <= visibleWritingEntryCount;
-      }
-    });
-  </script>
-  <script src="assets/js/main.js?v=11"></script>
+  <script src="assets/js/main.js?v=13"></script>
 </body>
 </html>

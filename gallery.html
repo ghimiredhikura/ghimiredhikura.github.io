@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Photo gallery for Deepak Ghimire: research, travel, academic events, Nepal, Korea, and personal moments.">
-  <title>Deepak Ghimire, Ph.D. - Computer Vision, Edge AI, Robotics, and Autonomous Systems</title>
+  <meta name="description" content="Photos from Deepak Ghimire’s work, conferences, business trips, personal travel, and visits to Nepal.">
+  <title>Photo Gallery | Deepak Ghimire, Ph.D.</title>
   <link rel="stylesheet" href="assets/css/styles.css?v=7">
-  <link rel="stylesheet" href="assets/css/redesign.css?v=78">
+  <link rel="stylesheet" href="assets/css/redesign.css?v=89">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="index.html"><span class="brand-mark"><img src="assets/images/deepak-portrait.jpg" alt="" width="43" height="43"></span><span>Deepak Ghimire, Ph.D.</span></a>
     <span class="language-switch" role="group" aria-label="Language"><a class="active-lang" href="gallery.html" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a><span aria-hidden="true">|</span><a href="ne/gallery.html" lang="ne" hreflang="ne">नेपाली</a></span>
@@ -21,39 +22,25 @@
     </nav>
   </header>
 
-  <main>
-    <section class="page-hero gallery-hero">
-      <p class="eyebrow">Photo Gallery</p>
-      <h1>Research, origin, travel, and ordinary life.</h1>
-      <p>A visual archive of the places and projects behind my journey from Arghakhanchi to research work in Korea.</p>
-    </section>
+  <main id="main-content" tabindex="-1">
+    <div class="page-hero gallery-hero">
+      <h1>Photo Gallery</h1>
+      <p class="gallery-status">Updating…</p>
+    </div>
 
-    <section class="gallery-grid">
+    <section class="gallery-grid" aria-label="Photo Gallery">
       <figure class="gallery-item large">
-        <img src="assets/images/deepak-portrait.jpg" alt="Deepak Ghimire portrait">
+        <button class="focus-image-button" type="button" data-full-image="assets/images/deepak-portrait.jpg" data-image-title="Portrait" aria-label="Enlarge portrait of Deepak Ghimire">
+          <img src="assets/images/deepak-portrait.jpg" alt="Deepak Ghimire portrait" decoding="async">
+        </button>
         <figcaption>Portrait</figcaption>
       </figure>
-      <figure class="gallery-item generated-tile">
-        <span>Dhikura</span>
-        <figcaption>Roots in Arghakhanchi</figcaption>
-      </figure>
-      <figure class="gallery-item generated-tile alt">
-        <span>Jeonju</span>
-        <figcaption>Research in Korea</figcaption>
-      </figure>
-      <figure class="gallery-item">
-        <img src="assets/images/globe.png" alt="Globe icon representing international work">
-        <figcaption>International research path</figcaption>
-      </figure>
-      <figure class="gallery-item generated-tile warm">
-        <span>KETI</span>
-        <figcaption>Projects at KETI</figcaption>
-      </figure>
-      <figure class="gallery-item generated-tile green">
-        <span>Fields</span>
-        <figcaption>AI for agriculture</figcaption>
-      </figure>
+      <div class="gallery-topic"><p>Work &amp; business trips</p></div>
+      <div class="gallery-topic"><p>Conferences</p></div>
+      <div class="gallery-topic"><p>Personal travel</p></div>
+      <div class="gallery-topic"><p>Visits to Nepal</p></div>
     </section>
+
 
   </main>
 
@@ -61,6 +48,6 @@
     <p>Deepak Ghimire, Ph.D. - Computer Vision, Edge AI, Robotics, and Autonomous Systems</p>
     <p class="copyright">&copy; 2026 Deepak Ghimire. All rights reserved.</p>
   </footer>
-  <script src="assets/js/main.js?v=11"></script>
+  <script src="assets/js/main.js?v=13"></script>
 </body>
 </html>

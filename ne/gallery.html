@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="दीपक घिमिरेको अनुसन्धान, यात्रा र जीवनसँग जोडिएको फोटो ग्यालरी।">
-  <title>फोटो | दीपक घिमिरे</title>
+  <meta name="description" content="दीपक घिमिरेका काम, सम्मेलन, घुमफिर र नेपाल भ्रमणका फोटो।">
+  <title>फोटो ग्यालरी | दीपक घिमिरे</title>
   <link rel="stylesheet" href="../assets/css/styles.css?v=7">
-  <link rel="stylesheet" href="../assets/css/redesign.css?v=78">
+  <link rel="stylesheet" href="../assets/css/redesign.css?v=89">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">सीधै मुख्य भागमा जानुहोस्</a>
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="दीपक घिमिरेको गृहपृष्ठ"><span class="brand-mark"><img src="../assets/images/deepak-portrait.jpg" alt="" width="43" height="43"></span><span>दीपक घिमिरे, विद्यावारिधि</span></a>
     <span class="language-switch" role="group" aria-label="Language"><a href="../gallery.html" lang="en" hreflang="en" aria-label="English">EN</a><span aria-hidden="true">|</span><a href="gallery.html" class="active-lang" lang="ne" hreflang="ne" aria-current="page">नेपाली</a></span>
@@ -21,39 +22,25 @@
     </nav>
   </header>
 
-  <main>
-    <section class="page-hero gallery-hero">
-      <p class="eyebrow">फोटो ग्यालरी</p>
-      <h1>काम र यात्राका केही झलक।</h1>
-      <p>अर्घाखाँचीको गाउँदेखि कोरियाको अनुसन्धान प्रयोगशालासम्म, मेरो जीवन र कामसँग जोडिएका केही तस्वीर।</p>
+  <main id="main-content" tabindex="-1">
+    <div class="page-hero gallery-hero">
+      <h1>फोटो ग्यालरी</h1>
+      <p class="gallery-status">फोटो थप्दै छु…</p>
+    </div>
+
+    <section class="gallery-grid" aria-label="फोटो ग्यालरी">
+      <figure class="gallery-item large">
+        <button class="focus-image-button" type="button" data-full-image="../assets/images/deepak-portrait.jpg" data-image-title="दीपक घिमिरे" aria-label="दीपक घिमिरेको फोटो ठूलो पारेर हेर्नुहोस्">
+          <img src="../assets/images/deepak-portrait.jpg" alt="दीपक घिमिरेको फोटो" decoding="async">
+        </button>
+        <figcaption>दीपक घिमिरे</figcaption>
+      </figure>
+      <div class="gallery-topic"><p>काम र व्यावसायिक यात्रा</p></div>
+      <div class="gallery-topic"><p>सम्मेलन</p></div>
+      <div class="gallery-topic"><p>घुमफिर</p></div>
+      <div class="gallery-topic"><p>नेपाल भ्रमण</p></div>
     </section>
 
-    <section class="gallery-grid">
-      <figure class="gallery-item large">
-        <img src="../assets/images/deepak-portrait.jpg" alt="दीपक घिमिरेको तस्वीर">
-        <figcaption>परिचय</figcaption>
-      </figure>
-      <figure class="gallery-item generated-tile">
-        <span>ढिकुरा</span>
-        <figcaption>मेरो गाउँ, अर्घाखाँची</figcaption>
-      </figure>
-      <figure class="gallery-item generated-tile alt">
-        <span>जिओन्जु</span>
-        <figcaption>कोरियामा अनुसन्धान</figcaption>
-      </figure>
-      <figure class="gallery-item">
-        <img src="../assets/images/globe.png" alt="अन्तर्राष्ट्रिय काम दर्शाउने पृथ्वीको चित्र">
-        <figcaption>विभिन्न देशमा अनुसन्धान र सहकार्य</figcaption>
-      </figure>
-      <figure class="gallery-item generated-tile warm">
-        <span>KETI</span>
-        <figcaption>केटीआईका परियोजना</figcaption>
-      </figure>
-      <figure class="gallery-item generated-tile green">
-        <span>खेतबारी</span>
-        <figcaption>कृषिमा कृत्रिम बुद्धिमत्ता</figcaption>
-      </figure>
-    </section>
 
   </main>
 
@@ -61,6 +48,6 @@
     <p>दीपक घिमिरे — कम्प्युटर दृष्टि, साना उपकरणमै चल्ने कृत्रिम बुद्धिमत्ता, रोबोट र स्वचालित प्रणाली</p>
     <p class="copyright">© २०२६ दीपक घिमिरे। सर्वाधिकार सुरक्षित।</p>
   </footer>
-  <script src="../assets/js/main.js?v=11"></script>
+  <script src="../assets/js/main.js?v=13"></script>
 </body>
 </html>

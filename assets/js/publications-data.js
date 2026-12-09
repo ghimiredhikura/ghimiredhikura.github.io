@@ -47,7 +47,8 @@ window.PUBLICATIONS = [
     "icon": "",
     "links": [
       { "label": "Paper", "url": "https://www.nature.com/articles/s41598-026-79823-1", "type": "paper" },
-      { "label": "PDF", "url": "https://www.nature.com/articles/s41598-026-79823-1_reference.pdf", "type": "pdf" }
+      { "label": "PDF", "url": "https://www.nature.com/articles/s41598-026-79823-1_reference.pdf", "type": "pdf" },
+      { "label": "GitHub", "url": "https://github.com/ghimiredhikura/cdai-das28-crp-nepal", "type": "github" }
     ],
     "detailsHtml": "<dl><div><dt>Venue</dt><dd>Scientific Reports, published online 20 November 2026 (Article in Press). DOI: <a href=\"https://doi.org/10.1038/s41598-026-79823-1\" target=\"_blank\" rel=\"noopener\">10.1038/s41598-026-79823-1</a>.</dd></div><div><dt>Authors</dt><dd class=\"author-list\">Santosh Ghimire<sup>1,2</sup>, Buddhi Paudyal<sup>1</sup>, <strong>Deepak Ghimire<sup>3</sup></strong>, Lucky Sharma<sup>1</sup>, Kanshiram B. K.<sup>4</sup>, Md Abdus Samad<sup>5,*</sup>, A. S. M. Sanwar Hosen<sup>6,*</sup></dd></div><div><dt>Affiliations</dt><dd><ol class=\"affiliation-list\"><li>Department of Internal Medicine, Patan Academy of Health Sciences, Lalitpur, Nepal</li><li>Department of Internal Medicine, Tinau International Hospital Pvt. Ltd., Butwal, Nepal</li><li>IT Application Research Center, Korea Electronics Technology Institute, Jeonju 54853, Republic of Korea</li><li>Department of Internal Medicine, Maharajgunj Medical Campus, Kathmandu, Nepal</li><li>Department of Information and Communication Engineering, Yeungnam University, Gyeongsan 38541, Republic of Korea</li><li>Department of Artificial Intelligence and Big Data, Woosong University, Daejeon 34606, Republic of Korea</li></ol><span class=\"corresponding-note\">* Corresponding authors: Md Abdus Samad and A. S. M. Sanwar Hosen.</span></dd></div><div><dt>Study</dt><dd>A cross-sectional study of treated rheumatoid arthritis at Patan Hospital. Clinical score agreement is the primary analysis; machine-learning classification and regression are exploratory.</dd></div><div><dt>Figure</dt><dd>Figure 1 reproduced without changes from Santosh Ghimire et al. (2026), <a href=\"https://www.nature.com/articles/s41598-026-79823-1\" target=\"_blank\" rel=\"noopener\">Scientific Reports</a>, under <a href=\"https://creativecommons.org/licenses/by-nc-nd/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-NC-ND 4.0</a>.</dd></div></dl>"
   },
@@ -128,6 +129,11 @@ window.PUBLICATIONS = [
         "label": "PDF",
         "url": "https://www.mdpi.com/1424-8220/26/15/4970/pdf",
         "type": "pdf"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/ghimiredhikura/STV-FSANet",
+        "type": "github"
       }
     ],
     "detailsHtml": "<dl>\n  <div>\n    <dt>Venue</dt>\n    <dd>Sensors, 2026, 26(15), 4970. Published 5 August 2026. DOI: <a href=\"https://doi.org/10.3390/s26154970\" target=\"_blank\" rel=\"noopener\">10.3390/s26154970</a>.</dd>\n  </div>\n  <div>\n    <dt>Authors</dt>\n    <dd class=\"author-list\"><strong>Deepak Ghimire</strong>, Donghoon Kim, Yeonho Jo, Eunhee Lee, Sunghwan Jeong, Byoungjun Kim</dd>\n  </div>\n  <div>\n    <dt>Affiliation</dt>\n    <dd>AI Application Research Center, Korea Electronics Technology Institute, Jeonju 54853, Republic of Korea.</dd>\n  </div>\n  <div>\n    <dt>Study</dt>\n    <dd>STV-FSANet first detects possible fire or smoke regions, links them across frames, and verifies each active track as fire, smoke, or a false alarm. Its two GRU branches combine visual appearance with lightweight geometric cues. The accompanying FSAV Tracklet Dataset contains 58,733 parent tracks and 2.06 million annotated track frames from 1,347 videos. The matched-context model achieved 97.09% accuracy and 95.81% macro-F1, while TensorRT FP16 deployment reached 109.55 frames per second on an RTX 4060 Laptop GPU and 39.51 frames per second on a Jetson AGX Orin DevKit.</dd>\n  </div>\n  <div>\n    <dt>Keywords</dt>\n    <dd>Fire detection; smoke detection; temporal verification; video surveillance; false alarm suppression; recurrent neural network; GRU; track-based analysis.</dd>\n  </div>\n</dl>"

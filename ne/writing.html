@@ -6,9 +6,10 @@
   <meta name="description" content="दीपक घिमिरेका प्रविधि, नेपाल, डिजिटल शासन र अनुसन्धानसम्बन्धी लेख तथा विचार।">
   <title>लेख र विचार | दीपक घिमिरे</title>
   <link rel="stylesheet" href="../assets/css/styles.css?v=7">
-  <link rel="stylesheet" href="../assets/css/redesign.css?v=78">
+  <link rel="stylesheet" href="../assets/css/redesign.css?v=89">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">सीधै मुख्य भागमा जानुहोस्</a>
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="दीपक घिमिरेको गृहपृष्ठ"><span class="brand-mark"><img src="../assets/images/deepak-portrait.jpg" alt="" width="43" height="43"></span><span>दीपक घिमिरे, विद्यावारिधि</span></a>
     <span class="language-switch" role="group" aria-label="Language"><a href="../writing.html" lang="en" hreflang="en" aria-label="English">EN</a><span aria-hidden="true">|</span><a href="writing.html" class="active-lang" lang="ne" hreflang="ne" aria-current="page">नेपाली</a></span>
@@ -21,12 +22,11 @@
     </nav>
   </header>
 
-  <main>
-    <section class="page-hero writing-hero">
-      <p class="eyebrow">लेख, विचार र भ्लग</p>
-      <h1>प्रविधि, नेपाल र सार्वजनिक जीवन।</h1>
-      <p>प्रविधि, डिजिटल शासन, कृत्रिम बुद्धिमत्ता, नेपाल, अनुसन्धान र कामभन्दा बाहिरको जीवनबारे लेख तथा सार्वजनिक टिप्पणी।</p>
-    </section>
+  <main id="main-content" tabindex="-1">
+    <header class="page-hero writing-hero">
+      <h1>मेरा लेखहरू</h1>
+      <p>प्रविधि, सरकारी नीति र नेपालको दैनिकीबारे लेख र अनुसन्धानका नोटहरू।</p>
+    </header>
 
     <section class="writing-section" aria-label="प्रकाशित लेखहरू">
       <div class="writing-section-heading">
@@ -101,7 +101,7 @@
             </div>
           </div>
         </article>
-        <a class="explore-more" href="#" hidden>थप प्रकाशित लेखहरू</a>
+        <button class="explore-more" type="button" aria-expanded="false" hidden>पुराना लेख हेर्नुहोस्</button>
       </div>
     </section>
 
@@ -120,20 +120,7 @@
             <p>सार्वजनिक रूपमा उपलब्ध २७९ गुनासो हेरेर नागरिकले बारम्बार भोग्ने समस्या, सरकारी जवाफको क्रम र सही कार्यालयमा गुनासो पुर्‍याउन प्रविधिले कसरी मद्दत गर्न सक्छ भन्ने अनुसन्धान प्रस्ताव। <a href="writing/hello-sarkar-grievance-ai-pilot.html">नोट पढ्नुहोस्</a></p>
           </div>
         </article>
-        <a class="explore-more" href="#" hidden>थप नोटहरू</a>
-      </div>
-    </section>
-
-    <section class="editorial-guide">
-      <p class="section-kicker">विषयहरू</p>
-      <div class="tag-cloud">
-        <span>नेपालका लागि कृत्रिम बुद्धिमत्ता</span>
-        <span>साना उपकरणमै चल्ने कृत्रिम बुद्धिमत्ता</span>
-        <span>अनुसन्धानका अनुभव</span>
-        <span>सार्वजनिक विचार</span>
-        <span>शैक्षिक मार्गदर्शन</span>
-        <span>यात्रा र सम्झना</span>
-        <span>रोबोटसँग काम गर्दाका अनुभव</span>
+        <button class="explore-more" type="button" aria-expanded="false" hidden>पुराना नोट हेर्नुहोस्</button>
       </div>
     </section>
   </main>
@@ -142,19 +129,6 @@
     <p>दीपक घिमिरे — कम्प्युटर दृष्टि, साना उपकरणमै चल्ने कृत्रिम बुद्धिमत्ता, रोबोट र स्वचालित प्रणाली</p>
     <p class="copyright">© २०२६ दीपक घिमिरे। सर्वाधिकार सुरक्षित।</p>
   </footer>
-  <script>
-    const visibleWritingEntryCount = 20;
-    document.querySelectorAll(".writing-section").forEach((section) => {
-      const entries = Array.from(section.querySelectorAll(".writing-entry"));
-      const explore = section.querySelector(".explore-more");
-      entries.slice(visibleWritingEntryCount).forEach((entry) => {
-        entry.hidden = true;
-      });
-      if (explore) {
-        explore.hidden = entries.length <= visibleWritingEntryCount;
-      }
-    });
-  </script>
-  <script src="../assets/js/main.js?v=11"></script>
+  <script src="../assets/js/main.js?v=13"></script>
 </body>
 </html>
