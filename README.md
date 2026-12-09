@@ -340,7 +340,7 @@ When changing one of these areas, update both files in the same edit. Keep dates
 
 ### Independent projects
 
-The `.projects-section` appears between Research Identity and Experience on both homepages. Each `.project-feature` contains an illustration, project name, development status, role, concise description, and public website link. Its `.project-features` grid has two compact columns on larger screens and stacks on phones. Verify features against the live public website before updating them. SajiloDesk uses `assets/images/sajilodesk-project.svg`, based on its public logo and coral/purple palette. Keep project colors scoped to the feature in `redesign.css`.
+The `.projects-section` appears between Research Identity and Experience on both homepages. Each `.project-feature` contains an illustration, project name, development status, role, concise description, and public website link. Wrap its image in `.project-visual` so the illustration panel matches the text panel's height on larger screens. The ruled `.project-features` grid has two compact columns on larger screens and stacks with horizontal dividers on phones. SajiloDesk remains labelled "In active development" in both languages. Verify features against the live public website before updating them. SajiloDesk uses `assets/images/sajilodesk-project.svg`, based on its public logo and coral/purple palette. Keep project colors scoped to the feature in `redesign.css`.
 
 Link only to the public SajiloDesk website, using `/en/` on the English homepage and `/ne/` on the Nepali homepage. Do not add its source repository or internal project details to the public portfolio.
 
