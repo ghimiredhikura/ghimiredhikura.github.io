@@ -367,7 +367,7 @@ const renderPublicationCard = (publication) => {
     : "";
 
   return `
-    <article class="publication-card" data-topic="${escapeHtml(publication.topic)}">
+    <article class="publication-card" data-topic="${escapeHtml(publication.topic)}" data-type="${escapeHtml(publication.type)}">
       <div class="pub-visual">
         <span class="pub-meta">${escapeHtml(publication.venue)}</span>
         ${visual}
@@ -527,6 +527,7 @@ if (lightboxTriggers.length) {
 }
 
 const search = document.querySelector("[data-publication-search]");
+const typeFilter = document.querySelector("[data-publication-type]");
 const additionalPapers = document.querySelector("#additional-papers");
 if (search && publicationList && additionalPapers) {
   const cards = [...publicationList.querySelectorAll(".publication-card")];
@@ -538,14 +539,17 @@ if (search && publicationList && additionalPapers) {
       .replace(/[०-९]/g, (digit) => "०१२३४५६७८९".indexOf(digit));
   const entries = [...cards, ...archive].map((element) => ({
     element,
+    type: element.dataset.type || (element.querySelector(".other-pub-type.conf") ? "conference" : "journal"),
     searchText: normalizeSearch(element.textContent),
   }));
   let topic = "all";
 
   const updatePublications = () => {
     const words = normalizeSearch(search.value.trim()).split(/\s+/).filter(Boolean);
-    entries.forEach(({ element, searchText }) => {
+    const selectedType = typeFilter?.value || "all";
+    entries.forEach(({ element, type, searchText }) => {
       element.hidden = (topic !== "all" && element.dataset.topic !== topic) ||
+        (selectedType !== "all" && type !== selectedType) ||
         !words.every((word) => searchText.includes(word));
     });
     const visibleCards = cards.filter((card) => !card.hidden).length;
@@ -570,6 +574,7 @@ if (search && publicationList && additionalPapers) {
     });
   });
   search.addEventListener("input", updatePublications);
+  typeFilter?.addEventListener("change", updatePublications);
   updatePublications();
 }
 

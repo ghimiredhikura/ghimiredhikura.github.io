@@ -6,7 +6,7 @@
 <meta name="description" content="Research publications by Deepak Ghimire, with summaries, manuscript figures, and links to papers, PDFs, and code.">
 <title>Research Publications | Deepak Ghimire, Ph.D.</title>
 <link rel="stylesheet" href="assets/css/styles.css?v=7">
-<link rel="stylesheet" href="assets/css/redesign.css?v=92">
+<link rel="stylesheet" href="assets/css/redesign.css?v=93">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -37,11 +37,19 @@
 <button type="button" class="filter-button" data-filter="health" aria-pressed="false">Healthcare AI</button>
 <button type="button" class="filter-button" data-filter="systems" aria-pressed="false">Systems</button>
 </div>
+<label class="publication-type-control">
+  <span>Publication type</span>
+  <select data-publication-type>
+    <option value="all">All types</option>
+    <option value="journal">Journal articles</option>
+    <option value="conference">Conference papers</option>
+  </select>
+</label>
 <p class="publication-count" data-publication-count role="status"></p>
 </div>
 </section>
 <section class="publication-list" data-publication-list aria-label="Selected publications"></section>
-<p class="publication-empty" data-publication-empty hidden>No matching papers. Try another search or choose “All”.</p>
+<p class="publication-empty" data-publication-empty hidden>No matching papers. Try a different search, topic, or publication type.</p>
 <noscript>Enable JavaScript to view the publication list.</noscript>
 <section class="other-publications" id="additional-papers">
 <div class="section-heading">
@@ -74,7 +82,7 @@
 <p>Deepak Ghimire, Ph.D. - Computer Vision, Edge AI, Robotics, and Autonomous Systems</p>
 <p class="copyright">&copy; 2026 Deepak Ghimire. All rights reserved.</p>
 </footer>
-<script src="assets/js/publications-data.js?v=9"></script>
-<script src="assets/js/main.js?v=13"></script>
+<script src="assets/js/publications-data.js?v=10"></script>
+<script src="assets/js/main.js?v=14"></script>
 </body>
 </html>

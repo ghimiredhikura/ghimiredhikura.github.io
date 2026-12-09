@@ -86,6 +86,7 @@ Add the new object near the top of `window.PUBLICATIONS` in `assets/js/publicati
 ```js
 {
   topic: "vision",
+  type: "journal",
   venue: "Journal Name, 2026 · Q1 Journal",
   title: "Exact English Paper Title",
   summary: "A short two or three sentence explanation for a general technical reader.",
@@ -107,6 +108,8 @@ Allowed `topic` values correspond to the existing filters:
 ```text
 edge-ai | vision | agri | health | systems
 ```
+
+Set `type` to `journal` or `conference` so the paper appears under the corresponding publication type in both languages.
 
 Common link types are:
 
@@ -168,7 +171,7 @@ Example English entry:
 </li>
 ```
 
-Use `journal` or `conf` on `.other-pub-type` to retain the existing visual style.
+Use `journal` or `conf` on `.other-pub-type` to set the publication type and its badge style.
 
 ## Add a Recent News Item
 

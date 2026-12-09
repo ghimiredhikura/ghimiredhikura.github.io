@@ -4,6 +4,7 @@
   To add a new paper, copy this shape into the PUBLICATIONS array:
   {
     topic: "edge-ai", // edge-ai | vision | agri | health | systems
+    type: "journal", // journal | conference
     venue: "Venue name · Journal/Conference",
     title: "Paper title",
     summary: "Two or three sentence short summary shown before Expand.",
@@ -24,6 +25,7 @@
 window.PUBLICATIONS = [
   {
     "topic": "edge-ai",
+    "type": "journal",
     "venue": "Mathematics, 2026 · MDPI Journal",
     "title": "Detail–Context Adaptive Structured Pruning Under Spatial Dependence for Multitemporal Landslide Segmentation",
     "summary": "Introduces DCAP to make deep learning models for landslide mapping smaller and faster. It combines task-aware channel pruning with spatially separated evaluation of pre- and post-event satellite imagery, reducing computation by about 70% and parameters by about 89% in the evaluated configuration.",
@@ -39,6 +41,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "health",
+    "type": "journal",
     "venue": "Scientific Reports, 2026 · Published online",
     "title": "CDAI and DAS28-CRP agreement in rheumatoid arthritis: a tertiary-care cross-sectional study with exploratory machine learning",
     "summary": "Compares two measures of rheumatoid arthritis activity in 139 patients in Nepal, alongside exploratory machine learning. The findings inform assessment where laboratory testing is limited; the machine-learning analyses are preliminary and require external validation.",
@@ -54,6 +57,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "edge-ai",
+    "type": "journal",
     "venue": "Electronics, 2026 · MDPI Journal",
     "title": "GeoBASP: Geography-Aware Structured Pruning for Landslide-Scar Segmentation in the Nepal Himalaya",
     "summary": "Introduces GeoBASP, a geography-, boundary-, and scar-aware structured pruning method for compact landslide-scar segmentation in Nepal's Koshi Basin. Across ResNet-50 U-Net, ConvNeXt-V2-Tiny U-Net, and SegFormer-B2, moderate pruning reduced computation while retaining competitive segmentation accuracy under spatially separated validation.",
@@ -81,6 +85,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "systems",
+    "type": "journal",
     "venue": "Sustainability, 2026 · MDPI Journal",
     "title": "Public Enterprise Decline and the Industrial Replacement Gap in Nepal: Evidence from Product-Level Trade Data and Explainable Machine Learning",
     "summary": "Examines whether Nepal developed enough domestic industrial capacity after the decline of public enterprises. Product-level trade data, enterprise records, and explainable machine learning reveal persistent manufacturing stagnation and substantial gaps between lost public production and its domestic replacement.",
@@ -113,6 +118,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "vision",
+    "type": "journal",
     "venue": "Sensors, 2026 · MDPI Journal",
     "title": "STV-FSANet: Track-Level Spatio-Temporal Verification for Fire and Smoke Alarm Validation in Video Surveillance",
     "summary": "Presents a detect-track-verify framework that distinguishes real fire and smoke from difficult false alarms such as reflections, clouds, mist, and steam. A dual-branch recurrent model combines appearance and motion geometry across video tracks for fast, reliable online verification.",
@@ -140,6 +146,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "agri",
+    "type": "journal",
     "venue": "Agriculture, 2026 · MDPI Journal",
     "title": "Vision-Based Strawberry Ripeness Grading for Harvest Decision Support in Smart Greenhouses",
     "summary": "Uses a two-stage computer vision system to locate strawberries and grade five ripeness levels for harvest decisions. The model combines RGB, Excess Green, and Hue information with multi-scale feature fusion to better distinguish subtle transitions between adjacent ripeness stages.",
@@ -162,6 +169,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "edge-ai",
+    "type": "conference",
     "venue": "WACV 2026, Tucson, USA · IEEE/CVF Conference",
     "title": "One-Cycle Structured Pruning via Stability-Driven Subnetwork Search",
     "summary": "Introduces a one-cycle structured pruning strategy that searches for stable subnetworks while the model is being compressed. The goal is to make deep vision models lighter and more deployable without relying on a long, multi-stage pruning pipeline.",
@@ -194,6 +202,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "health",
+    "type": "journal",
     "venue": "Diagnostics, 2026, Q1 Journal",
     "title": "Precision Biomarker Identification in Gynecological Cancers Using Coexpression Networks and Attention-Based LSTM in Healthcare 4.0",
     "summary": "Background: Cervical cancer (CC) and ovarian cancer (OC) are among the most prevalent and lethal gynecological malignancies in women, necessitating the identification of reliable biomarkers for early diagnosis and prognosis.",
@@ -216,6 +225,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "health",
+    "type": "journal",
     "venue": "Diagnostics, 2025, Q1 Journal",
     "title": "Temporal Trends and Machine Learning-Based Risk Prediction of Female Infertility: A Cross-Cohort Analysis Using NHANES Data (2015-2023)",
     "summary": "Background: Female infertility represents a significant global public health concern, yet its evolving trends and data-driven risk prediction remain under examined in nationally representative cohorts. This study investigates temporal changes in infertility prevalence and evaluates Machine Learning (ML) models for infertility risk prediction.",
@@ -238,6 +248,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "health",
+    "type": "journal",
     "venue": "Sensors, 2025 · Q2 Journal",
     "title": "FUSE-Net: Multi-Scale CNN for NIR Band Prediction from RGB Using GNDVI-Guided Green Channel Enhancement",
     "summary": "Predicts near-infrared information from ordinary RGB imagery using a multi-scale CNN and GNDVI-guided enhancement. This can reduce reliance on expensive sensors while supporting crop health monitoring and smart vertical farming applications.",
@@ -260,6 +271,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "health",
+    "type": "journal",
     "venue": "Diagnostics, 2025 · Q1 Journal",
     "title": "Association of Polycystic Ovary Syndrome with Clinical, Physical, and Reproductive Factors: A Data-Driven Analysis",
     "summary": "Uses data-driven clinical analysis to examine how PCOS relates to reproductive, physical, and health factors. The work supports more evidence-based interpretation of clinical indicators and risk patterns in women's health data.",
@@ -282,6 +294,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "health",
+    "type": "journal",
     "venue": "IEEE Access, 2025 · Q2 Open Access",
     "title": "Federated Explainable AI-Based Alzheimer's Disease Prediction With Multimodal Data",
     "summary": "Combines federated learning and explainable AI to predict Alzheimer's disease from multimodal clinical and imaging-related data. The approach targets privacy-aware healthcare AI while keeping model decisions more interpretable for medical analysis.",
@@ -304,6 +317,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "vision",
+    "type": "conference",
     "venue": "IICC 2025, Jeonju, South Korea · Conference / arXiv",
     "title": "Study on Real-Time Road Surface Reconstruction Using Stereo Vision",
     "summary": "Studies stereo-vision-based reconstruction for real-time understanding of road surfaces. The work is relevant to autonomous mobility and field robotics where ground shape, surface quality, and depth cues must be estimated from camera data.",
@@ -331,6 +345,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "agri",
+    "type": "journal",
     "venue": "Smart Media Journal, 2024",
     "title": "Searching Spectrum Band of Crop Area Based on Deep Learning Using Hyper-spectral Image",
     "summary": "Uses deep learning with hyperspectral imagery to search for informative spectral bands in crop regions. The study supports more efficient agricultural sensing by identifying which wavelength ranges are most useful for crop-area analysis.",
@@ -348,6 +363,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "edge-ai",
+    "type": "conference",
     "venue": "ICCAS 2024, Jeju, South Korea · IEEE Conference",
     "title": "A Study of Structured Pruning for Hybrid Neural Networks",
     "summary": "Examines structured pruning strategies for hybrid neural networks, with attention to deployment efficiency. The paper contributes to the broader goal of reducing neural-network complexity while maintaining practical model performance.",
@@ -365,6 +381,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "health",
+    "type": "journal",
     "venue": "IEEE Access, 2024 · Q2 Open Access",
     "title": "Exploring Deep Learning and Machine Learning Approaches for Brain Hemorrhage Detection",
     "summary": "Compares machine learning and deep learning approaches for automated brain hemorrhage detection. The paper helps organize model choices and performance tradeoffs for medical image analysis tasks where rapid and accurate detection is important.",
@@ -387,6 +404,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "health",
+    "type": "journal",
     "venue": "Electronics, 2024 · Q2 Journal",
     "title": "Exploring Machine Learning for Predicting Cerebral Stroke: A Study in Discovery",
     "summary": "Applies machine learning models to discover predictive patterns for cerebral stroke risk. The study explores how clinical and related data can be modeled to support early risk assessment and data-driven discovery.",
@@ -409,6 +427,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "health",
+    "type": "journal",
     "venue": "IEEE Access, 2023 · Q2 Open Access",
     "title": "A Review on the Detection Techniques of Polycystic Ovary Syndrome Using Machine Learning",
     "summary": "Reviews machine-learning methods, datasets, and feature patterns used for PCOS detection. It is useful as a clinical-AI overview for understanding existing approaches, limitations, and opportunities for decision-support systems.",
@@ -431,6 +450,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "health",
+    "type": "journal",
     "venue": "IEEE Access, 2023 · Q2 Open Access",
     "title": "RNN-CNN Based Cancer Prediction Model for Gene Expression",
     "summary": "Combines recurrent and convolutional neural-network components for cancer prediction using gene-expression data. The architecture is designed to capture both sequential and local patterns in biomedical signals.",
@@ -453,6 +473,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "edge-ai",
+    "type": "journal",
     "venue": "Image and Vision Computing, 2023 · Q1 Journal",
     "title": "Loss-Aware Automatic Selection of Structured Pruning Criteria for Deep Neural Network Acceleration",
     "summary": "Automatically selects structured pruning criteria by observing loss behavior during compression. This helps compressed neural networks retain accuracy while improving inference speed and reducing model complexity.",
@@ -480,6 +501,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "systems",
+    "type": "journal",
     "venue": "Electronics, 2023 · Q2 Journal",
     "title": "Healthcare Internet of Things (H-IoT): Current Trends, Future Prospects, Applications, Challenges, and Security Issues",
     "summary": "Surveys healthcare IoT applications, current trends, security concerns, and future prospects. The paper connects sensing, connected devices, healthcare services, and privacy/security issues in modern H-IoT systems.",
@@ -502,6 +524,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "edge-ai",
+    "type": "journal",
     "venue": "Applied Sciences, 2022 · Q2 Journal",
     "title": "Magnitude and Similarity Based Variable Rate Filter Pruning for Efficient Convolution Neural Networks",
     "summary": "Removes convolutional filters using both magnitude and similarity cues, with variable pruning rates across layers. The method targets efficient CNN inference while trying to preserve representation quality and accuracy.",
@@ -529,6 +552,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "edge-ai",
+    "type": "journal",
     "venue": "Electronics, 2022 · Q2 Journal",
     "title": "A Survey on Efficient Convolutional Neural Networks and Hardware Acceleration",
     "summary": "Reviews compact CNN architectures, pruning, quantization, and hardware acceleration strategies. It provides a broad map of techniques for making deep learning practical on constrained and embedded platforms.",
@@ -551,6 +575,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "vision",
+    "type": "conference",
     "venue": "ACIVS 2017, Antwerp, Belgium · Springer LNCS Conference",
     "title": "Facial Expression Recognition Using Local Region Specific Dense Optical Flow and LBP Features",
     "summary": "Combines dense optical flow and LBP features extracted from local facial regions. The method captures both motion and texture cues, improving expression recognition in image sequences.",
@@ -568,6 +593,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "vision",
+    "type": "conference",
     "venue": "IWPR 2016, Japan · SPIE Conference",
     "title": "Object Tracking via Background Subtraction for Monitoring Illegal Activity in Crossroad",
     "summary": "Tracks vehicles and pedestrians at intersections using background subtraction. The system is designed to monitor illegal crossing behavior and support automated traffic-surveillance analysis.",
@@ -585,6 +611,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "vision",
+    "type": "journal",
     "venue": "Multimedia Tools and Applications, 2016",
     "title": "Facial Expression Recognition Based on Local Region Specific Features and Support Vector Machines",
     "summary": "Improves expression recognition by extracting discriminative features from local facial regions. These features are classified with SVMs to capture expression-related variation more effectively than using global facial appearance alone.",
@@ -607,6 +634,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "vision",
+    "type": "journal",
     "venue": "Multimedia Tools and Applications, 2016",
     "title": "Recognition of Facial Expressions Based on Salient Geometric Features and Support Vector Machines",
     "summary": "Uses salient geometric facial features and SVM classification for facial expression recognition. The work focuses on shape and landmark-based cues, complementing appearance-based facial analysis approaches.",
@@ -629,6 +657,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "vision",
+    "type": "journal",
     "venue": "Multimedia Tools and Applications, 2016",
     "title": "Online Sequential Extreme Learning Machine-Based Co-Training for Dynamic Moving Cast Shadow Detection",
     "summary": "Detects moving cast shadows in video using an online sequential extreme learning machine combined with a co-training scheme. Color, texture, gradient, and image-patch similarity features let the classifier keep adapting to dynamic lighting and scene changes without full retraining.",
@@ -651,6 +680,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "vision",
+    "type": "conference",
     "venue": "GST 2015, South Korea · Conference / arXiv",
     "title": "Real-Time Sleepiness Detection for Driver State Monitoring System",
     "summary": "Detects driver sleepiness in real time for driver monitoring and ADAS safety applications. The work connects computer vision perception with practical in-vehicle safety systems where fast response is essential.",
@@ -678,6 +708,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "vision",
+    "type": "conference",
     "venue": "ICDIM 2015, Jeju, South Korea · IEEE Conference",
     "title": "Facial Expression Recognition Based on Region Specific Appearance and Geometric Features",
     "summary": "Combines region-specific appearance features with geometric facial cues for expression recognition. The method uses complementary information from facial texture and shape to improve robustness.",
@@ -695,6 +726,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "vision",
+    "type": "conference",
     "venue": "SPIE Medical Imaging 2014, San Diego, USA · Conference",
     "title": "A Local Technique for Contrast Preserving Medical Image Enhancement",
     "summary": "Enhances medical images using a local contrast-preserving technique. The goal is to improve visual interpretability without destroying subtle image details that may matter in medical analysis.",
@@ -712,6 +744,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "vision",
+    "type": "journal",
     "venue": "Sensors, 2013 · Q2 Journal",
     "title": "Geometric Feature-Based Facial Expression Recognition in Image Sequences Using Multi-Class AdaBoost and Support Vector Machines",
     "summary": "Uses geometric facial features with multi-class AdaBoost and SVMs to recognize expressions in image sequences. The work emphasizes temporal facial shape information rather than relying only on static appearance.",
@@ -739,6 +772,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "vision",
+    "type": "journal",
     "venue": "Smart Media Journal, 2012 · Journal / arXiv",
     "title": "Comparison of Two Methods for Stationary Incident Detection Based on Background Image",
     "summary": "Compares two background-image-based methods for detecting stationary incidents in surveillance scenes. The work fits the traffic-monitoring line of research, where reliable background modeling is important for abnormal-event detection.",
@@ -761,6 +795,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "vision",
+    "type": "conference",
     "venue": "ICGIP 2013, Hong Kong, China · SPIE Conference",
     "title": "Automatic Facial Expression Recognition Based on Features Extracted from Tracking of Landmarks",
     "summary": "Tracks facial landmarks over image sequences and extracts expression-related features from their movement. The paper contributes to automatic expression recognition using dynamic geometric facial information.",
@@ -778,6 +813,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "vision",
+    "type": "conference",
     "venue": "SCET 2012, Xi'an, China · IEEE Conference",
     "title": "A Lighting Insensitive Face Detection Method on Color Images",
     "summary": "Designs a color-image face detector that is more robust to lighting variation. The approach targets practical face-detection conditions where illumination can change significantly across scenes.",
@@ -795,6 +831,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "vision",
+    "type": "conference",
     "venue": "PSIVT 2011, Gwangju, South Korea · Springer LNCS Conference",
     "title": "Nonlinear Transfer Function-Based Image Detail Preserving Dynamic Range Compression for Color Image Enhancement",
     "summary": "Compresses image dynamic range while preserving important visual details. The method improves color image enhancement by using nonlinear transfer behavior designed to avoid flattening local structure.",
@@ -812,6 +849,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "vision",
+    "type": "journal",
     "venue": "IEEE Transactions on Consumer Electronics, 2011 · Q1",
     "title": "Nonlinear Transfer Function-Based Local Approach for Color Image Enhancement",
     "summary": "Enhances color images through local nonlinear transfer functions while preserving details. The paper addresses common image-enhancement problems where global contrast changes can damage local visual quality.",
@@ -829,6 +867,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "vision",
+    "type": "journal",
     "venue": "International Journal of Contents, 2010",
     "title": "Infrared Sensitive Camera Based Finger-Friendly Interactive Display System",
     "summary": "Builds a touchless interaction system that maps fingertip positions from an infrared-sensitive camera to large-display coordinates. The work demonstrates early practical computer-vision interaction beyond keyboard and mouse input.",
@@ -851,6 +890,7 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "vision",
+    "type": "conference",
     "venue": "PSIVT 2010, Singapore · IEEE Conference",
     "title": "Color Image Enhancement in HSV Space Using Nonlinear Transfer Function and Neighborhood Dependent Approach with Preserving Details",
     "summary": "Enhances color images in HSV space using nonlinear transfer functions and neighborhood-dependent information. The method aims to improve visual quality while preserving fine image details and natural color appearance.",
