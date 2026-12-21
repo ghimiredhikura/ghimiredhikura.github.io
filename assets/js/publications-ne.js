@@ -1,6 +1,7 @@
 // Paper titles and expanded abstracts stay in their original publication language.
 // These short Nepali summaries are keyed by title so English list reordering is safe.
 window.PUBLICATION_TITLES_NE = {
+  "Mind the Evidence: LLM-Aligned Visual Token Compression for VLMs": "दृश्य र भाषा बुझ्ने एआईलाई छरितो बनाउन आवश्यक दृश्य सूचना जोगाउँदै टोकन घटाउने LAVIC विधि",
   "Detail–Context Adaptive Structured Pruning Under Spatial Dependence for Multitemporal Landslide Segmentation": "विभिन्न समयका भूउपग्रह तस्वीरबाट पहिरो छुट्याउने गहन सिकाइ मोडेल हलुका बनाउने DCAP विधि",
   "CDAI and DAS28-CRP agreement in rheumatoid arthritis: a tertiary-care cross-sectional study with exploratory machine learning": "रुमेटोइड बाथरोगको सक्रियता मापन गर्ने दुई सूचकको तुलना र यन्त्र सिकाइको प्रारम्भिक अध्ययन",
   "GeoBASP: Geography-Aware Structured Pruning for Landslide-Scar Segmentation in the Nepal Himalaya": "नेपाल हिमालयमा पहिरोका दाग छुट्याउने एआई मोडेललाई भूगोलअनुसार हलुका बनाउने GeoBASP विधि",
@@ -43,6 +44,7 @@ window.PUBLICATION_TITLES_NE = {
 };
 
 window.PUBLICATION_SUMMARIES_NE = {
+  "Mind the Evidence: LLM-Aligned Visual Token Compression for VLMs": "तस्बिर र भिडियोबारे सोधिएका प्रश्नको जवाफ दिने एआई मोडेललाई छिटो चलाउने अध्ययन हो। LAVIC विधिले भाषा मोडेललाई उपयोगी हुने दृश्य जानकारी जोगाउँछ, प्रश्नअनुसार बाँकी सूचनालाई समूहमा समेट्छ र मोडेलका विभिन्न तहमा गणनाको भार घटाउँछ। थप तालिम नदिई कम दृश्य टोकन (सूचनाका साना एकाइ) प्रयोग गरेर पनि राम्रो नतिजा प्राप्त भएको छ।",
   "Detail–Context Adaptive Structured Pruning Under Spatial Dependence for Multitemporal Landslide Segmentation": "पहिरो जानुअघि र पछिका भूउपग्रह तस्वीर हेरेर पहिरो गएको क्षेत्र छुट्याउने एआई मोडेलको आकार र गणना खर्च घटाउने अध्ययन हो। DCAP ले दृश्यका साना विवरण र वरपरको परिवेश बुझ्न उपयोगी भाग जोगाउँदै कम उपयोगी भाग हटाउँछ। परीक्षण गरिएको अवस्थामा गणना करिब ७०% र मोडेलका सिकाइएका मानहरूको सङ्ख्या करिब ८९% घट्यो; नतिजा जाँच्दा भौगोलिक रूपमा छुट्टिएका क्षेत्र प्रयोग गरिए।",
   "CDAI and DAS28-CRP agreement in rheumatoid arthritis: a tertiary-care cross-sectional study with exploratory machine learning": "नेपालका १३९ बिरामीको तथ्याङ्कबाट रुमेटोइड बाथरोग कति सक्रिय छ भन्ने मापन गर्ने CDAI र DAS28-CRP सूचकको तुलना गरिएको छ। प्रयोगशाला परीक्षण सहज नहुने ठाउँमा रोगको अवस्था कसरी मूल्याङ्कन गर्ने भन्ने यसको मुख्य चासो हो। यन्त्र सिकाइबाट अवस्था अनुमान गर्ने प्रयास पनि गरिएको छ, तर त्यो प्रारम्भिक अध्ययन भएकाले अरू बिरामीको तथ्याङ्कमा थप परीक्षण आवश्यक छ।",
   "GeoBASP: Geography-Aware Structured Pruning for Landslide-Scar Segmentation in the Nepal Himalaya": "नेपालको कोशी जलाधारका उपग्रह तस्वीरमा पहिरोले बनाएका दाग छुट्याउने एआई मोडेललाई कम गणना र भण्डारणमा चलाउन GeoBASP विधि विकास गरिएको छ। यसले भूगोल, पहिरोको सीमा, साना दाग र झुक्याउने गैर-पहिरो क्षेत्रलाई ध्यानमा राखेर मोडेलका अनावश्यक च्यानल हटाउँछ; मध्यम तहको छँटाइमा गणनाको भार घटाउँदै नतिजा धेरै हदसम्म जोगियो।",

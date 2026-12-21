@@ -911,7 +911,29 @@ html[lang="ne"] .skill-group h3 {
   font-size: 1rem;
 }
 .pub-body { padding: 4px 0; }
-.publication-card h2 { font-size: 1.25rem; }
+.publication-card h2 {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 1.25rem;
+}
+.publication-number {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.1em;
+  padding: 2px 4px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--muted);
+  background: var(--surface-tint);
+  font-size: var(--minimum-text-size);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+.publication-card h2 .publication-number { margin-top: .13em; }
 .pub-original-title,
 .other-pub-original {
   display: block;

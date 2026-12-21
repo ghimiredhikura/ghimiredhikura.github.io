@@ -25,6 +25,21 @@
 window.PUBLICATIONS = [
   {
     "topic": "edge-ai",
+    "type": "conference",
+    "venue": "ICLR 2027 · Accepted for publication",
+    "title": "Mind the Evidence: LLM-Aligned Visual Token Compression for VLMs",
+    "summary": "Introduces LAVIC, a method for making vision-language models more efficient without additional training. It preserves visual information useful to the language model, summarizes discarded tokens according to the query, and adjusts compression across layers. Experiments on image and video tasks show competitive performance with substantially fewer visual tokens.",
+    "image": "assets/images/iclr-2027-lavic.webp",
+    "imageAlt": "Visual token compression comparison showing query-anchor-guided groups in LAVIC alongside SparseVLM and VisionTrim",
+    "icon": "",
+    "links": [
+      { "label": "Paper", "url": "https://openreview.net/forum?id=kPZaBiizAj", "type": "paper" },
+      { "label": "PDF", "url": "https://openreview.net/pdf?id=kPZaBiizAj", "type": "pdf" }
+    ],
+    "detailsHtml": "<dl><div><dt>Venue</dt><dd>The Fifteenth International Conference on Learning Representations (ICLR 2027). Accepted for publication.</dd></div><div><dt>Authors</dt><dd class=\"author-list\">Dayoung Kil, <strong>Deepak Ghimire</strong>, Seong-heum Kim, Jaesik Park, Yu-Wing Tai</dd></div><div><dt>Method</dt><dd>LAVIC scores visual tokens by the differences that survive projection into the language model's representation, combines information using query-dependent groups, and varies the number of tokens processed across layers. The approach reduces inference costs while preserving much of the original model's performance at high compression levels.</dd></div><div><dt>Figure</dt><dd>Comparison illustration from the paper, sourced from <a href=\"https://jaesik.info/publications\" target=\"_blank\" rel=\"noopener\">co-author Jaesik Park’s publication page</a> and cropped to remove excess white space.</dd></div></dl>"
+  },
+  {
+    "topic": "edge-ai",
     "type": "journal",
     "venue": "Mathematics, 2026 · MDPI Journal",
     "title": "Detail–Context Adaptive Structured Pruning Under Spatial Dependence for Multitemporal Landslide Segmentation",

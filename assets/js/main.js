@@ -542,6 +542,14 @@ if (search && publicationList && additionalPapers) {
     type: element.dataset.type || (element.querySelector(".other-pub-type.conf") ? "conference" : "journal"),
     searchText: normalizeSearch(element.textContent),
   }));
+  // Number the full list once, so filtering preserves each paper's original position.
+  entries.forEach(({ element }, index) => {
+    const number = document.createElement("span");
+    const label = String(index + 1).padStart(2, "0");
+    number.className = "publication-number";
+    number.textContent = isNepali ? nepaliDigits(label) : label;
+    element.querySelector(".pub-body h2, .other-pub-head").prepend(number);
+  });
   let topic = "all";
 
   const updatePublications = () => {
@@ -557,9 +565,12 @@ if (search && publicationList && additionalPapers) {
     const visibleCount = visibleCards + visibleArchive;
     publicationList.hidden = visibleCards === 0;
     additionalPapers.hidden = visibleArchive === 0;
+    const allVisible = visibleCount === entries.length;
     count.textContent = isNepali
-      ? `${nepaliDigits(visibleCount)} / ${nepaliDigits(entries.length)} छानिएका शोधपत्र`
-      : `${visibleCount} of ${entries.length} papers`;
+      ? (allVisible
+        ? `${nepaliDigits(entries.length)} शोधपत्र`
+        : `${nepaliDigits(entries.length)} मध्ये ${nepaliDigits(visibleCount)} शोधपत्र`)
+      : (allVisible ? `${entries.length} papers` : `${visibleCount} of ${entries.length} papers`);
     empty.hidden = visibleCount > 0;
   };
 
