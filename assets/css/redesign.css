@@ -12,6 +12,7 @@
   --ink: #14262b;
   --muted: #3d5058;
   --paper: #fff;
+  --outer-background: #ebe9e6;
   --surface: #fff;
   --surface-muted: #fafafa;
   --surface-tint: #eff6ff;
@@ -25,6 +26,7 @@
   --shadow: 0 22px 56px rgba(17, 54, 58, .11);
   --radius: 3px;
   --max: 1160px;
+  --site-frame-width: calc(var(--max) + 96px);
   --page-gutter: clamp(18px, 4vw, 48px);
   --section-gap: 32px;
   --minimum-text-size: .88rem;
@@ -45,16 +47,30 @@
 html[lang="en"] { --hero-card-max: 502px; --hero-portrait-height: 350px; }
 html[lang="ne"] { --hero-card-max: 507px; --hero-portrait-height: 354px; }
 
-html { scroll-padding-top: 92px; }
+html {
+  scroll-padding-top: 92px;
+  background: var(--outer-background);
+}
 body {
   position: relative;
   isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: var(--site-frame-width);
+  margin-inline: auto;
   background-color: var(--paper);
   background-image: radial-gradient(ellipse at 60% 0%, rgba(37, 99, 235, .075), rgba(239, 246, 255, .45) 42%, rgba(255, 255, 255, 0) 74%);
   background-position: center 80px;
   background-size: 100% 620px;
   background-repeat: no-repeat;
   font-family: Inter, "Noto Sans Devanagari", "Nirmala UI", "Segoe UI", Arial, sans-serif;
+}
+@media screen and (min-width: 901px) {
+  body {
+    width: calc(100% - 24px);
+    box-shadow: 0 0 28px rgba(20, 38, 43, .10), 0 0 0 1px rgba(20, 38, 43, .055);
+  }
 }
 /* A quiet grid fades into the white page beneath the introductory content. */
 body::before {
@@ -1082,12 +1098,11 @@ html[lang="ne"] .skill-group h3 {
 .generated-tile.green { background: #e7eee3; }
 .editorial-guide { margin: 9px 0 23px; padding: 20px; }
 .site-footer {
-  width: min(var(--max), calc(100% - var(--page-gutter) - var(--page-gutter)));
-  padding: 19px 0 26px;
+  width: 100%;
+  margin-top: auto;
+  padding: 19px max(var(--page-gutter), calc((100% - var(--max)) / 2)) 26px;
   gap: 11px;
   background: var(--surface-muted);
-  box-shadow: 0 0 0 100vmax var(--surface-muted);
-  clip-path: inset(0 -100vmax);
 }
 .site-footer .copyright { opacity: 1; }
 html[lang="ne"] .timeline details[open] summary::before,
@@ -1144,7 +1159,8 @@ html[lang="ne"] .pub-details[open] summary::before { content: "लुकाउ�
   }
   html[lang="en"] { --hero-card-max: 455px; --hero-portrait-height: min(82vw, 326px); }
   html[lang="ne"] { --hero-card-max: 459px; --hero-portrait-height: min(83vw, 329px); }
-  main, .site-footer { width: min(var(--max), calc(100% - 36px)); }
+  main { width: min(var(--max), calc(100% - 36px)); }
+  .site-footer { padding-inline: 18px; }
   .site-header { width: 100%; min-height: 66px; gap: 10px; padding: 9px 18px; }
   .site-nav { right: 18px; width: min(310px, calc(100vw - 36px)); }
   .brand > span:last-child { font-size: .88rem; white-space: normal; line-height: 1.35; }
@@ -1276,9 +1292,12 @@ html[lang="ne"] .pub-details[open] summary::before { content: "लुकाउ�
 }
 
 @media print {
+  html { background: #fff; }
+  body { max-width: none; }
   .quick-menu { display: none !important; }
   .has-quick-menu main,
   .has-quick-menu .site-footer { width: 100%; margin: 0; }
+  .site-footer { padding-inline: 0; }
 }
 
 /* Match the reference site's 0.88rem minimum for readable supporting text. */

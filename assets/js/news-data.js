@@ -18,6 +18,14 @@
 
 window.NEWS = [
   {
+    date: "2026-12",
+    tag: "conference",
+    tagLabel: "Accepted",
+    text: "LAVIC visual token compression for vision-language models accepted at ICLR 2027.",
+    url: "https://openreview.net/forum?id=kPZaBiizAj",
+    linkLabel: "Read paper"
+  },
+  {
     date: "2026-11",
     tag: "journal",
     tagLabel: "Published",

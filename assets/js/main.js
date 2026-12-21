@@ -409,6 +409,7 @@ const newsHighlights = [
   "Discover Artificial Intelligence",
   "Springer Nature",
   "IEEE Access",
+  "ICLR 2027",
   "WACV 2026",
   "MDPI Sustainability",
   "MDPI Sensors",

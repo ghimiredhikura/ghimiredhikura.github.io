@@ -1,6 +1,12 @@
 // Nepali copy for the same dated updates shown on the English homepage.
 window.NEWS = [
   {
+    date: "2026-12", tag: "conference", tagLabel: "स्वीकृत",
+    text: "दृश्य र भाषा बुझ्ने एआईलाई कम गणनामा चलाउने LAVIC अध्ययन ICLR 2027 मा स्वीकृत भयो।",
+    url: "https://openreview.net/forum?id=kPZaBiizAj",
+    linkLabel: "शोधपत्र पढ्नुहोस्"
+  },
+  {
     date: "2026-11", tag: "journal", tagLabel: "प्रकाशित",
     text: "भूउपग्रह तस्वीरबाट पहिरो छुट्याउने एआई मोडेल हलुका बनाउने DCAP अध्ययन MDPI Mathematics मा प्रकाशित भयो।",
     url: "https://www.mdpi.com/2227-7390/14/23/4304",
