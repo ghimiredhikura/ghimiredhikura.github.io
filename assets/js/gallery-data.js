@@ -27,6 +27,7 @@ const galleryAlbums = [
     category: "personal",
     title: { en: "A random day in Seoul", ne: "सोलमा बिताएको एक दिन" },
     date: { en: "24 October 2023", ne: "२४ अक्टोबर २०२३" },
+    shortDate: { en: "Oct 2023", ne: "अक्टो. २०२३" },
     place: { en: "Gwanghwamun, Seoul, Korea", ne: "ग्वाङ्ह्वामुन, सोल, कोरिया" },
     photos: [
       { file: "seoul-2023-square.webp", en: "A walk through Gwanghwamun Square in Seoul.", ne: "सोलको ग्वाङ्ह्वामुन चोकमा घुमफिर।" },
@@ -37,6 +38,7 @@ const galleryAlbums = [
     category: "travel",
     title: { en: "Summer by the Korean coast", ne: "कोरियाको समुद्री किनारमा" },
     date: { en: "August 2023", ne: "अगस्ट २०२३" },
+    shortDate: { en: "Aug 2023", ne: "अगस्ट २०२३" },
     place: { en: "Korea", ne: "कोरिया" },
     photos: [
       { file: "korea-coast-2023-beach.webp", en: "A sunny summer day at the beach.", ne: "गर्मीको घाम लागेको दिन समुद्री किनारमा।" },
@@ -47,6 +49,7 @@ const galleryAlbums = [
     category: "nepal",
     title: { en: "A day in Sundarijal", ne: "सुन्दरीजलको एक दिन" },
     date: { en: "5 November 2021", ne: "५ नोभेम्बर २०२१" },
+    shortDate: { en: "Nov 2021", ne: "नोभे. २०२१" },
     place: { en: "Kathmandu, Nepal", ne: "काठमाडौं, नेपाल" },
     photos: [
       { file: "sundarijal-2021-trail.webp", en: "Walking the forest trail in Sundarijal.", ne: "सुन्दरीजलको जङ्गलको बाटोमा हिँड्दै।" },
@@ -78,6 +81,7 @@ const galleryAlbums = [
     category: "conferences",
     title: { en: "ACIVS 2017 — Belgium & Germany", ne: "एसीआईभीएस २०१७ — बेल्जियम र जर्मनी भ्रमण" },
     date: { en: "September 2017", ne: "सेप्टेम्बर २०१७" },
+    shortDate: { en: "Sep 2017", ne: "सेप्टे. २०१७" },
     place: { en: "Antwerp, Brussels & Frankfurt", ne: "एन्टवर्प, ब्रसेल्स र फ्राङ्कफर्ट" },
     photos: [
       { file: "acivs-2017-talk.webp", en: "Research presentation on facial expression recognition at ACIVS in Antwerp.", ne: "एन्टवर्पमा एसीआईभीएस सम्मेलनमा अनुहारको भाव पहिचानसम्बन्धी अनुसन्धान प्रस्तुत गर्दै।", tone: "dark" },
@@ -96,6 +100,7 @@ const galleryAlbums = [
     category: "work",
     title: { en: "Office outing in Jeonju", ne: "सहकर्मीहरूसँग जिओन्जु घुम्दा" },
     date: { en: "28–30 October 2016", ne: "२८–३० अक्टोबर २०१६" },
+    shortDate: { en: "Oct 2016", ne: "अक्टो. २०१६" },
     place: { en: "Jeonju, Korea", ne: "जिओन्जु, कोरिया" },
     photos: [
       { file: "jeonju-2016-colleagues.webp", en: "An autumn outing with colleagues in Jeonju.", ne: "जिओन्जुमा शरद ऋतुमा सहकर्मीहरूसँग घुमफिर।", position: "38% 45%", tone: "muted" },
@@ -106,6 +111,7 @@ const galleryAlbums = [
     category: "conferences",
     title: { en: "IWPR 2016 conference", ne: "आईडब्लूपीआर २०१६ सम्मेलन" },
     date: { en: "12 May 2016", ne: "१२ मे २०१६" },
+    shortDate: { en: "May 2016", ne: "मे २०१६" },
     place: { en: "Tokyo, Japan", ne: "टोकियो, जापान" },
     photos: [
       { file: "iwpr-2016-talk.webp", en: "Presenting computer vision research at the International Workshop on Pattern Recognition.", ne: "प्याटर्न पहिचानसम्बन्धी अन्तर्राष्ट्रिय कार्यशालामा कम्प्युटर दृष्टिको अनुसन्धान प्रस्तुत गर्दै।", tone: "muted" },
@@ -115,6 +121,7 @@ const galleryAlbums = [
     category: "work",
     title: { en: "Ph.D. graduation", ne: "विद्यावारिधिको दीक्षान्त समारोह" },
     date: { en: "22 August 2014", ne: "२२ अगस्ट २०१४" },
+    shortDate: { en: "Aug 2014", ne: "अगस्ट २०१४" },
     place: { en: "Jeonbuk National University, Korea", ne: "जिओनबुक राष्ट्रिय विश्वविद्यालय, कोरिया" },
     photos: [
       { file: "phd-2014-family.webp", en: "Graduation day with my family at Jeonbuk National University.", ne: "जिओनबुक राष्ट्रिय विश्वविद्यालयमा दीक्षान्त समारोहको दिन परिवारसँग।", position: "50% 42%" },
@@ -128,6 +135,7 @@ const galleryAlbums = [
     category: "travel",
     title: { en: "A visit to Seattle", ne: "सियाटल भ्रमण" },
     date: { en: "16–17 March 2014", ne: "१६–१७ मार्च २०१४" },
+    shortDate: { en: "Mar 2014", ne: "मार्च २०१४" },
     place: { en: "Seattle, USA", ne: "सियाटल, अमेरिका" },
     photos: [
       { file: "seattle-2014-space-needle.webp", en: "A souvenir portrait with the Space Needle and Seattle skyline.", ne: "स्पेस निडल र सियाटलको सहरको दृश्यसहितको सम्झनाको फोटो।", position: "58% 40%" },
@@ -140,6 +148,7 @@ const galleryAlbums = [
     category: "work",
     title: { en: "Research visit to Canada", ne: "अनुसन्धानका लागि क्यानडा भ्रमण" },
     date: { en: "February 2014", ne: "फेब्रुअरी २०१४" },
+    shortDate: { en: "Feb 2014", ne: "फेब्रु. २०१४" },
     place: { en: "Simon Fraser University, Canada", ne: "साइमन फ्रेजर विश्वविद्यालय, क्यानडा" },
     photos: [
       { file: "canada-2014-portrait.webp", en: "Enjoying the snow during my research visit to Simon Fraser University.", ne: "साइमन फ्रेजर विश्वविद्यालयमा अनुसन्धानका क्रममा हिउँमा रमाउँदै।", position: "50% 62%" },
@@ -150,6 +159,7 @@ const galleryAlbums = [
     category: "conferences",
     title: { en: "FSKD 2013 conference", ne: "एफएसकेडी २०१३ सम्मेलन" },
     date: { en: "July 2013", ne: "जुलाई २०१३" },
+    shortDate: { en: "Jul 2013", ne: "जुलाई २०१३" },
     place: { en: "Shenyang, China", ne: "शेनयाङ, चीन" },
     photos: [
       { file: "shenyang-2013-talk.webp", en: "A research presentation session at FSKD 2013.", ne: "एफएसकेडी २०१३ सम्मेलनको अनुसन्धान प्रस्तुति सत्र।", tone: "muted" },
@@ -170,6 +180,7 @@ const galleryAlbums = [
     category: "work",
     title: { en: "Master’s graduation", ne: "स्नातकोत्तर तहको दीक्षान्त समारोह" },
     date: { en: "February 2011", ne: "फेब्रुअरी २०११" },
+    shortDate: { en: "Feb 2011", ne: "फेब्रु. २०११" },
     place: { en: "Jeonbuk National University, Korea", ne: "जिओनबुक राष्ट्रिय विश्वविद्यालय, कोरिया" },
     photos: [
       { file: "msc-2011-campus.webp", en: "Celebrating my master’s graduation at the university.", ne: "विश्वविद्यालयमा स्नातकोत्तर तह पूरा गरेको खुसी मनाउँदै।" },

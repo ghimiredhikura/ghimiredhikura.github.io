@@ -219,7 +219,8 @@
     const details = document.createElement("div");
     details.className = "gallery-event-details";
     const date = document.createElement("span");
-    date.textContent = local(album.date);
+    date.textContent = local(album.shortDate || album.date);
+    date.title = local(album.date);
     const total = document.createElement("span");
     total.className = "gallery-mobile-count";
     total.textContent = photoCount(album.photos.length);
