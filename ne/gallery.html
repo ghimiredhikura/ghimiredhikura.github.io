@@ -7,6 +7,7 @@
   <title>फोटो ग्यालरी | दीपक घिमिरे</title>
   <link rel="stylesheet" href="../assets/css/styles.css?v=7">
   <link rel="stylesheet" href="../assets/css/redesign.css?v=95">
+  <link rel="stylesheet" href="../assets/css/gallery.css?v=1">
 </head>
 <body>
   <a class="skip-link" href="#main-content">सीधै मुख्य भागमा जानुहोस्</a>
@@ -28,17 +29,13 @@
       <p class="gallery-status">फोटो थप्दै छु…</p>
     </div>
 
-    <section class="gallery-grid" aria-label="फोटो ग्यालरी">
-      <figure class="gallery-item large">
-        <button class="focus-image-button" type="button" data-full-image="../assets/images/deepak-portrait.jpg" data-image-title="दीपक घिमिरे" aria-label="दीपक घिमिरेको फोटो ठूलो पारेर हेर्नुहोस्">
-          <img src="../assets/images/deepak-portrait.jpg" alt="दीपक घिमिरेको फोटो" decoding="async">
-        </button>
-        <figcaption>दीपक घिमिरे</figcaption>
-      </figure>
-      <div class="gallery-topic"><p>काम र व्यावसायिक यात्रा</p></div>
-      <div class="gallery-topic"><p>सम्मेलन</p></div>
-      <div class="gallery-topic"><p>घुमफिर</p></div>
-      <div class="gallery-topic"><p>नेपाल भ्रमण</p></div>
+    <section class="gallery-collection" aria-label="फोटो एल्बमहरू">
+      <div class="gallery-toolbar">
+        <div class="gallery-filters" role="group" aria-label="विषयअनुसार फोटो छान्नुहोस्"></div>
+        <p class="gallery-count" aria-live="polite"></p>
+      </div>
+      <div class="gallery-albums" id="gallery-albums"></div>
+      <noscript><p>फोटो हेर्न जाभास्क्रिप्ट चालु गर्नुहोस्।</p></noscript>
     </section>
 
 
@@ -49,5 +46,7 @@
     <p class="copyright">© २०२६ दीपक घिमिरे। सर्वाधिकार सुरक्षित।</p>
   </footer>
   <script src="../assets/js/main.js?v=14"></script>
+  <script src="../assets/js/gallery-data.js?v=5"></script>
+  <script src="../assets/js/gallery.js?v=2"></script>
 </body>
 </html>

@@ -366,26 +366,28 @@ Replace the first file with the one-page CV and the second with the complete CV.
 
 Update the `?v=...` value on all four homepage CV links whenever replacing the PDFs (for example, `?v=20261209`). Use a fresh date or revision for each replacement so browsers request the updated files instead of reusing cached copies. Preserve `target="_blank"` so visitors can view each PDF before downloading it. The picker closes on an outside click or Escape; keep this behavior when changing its markup.
 
-## Add a Gallery Image
+## Add a Gallery Album or Photo
 
-1. Put the optimized image in `assets/images/`.
-2. Copy a `<figure class="gallery-item">...</figure>` block in `gallery.html`.
-3. Add the corresponding block to `ne/gallery.html`.
-4. Use a brief caption and meaningful `alt` text. Set `data-full-image` to the image you want visitors to see when they enlarge it.
-5. Replace a `.gallery-topic` tile when you have a photo for that category. Remove the updating notice when the gallery is ready.
+Both gallery pages use `assets/js/gallery-data.js`. Add each event once with its English and Nepali titles, date, location, and photos.
 
-English example:
+1. Save optimized WebP images in `assets/images/gallery/` (up to 1600 pixels on the longer side). Save smaller versions with the same filenames in `assets/images/gallery/thumbs/` (up to 680 pixels). Remove unnecessary photo metadata before publishing.
+2. Add an album to `galleryAlbums`, choosing `conferences`, `work`, `personal`, `travel`, or `nepal` as its category. Keep albums in reverse chronological order, with the latest events first. The order in the file determines the order of albums in both languages and all category filters.
+3. Add each photo with a filename and a short caption in both languages. The first photo is the main image, and up to three appear in the card. Clicking an image opens the complete album.
+4. To add photos to an existing event, append entries to its `photos` array. Optionally set `position` to control the thumbnail crop (for example, `"50% 30%"`). The full image is shown without cropping in the viewer.
+5. Increment the gallery data script's version in `gallery.html` and `ne/gallery.html` when updating the albums.
 
-```html
-<figure class="gallery-item">
-  <button class="focus-image-button" type="button" data-full-image="assets/images/project-fieldwork.webp" data-image-title="Agricultural field testing" aria-label="Enlarge agricultural field testing photo">
-    <img src="assets/images/project-fieldwork.webp" alt="Field test of an agricultural monitoring system" loading="lazy" decoding="async">
-  </button>
-  <figcaption>Agricultural field testing</figcaption>
-</figure>
+```js
+{
+  category: "work",
+  title: { en: "Field testing", ne: "कार्यस्थलमा परीक्षण" },
+  date: { en: "June 2026", ne: "जुन २०२६" },
+  place: { en: "Nepal", ne: "नेपाल" },
+  photos: [
+    { file: "field-test.webp", en: "Testing a monitoring system.", ne: "निगरानी प्रणाली परीक्षण गर्दै।" },
+    { file: "field-site.webp", en: "The test site.", ne: "परीक्षण गरिएको ठाउँ।" },
+  ],
+},
 ```
-
-Use `../assets/images/project-fieldwork.webp` for both image paths on the Nepali page.
 
 ## Cache Versioning
 

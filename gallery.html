@@ -7,6 +7,7 @@
   <title>Photo Gallery | Deepak Ghimire, Ph.D.</title>
   <link rel="stylesheet" href="assets/css/styles.css?v=7">
   <link rel="stylesheet" href="assets/css/redesign.css?v=95">
+  <link rel="stylesheet" href="assets/css/gallery.css?v=1">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -25,20 +26,16 @@
   <main id="main-content" tabindex="-1">
     <div class="page-hero gallery-hero">
       <h1>Photo Gallery</h1>
-      <p class="gallery-status">Updating…</p>
+      <p class="gallery-status">More photos coming</p>
     </div>
 
-    <section class="gallery-grid" aria-label="Photo Gallery">
-      <figure class="gallery-item large">
-        <button class="focus-image-button" type="button" data-full-image="assets/images/deepak-portrait.jpg" data-image-title="Portrait" aria-label="Enlarge portrait of Deepak Ghimire">
-          <img src="assets/images/deepak-portrait.jpg" alt="Deepak Ghimire portrait" decoding="async">
-        </button>
-        <figcaption>Portrait</figcaption>
-      </figure>
-      <div class="gallery-topic"><p>Work &amp; business trips</p></div>
-      <div class="gallery-topic"><p>Conferences</p></div>
-      <div class="gallery-topic"><p>Personal travel</p></div>
-      <div class="gallery-topic"><p>Visits to Nepal</p></div>
+    <section class="gallery-collection" aria-label="Photo albums">
+      <div class="gallery-toolbar">
+        <div class="gallery-filters" role="group" aria-label="Filter photo albums"></div>
+        <p class="gallery-count" aria-live="polite"></p>
+      </div>
+      <div class="gallery-albums" id="gallery-albums"></div>
+      <noscript><p>Please enable JavaScript to browse the photo albums.</p></noscript>
     </section>
 
 
@@ -49,5 +46,7 @@
     <p class="copyright">&copy; 2026 Deepak Ghimire. All rights reserved.</p>
   </footer>
   <script src="assets/js/main.js?v=14"></script>
+  <script src="assets/js/gallery-data.js?v=5"></script>
+  <script src="assets/js/gallery.js?v=2"></script>
 </body>
 </html>
