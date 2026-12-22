@@ -27,7 +27,7 @@
 .gallery-filters button:hover { border-color: var(--river); color: var(--river); }
 .gallery-filters button[aria-pressed="true"] { color: #fff; background: var(--night); border-color: var(--night); }
 .gallery-count { margin: 0; font-size: var(--minimum-text-size); font-weight: 600; color: var(--muted); }
-.gallery-albums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.gallery-albums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .gallery-event {
   min-width: 0;
   overflow: hidden;
@@ -154,9 +154,6 @@
 .gallery-viewer-thumbs button[aria-current="true"] { border-color: var(--river); }
 .gallery-viewer-thumbs img { display: block; width: 64px; height: 44px; object-fit: cover; border-radius: 2px; }
 
-@media (max-width: 1150px) {
-  .gallery-albums { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
 @media (max-width: 850px) {
   .gallery-albums { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 }
