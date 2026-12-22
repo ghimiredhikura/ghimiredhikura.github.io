@@ -193,6 +193,13 @@
       if (photo.position) img.style.objectPosition = photo.position;
       button.append(img);
       previewImages.set(photo.file, img);
+      if (i === 0 && album.photos.length > 1) {
+        const more = document.createElement("span");
+        more.className = "gallery-mobile-more";
+        more.textContent = `+${number(album.photos.length - 1)}`;
+        more.setAttribute("aria-hidden", "true");
+        button.append(more);
+      }
       if (i === visibleCount - 1 && album.photos.length > visibleCount) {
         const more = document.createElement("span");
         more.className = "gallery-more-photos";
@@ -210,6 +217,7 @@
     headingButton.type = "button";
     headingButton.className = "gallery-event-title";
     headingButton.textContent = local(album.title);
+    headingButton.setAttribute("aria-label", `${local(album.title)} · ${photoCount(album.photos.length)}`);
     headingButton.addEventListener("click", () => openAlbum(album, 0, headingButton));
     heading.append(headingButton);
     const place = document.createElement("p");
@@ -219,9 +227,7 @@
     details.className = "gallery-event-details";
     const date = document.createElement("span");
     date.textContent = local(album.date);
-    const total = document.createElement("span");
-    total.textContent = photoCount(album.photos.length);
-    details.append(date, total);
+    details.append(date);
     info.append(heading, place, details);
     event.append(pictures, info);
     grid.append(event);

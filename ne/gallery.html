@@ -7,7 +7,7 @@
   <title>फोटो ग्यालरी | दीपक घिमिरे</title>
   <link rel="stylesheet" href="../assets/css/styles.css?v=7">
   <link rel="stylesheet" href="../assets/css/redesign.css?v=95">
-  <link rel="stylesheet" href="../assets/css/gallery.css?v=4">
+  <link rel="stylesheet" href="../assets/css/gallery.css?v=6">
 </head>
 <body>
   <a class="skip-link" href="#main-content">सीधै मुख्य भागमा जानुहोस्</a>
@@ -23,16 +23,18 @@
     </nav>
   </header>
 
-  <main id="main-content" tabindex="-1">
+  <main id="main-content" class="gallery-page" tabindex="-1">
     <div class="page-hero gallery-hero">
-      <h1>फोटो ग्यालरी</h1>
+      <div class="gallery-hero-heading">
+        <h1>फोटो ग्यालरी</h1>
+        <p class="gallery-count" aria-live="polite"></p>
+      </div>
       <p class="gallery-status">फोटो थप्दै छु…</p>
     </div>
 
     <section class="gallery-collection" aria-label="फोटो एल्बमहरू">
       <div class="gallery-toolbar">
         <div class="gallery-filters" role="group" aria-label="विषयअनुसार फोटो छान्नुहोस्"></div>
-        <p class="gallery-count" aria-live="polite"></p>
       </div>
       <div class="gallery-albums" id="gallery-albums"></div>
       <noscript><p>फोटो हेर्न जाभास्क्रिप्ट चालु गर्नुहोस्।</p></noscript>
@@ -47,6 +49,6 @@
   </footer>
   <script src="../assets/js/main.js?v=14"></script>
   <script src="../assets/js/gallery-data.js?v=12"></script>
-  <script src="../assets/js/gallery.js?v=3"></script>
+  <script src="../assets/js/gallery.js?v=4"></script>
 </body>
 </html>
