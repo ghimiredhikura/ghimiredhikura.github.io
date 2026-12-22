@@ -19,9 +19,11 @@ Static bilingual personal and academic website for Deepak Ghimire.
 | Writing listings | `writing.html` | `ne/writing.html` |
 | Full articles and notes | `writing/` | `ne/writing/` when a separate Nepali version exists |
 | Gallery | `gallery.html` | `ne/gallery.html` |
+| Contact | `contact.html` | `ne/contact.html` |
 | Shared behavior | `assets/js/main.js` | Used by both languages |
 | Base styles | `assets/css/styles.css` | Used by both languages |
 | Current visual overrides | `assets/css/redesign.css` | Used by both languages |
+| Publication, writing, gallery and contact styles | `assets/css/pages.css` | Used by both languages |
 | Images and publisher logos | `assets/images/` | Used by both languages |
 
 ## General Editing Rules
@@ -71,7 +73,7 @@ assets/images/new-paper.webp
 assets/images/thumbs/new-paper.webp
 ```
 
-The full image is used in the lightbox and on small screens. The thumbnail is loaded in the desktop publication list.
+Use thumbnails in the list at all screen widths. The full image loads when a reader opens the figure.
 
 If no image is available, leave `image` empty and use one of the existing fallback icons:
 
@@ -117,7 +119,7 @@ Common link types are:
 paper | pdf | arxiv | github | media
 ```
 
-For expanded authors, affiliations, abstract, DOI, and keywords, copy the `detailsHtml` structure from an existing complete publication record. Escape double quotes inside the JavaScript string as `\"`.
+To show the author byline, keep the authors in `<dd class="author-list">` inside the details and wrap affiliation numbers in `<sup>`. For expanded authors, affiliations, abstract, DOI, and keywords, copy the `detailsHtml` structure from an existing complete publication record. Escape double quotes inside the JavaScript string as `\"`.
 
 ### 3. Add the Nepali title and summary
 
@@ -143,6 +145,8 @@ The key must match `title` in `publications-data.js` character for character. Th
 node --check assets/js/publications-data.js
 node --check assets/js/publications-ne.js
 ```
+
+The publication URLs accept `topic`, `type` and `q`. For example, `publications.html?topic=edge-ai&type=journal` shows journal papers in efficient AI. The language switch carries the search and filters to the corresponding page. Load `publications-ne.js` in both languages to support bilingual searches.
 
 Check the new card and every filter on both publication pages. Confirm that the graphical abstract opens at full size and all external links work.
 
@@ -171,7 +175,7 @@ Example English entry:
 </li>
 ```
 
-Use `journal` or `conf` on `.other-pub-type` to set the publication type and its badge style.
+Add the matching Nepali title to the English `<strong data-title-ne="…">` for bilingual search. Give both list items the same `data-topic`. Use `journal` or `conf` on `.other-pub-type` to set the publication type and its badge style.
 
 ## Add a Recent News Item
 
@@ -235,7 +239,7 @@ Published article listings are maintained directly in:
 - `writing.html`
 - `ne/writing.html`
 
-The two pages currently show up to 20 entries in each writing section. Entries after the twentieth are hidden by the inline script, and the `.explore-more` link becomes visible. Give that link a real archive destination before relying on it for older entries.
+Use the same unique article slug as the `id` of each English and Nepali listing entry. Link each heading to its local article. For original Nepali articles, point the English switch to `../writing.html#article-slug` and date the byline using the listing’s `<time>` element. The shared `main.js` handles the button for entries after the twentieth.
 
 ### 1. Add or reuse the publisher logo
 
@@ -366,9 +370,13 @@ Replace the first file with the one-page CV and the second with the complete CV.
 
 Update the `?v=...` value on all four homepage CV links whenever replacing the PDFs (for example, `?v=20261209`). Use a fresh date or revision for each replacement so browsers request the updated files instead of reusing cached copies. Preserve `target="_blank"` so visitors can view each PDF before downloading it. The picker closes on an outside click or Escape; keep this behavior when changing its markup.
 
+## Maintain the contact pages
+
+The Contact tab links to `contact.html` or `ne/contact.html`. The original homepage forms remain available at `#contact`. Keep all four form actions and field names in sync when changing the Formspree integration.
+
 ## Add a Gallery Album or Photo
 
-Both gallery pages use `assets/js/gallery-data.js`. Add each event once with its English and Nepali titles, date, location, and photos.
+The gallery keeps its filter in the URL (for example, `gallery.html?category=conferences`) and carries it across language changes. Both gallery pages use `assets/js/gallery-data.js`. Add each event once with its English and Nepali titles, date, location, and photos.
 
 1. Save optimized WebP images in `assets/images/gallery/` (up to 1600 pixels on the longer side). Generate three smaller versions with the same filenames in `viewer/` (900 pixels), `thumbs/` (560 pixels) and `thumbs/small/` (320 pixels), using the longer side and preserving aspect ratio. Use WebP quality around 77, 75 and 72 respectively. Remove unnecessary photo metadata before publishing. The gallery loads the small previews first and requests larger images when visitors open an album.
 2. Add an album to `galleryAlbums`, choosing `conferences`, `work`, `personal`, `travel`, or `nepal` as its category. Keep albums in reverse chronological order, with the latest events first. The order in the file determines the order of albums in both languages and all category filters. Use the optional bilingual `shortDate` field for a compact month/year label on the card. The full `date` is displayed in the photo viewer.

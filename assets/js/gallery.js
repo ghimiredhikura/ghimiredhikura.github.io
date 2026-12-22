@@ -147,6 +147,22 @@
     document.body.classList.add("lightbox-open");
   }
 
+  // Horizontal swipes change the image. Leave vertical scrolling and pinch zoom to the browser.
+  let swipeStart;
+  image.addEventListener("pointerdown", (event) => {
+    swipeStart = event.pointerType === "touch" && event.isPrimary ? event : null;
+    if (swipeStart) image.setPointerCapture(event.pointerId);
+  });
+  image.addEventListener("pointercancel", () => { swipeStart = null; });
+  image.addEventListener("pointerup", (event) => {
+    if (!swipeStart || event.pointerId !== swipeStart.pointerId) return;
+    const dx = event.clientX - swipeStart.clientX;
+    const dy = event.clientY - swipeStart.clientY;
+    swipeStart = null;
+    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (dx < 0 && !next.disabled) showPhoto(currentIndex + 1);
+    if (dx > 0 && !previous.disabled) showPhoto(currentIndex - 1);
+  });
   previous.addEventListener("click", () => showPhoto(currentIndex - 1));
   next.addEventListener("click", () => showPhoto(currentIndex + 1));
   dialog.querySelector(".gallery-close").addEventListener("click", () => dialog.close());
@@ -156,7 +172,7 @@
   dialog.addEventListener("close", () => {
     imageRequest++;
     document.body.classList.remove("lightbox-open");
-    opener?.focus();
+    opener?.focus({ preventScroll: true });
   });
   document.addEventListener("keydown", (event) => {
     if (!dialog.open) return;
@@ -232,6 +248,7 @@
   });
 
   function filterAlbums(category) {
+    shareFilters({ category: category === "all" ? "" : category });
     const visible = cards.filter(({ album }) => category === "all" || album.category === category);
     cards.forEach(({ event, album }) => { event.hidden = category !== "all" && album.category !== category; });
     Array.from(filters.children).forEach((button) => {
@@ -249,7 +266,8 @@
     button.addEventListener("click", () => filterAlbums(category));
     filters.append(button);
   });
-  filterAlbums("all");
+  const selected = new URLSearchParams(location.search).get("category");
+  filterAlbums(Object.hasOwn(categories, selected) ? selected : "all");
 
   let firstCover = true;
   previewImages.forEach((img) => {

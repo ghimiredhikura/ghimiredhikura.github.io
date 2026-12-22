@@ -787,6 +787,24 @@ window.PUBLICATIONS = [
   },
   {
     "topic": "vision",
+    "type": "conference",
+    "venue": "ICGIP 2013, Hong Kong, China · SPIE Conference",
+    "title": "Automatic Facial Expression Recognition Based on Features Extracted from Tracking of Landmarks",
+    "summary": "Tracks facial landmarks over image sequences and extracts expression-related features from their movement. The paper contributes to automatic expression recognition using dynamic geometric facial information.",
+    "image": "assets/images/expression_conf.webp",
+    "imageAlt": "Graphical abstract for Automatic Facial Expression Recognition Based on Tracking of Landmarks",
+    "icon": "face",
+    "links": [
+      {
+        "label": "Paper",
+        "url": "https://doi.org/10.1117/12.2050090",
+        "type": "paper"
+      }
+    ],
+    "detailsHtml": "<dl>\n  <div>\n    <dt>Venue</dt>\n    <dd>Fifth International Conference on Graphic and Image Processing (ICGIP 2013), SPIE Proceedings 9069, 90691O. Published 10 January 2014. DOI: <a href=\"https://doi.org/10.1117/12.2050090\" target=\"_blank\" rel=\"noopener\">10.1117/12.2050090</a>.</dd>\n  </div>\n  <div>\n    <dt>Authors</dt>\n    <dd class=\"author-list\"><strong>Deepak Ghimire</strong>, Joonwhoan Lee</dd>\n  </div>\n  <div>\n    <dt>Affiliation</dt>\n    <dd>All authors: Division of Computer Engineering, Jeonbuk National University, Jeollabuk-do 561-756, Republic of Korea.</dd>\n  </div>\n  <div>\n    <dt>Abstract</dt>\n    <dd>This paper presents a fully automatic facial-expression recognition system based on geometric features extracted from tracked facial landmarks. Landmark initialization and tracking are performed using elastic bunch graph matching. The recognition stage uses support vector machines and features derived from both individual landmarks and pairs of landmarks, so the descriptor captures time-varying facial graph information as well as individual landmark motion. Experiments on the Extended Cohn-Kanade (CK+) database show that the proposed feature set improves recognition performance.</dd>\n  </div>\n  <div>\n    <dt>Keywords</dt>\n    <dd>Facial landmarks; geometric features; Gabor filters; elastic bunch graph matching; support vector machines.</dd>\n  </div>\n</dl>"
+  },
+  {
+    "topic": "vision",
     "type": "journal",
     "venue": "Smart Media Journal, 2012 · Journal / arXiv",
     "title": "Comparison of Two Methods for Stationary Incident Detection Based on Background Image",
@@ -807,24 +825,6 @@ window.PUBLICATIONS = [
       }
     ],
     "detailsHtml": "<dl>\n  <div>\n    <dt>Venue</dt>\n    <dd>Smart Media Journal, 2012 · Journal / arXiv. arXiv record 2506.14256v1; posted 2025-06-17.</dd>\n  </div>\n  <div>\n    <dt>Authors</dt>\n    <dd class=\"author-list\"><strong>Deepak Ghimire</strong>, Joonwhoan Lee</dd>\n  </div>\n  <div>\n    <dt>Affiliation</dt>\n    <dd>All authors: Computer Science and Engineering, Chonbuk National University, Republic of Korea.</dd>\n  </div>\n  <div>\n    <dt>Abstract</dt>\n    <dd>In general, background subtraction-based methods are used to detect moving objects in visual tracking applications. In this paper, we employed a background subtraction-based scheme to detect the temporarily stationary objects. We proposed two schemes for stationary object detection, and we compare those in terms of detection performance and computational complexity. In the first approach, we used a single background, and in the second approach, we used dual backgrounds, generated with different learning rates, in order to detect temporarily stopped objects. Finally, we used normalized cross correlation (NCC) based image comparison to monitor and track the detected stationary object in a video scene. The proposed method is robust with partial occlusion, short-time fully occlusion, and illumination changes, and it can operate in real time.</dd>\n  </div>\n</dl>"
-  },
-  {
-    "topic": "vision",
-    "type": "conference",
-    "venue": "ICGIP 2013, Hong Kong, China · SPIE Conference",
-    "title": "Automatic Facial Expression Recognition Based on Features Extracted from Tracking of Landmarks",
-    "summary": "Tracks facial landmarks over image sequences and extracts expression-related features from their movement. The paper contributes to automatic expression recognition using dynamic geometric facial information.",
-    "image": "assets/images/expression_conf.webp",
-    "imageAlt": "Graphical abstract for Automatic Facial Expression Recognition Based on Tracking of Landmarks",
-    "icon": "face",
-    "links": [
-      {
-        "label": "Paper",
-        "url": "https://doi.org/10.1117/12.2050090",
-        "type": "paper"
-      }
-    ],
-    "detailsHtml": "<dl>\n  <div>\n    <dt>Venue</dt>\n    <dd>Fifth International Conference on Graphic and Image Processing (ICGIP 2013), SPIE Proceedings 9069, 90691O. Published 10 January 2014. DOI: <a href=\"https://doi.org/10.1117/12.2050090\" target=\"_blank\" rel=\"noopener\">10.1117/12.2050090</a>.</dd>\n  </div>\n  <div>\n    <dt>Authors</dt>\n    <dd class=\"author-list\"><strong>Deepak Ghimire</strong>, Joonwhoan Lee</dd>\n  </div>\n  <div>\n    <dt>Affiliation</dt>\n    <dd>All authors: Division of Computer Engineering, Jeonbuk National University, Jeollabuk-do 561-756, Republic of Korea.</dd>\n  </div>\n  <div>\n    <dt>Abstract</dt>\n    <dd>This paper presents a fully automatic facial-expression recognition system based on geometric features extracted from tracked facial landmarks. Landmark initialization and tracking are performed using elastic bunch graph matching. The recognition stage uses support vector machines and features derived from both individual landmarks and pairs of landmarks, so the descriptor captures time-varying facial graph information as well as individual landmark motion. Experiments on the Extended Cohn-Kanade (CK+) database show that the proposed feature set improves recognition performance.</dd>\n  </div>\n  <div>\n    <dt>Keywords</dt>\n    <dd>Facial landmarks; geometric features; Gabor filters; elastic bunch graph matching; support vector machines.</dd>\n  </div>\n</dl>"
   },
   {
     "topic": "vision",

@@ -1416,3 +1416,44 @@ html[lang="ne"] .skill-group h3 { font-size: min(var(--minimum-text-size), calc(
     font-size: calc(var(--section-kicker-size) - 2pt);
   }
 }
+
+/* Keep anchor targets below the sticky header. Let history restore scroll instantly. */
+html { scroll-padding-top: calc(var(--header-height, 80px) + 12px); scroll-behavior: auto; }
+html:has(dialog[open]) { overflow: hidden; }
+.image-lightbox { overscroll-behavior: contain; max-height: calc(100dvh - 24px); }
+:is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid #bc531b;
+  outline-offset: 3px;
+}
+@media (min-width: 901px) {
+  .site-header { grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); }
+  .quick-menu:not([hidden]) { z-index: 22; overscroll-behavior: contain; }
+  .quick-menu:not(.is-expanded) { right: 8px; border-radius: 50%; }
+  .quick-menu-toggle[aria-expanded="false"] {
+    width: 40px; height: 40px; padding: 0; justify-content: center; gap: 0; font-size: 0;
+  }
+  .quick-menu-toggle[aria-expanded="false"]::after { content: "☰"; font-size: 1.15rem; }
+  .quick-menu-toggle:focus-visible { outline-offset: -4px; }
+  .quick-menu.is-expanded :is(a, button) { font-size: .9rem; }
+}
+@media (min-width: 901px) and (max-width: 1030px) {
+  .site-header { grid-template-columns: auto 1fr auto; gap: 12px; }
+  .site-nav { gap: 15px; }
+  .language-switch { padding-left: 6px; }
+}
+@media (max-width: 900px) {
+  .site-nav.open {
+    max-height: calc(100vh - var(--header-height, 80px) - 12px);
+    max-height: calc(100dvh - var(--header-height, 80px) - 12px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--paper);
+  }
+  .site-nav > a { min-height: 44px; }
+}
+@media (max-width: 380px) {
+  html[lang="en"] .hero-actions { grid-template-columns: 1.21fr .85fr 1fr; }
+  .site-header { gap: 6px; padding-inline: 10px; }
+  .site-header .brand { gap: 6px; white-space: normal; }
+  .language-switch { padding-left: 4px; }
+}

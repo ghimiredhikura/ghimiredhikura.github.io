@@ -3,6 +3,45 @@ const siteNav = document.querySelector(".site-nav");
 const isNepali = document.documentElement.lang === "ne";
 const nepaliDigits = (value) => String(value).replace(/[0-9]/g, (digit) => "०१२३४५६७८९"[Number(digit)]);
 
+// Keep the same section or filters when changing language, including on local previews.
+const otherLanguage = document.querySelector(".language-switch a:not(.active-lang)");
+const shareFilters = (fields) => {
+  if (!otherLanguage) return;
+  const url = new URL(location.href);
+  const translated = new URL(otherLanguage.href);
+  Object.entries(fields).forEach(([key, value]) => {
+    for (const target of [url, translated]) {
+      if (value) target.searchParams.set(key, value);
+      else target.searchParams.delete(key);
+    }
+  });
+  otherLanguage.href = translated.href;
+  if (location.protocol !== "file:" && url.href !== location.href) {
+    // Some browsers throttle rapid history updates while typing.
+    try {
+      history.replaceState(history.state, "", url);
+    } catch {
+      // Filtering and the language switch still work if history is restricted.
+    }
+  }
+};
+
+const header = document.querySelector(".site-header");
+if (header && "ResizeObserver" in window) {
+  const updateHeaderHeight = () => {
+    document.documentElement.style.setProperty("--header-height", header.offsetHeight + "px");
+  };
+  updateHeaderHeight();
+  new ResizeObserver(updateHeaderHeight).observe(header);
+}
+
+const syncLanguageHash = otherLanguage && document.querySelector(".page-sections, .writing-page");
+if (syncLanguageHash) {
+  const syncSection = () => { otherLanguage.hash = location.hash; };
+  window.addEventListener("hashchange", syncSection);
+  syncSection();
+}
+
 if (navToggle && siteNav) {
   const setMenuExpanded = (expanded) => {
     navToggle.setAttribute("aria-expanded", String(expanded));
@@ -12,6 +51,12 @@ if (navToggle && siteNav) {
     siteNav.classList.toggle("open", expanded);
   };
 
+  window.addEventListener("pageshow", () => setMenuExpanded(false));
+  siteNav.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !siteNav.contains(event.relatedTarget) && event.relatedTarget !== navToggle) {
+      setMenuExpanded(false);
+    }
+  });
   navToggle.addEventListener("click", () => {
     const expanded = navToggle.getAttribute("aria-expanded") === "true";
     setMenuExpanded(!expanded);
@@ -39,12 +84,16 @@ if (cvMenus.length) {
     if (!options) return;
     options.style.removeProperty("left");
     options.style.removeProperty("right");
-    if (options.getBoundingClientRect().left < 12) {
-      options.style.left = "0";
-      options.style.right = "auto";
-    }
+    const bounds = options.getBoundingClientRect();
+    const shift = Math.min(innerWidth - 12 - bounds.right, Math.max(0, 12 - bounds.left));
+    if (shift) options.style.right = -shift + "px";
   };
-  cvMenus.forEach((menu) => menu.addEventListener("toggle", () => positionCVMenu(menu)));
+  cvMenus.forEach((menu) => {
+    menu.addEventListener("toggle", () => positionCVMenu(menu));
+    menu.addEventListener("focusout", (event) => {
+      if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+    });
+  });
   window.addEventListener("resize", () => cvMenus.forEach(positionCVMenu));
   document.addEventListener("click", (event) => {
     cvMenus.forEach((menu) => {
@@ -72,6 +121,8 @@ if (siteNav) {
   toggle.type = "button";
   toggle.className = "quick-menu-toggle";
   toggle.textContent = isNepali ? "छोटो मेनु" : "Quick menu";
+  toggle.title = toggle.textContent;
+  toggle.setAttribute("aria-label", toggle.textContent);
   toggle.setAttribute("aria-expanded", "false");
   toggle.setAttribute("aria-controls", "quick-menu-links");
   quickMenu.appendChild(toggle);
@@ -91,6 +142,9 @@ if (siteNav) {
   toggle.addEventListener("click", () => setQuickMenuExpanded(links.hidden));
   document.addEventListener("click", (event) => {
     if (!links.hidden && !quickMenu.contains(event.target)) setQuickMenuExpanded(false);
+  });
+  quickMenu.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !quickMenu.contains(event.relatedTarget)) setQuickMenuExpanded(false);
   });
   quickMenu.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !links.hidden) {
@@ -118,15 +172,6 @@ if (siteNav) {
   });
 
   const homeLink = document.querySelector(".site-header .brand");
-  if (homeLink) {
-    const contactLink = document.createElement("a");
-    contactLink.href = document.getElementById("contact")
-      ? "#contact"
-      : `${homeLink.getAttribute("href")}#contact`;
-    contactLink.textContent = isNepali ? "सम्पर्क" : "Contact";
-    links.appendChild(contactLink);
-  }
-
   const backToTop = document.createElement("button");
   backToTop.type = "button";
   backToTop.className = "quick-menu-top";
@@ -134,6 +179,10 @@ if (siteNav) {
   backToTop.addEventListener("click", () => {
     setQuickMenuExpanded(false);
     homeLink?.focus({ preventScroll: true });
+    if (location.hash && location.protocol !== "file:") {
+      history.replaceState(history.state, "", location.pathname + location.search);
+      if (syncLanguageHash) otherLanguage.hash = "";
+    }
     window.scrollTo({
       top: 0,
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
@@ -279,13 +328,15 @@ if (siteNav) {
       resizeQueued = false;
     });
   }, { passive: true });
-  window.addEventListener("pageshow", updateQuickMenu);
+  window.addEventListener("pageshow", () => {
+    setQuickMenuExpanded(false);
+    updateQuickMenu();
+  });
   updateQuickMenu();
 }
 
 const filterButtons = document.querySelectorAll(".filter-button");
 const publicationList = document.querySelector("[data-publication-list]");
-const scrollCue = document.querySelector(".scroll-cue");
 const newsToggle = document.querySelector("[data-news-toggle]");
 const newsList = document.querySelector("[data-news-list]");
 const experienceToggle = document.querySelector("[data-experience-toggle]");
@@ -301,9 +352,18 @@ document.querySelectorAll(".writing-section").forEach((section) => {
   toggle.addEventListener("click", () => {
     const expanded = toggle.getAttribute("aria-expanded") === "true";
     olderEntries.forEach((entry) => { entry.hidden = expanded; });
+    if (expanded) keepToggleVisible(toggle);
     toggle.setAttribute("aria-expanded", String(!expanded));
     toggle.textContent = expanded ? moreLabel : (isNepali ? "थप सामग्री लुकाउनुहोस्" : "Show fewer entries");
   });
+  const revealTarget = () => {
+    const target = olderEntries.find((entry) => entry.id && "#" + entry.id === location.hash);
+    if (!target?.hidden) return;
+    toggle.click();
+    target.scrollIntoView();
+  };
+  revealTarget();
+  window.addEventListener("hashchange", revealTarget);
 });
 
 const escapeHtml = (value = "") =>
@@ -329,6 +389,13 @@ const thumbnailSrc = (imagePath) => {
   return `${dir}/thumbs/${file}`;
 };
 
+const nepaliVenue = (venue) => nepaliDigits(venue)
+  .replace("Accepted for publication", "प्रकाशनका लागि स्वीकृत")
+  .replace("Published online", "अनलाइन प्रकाशित")
+  .replace("Open Access", "खुला पहुँच")
+  .replace(/\bJournal(?=\s*\/|$)/, "जर्नल")
+  .replace(/\bConference(?=\s*\/|$)/, "सम्मेलन");
+
 const renderPublicationCard = (publication) => {
   const imagePrefix = isNepali ? "../" : "";
   const localizedTitle = isNepali
@@ -344,7 +411,6 @@ const renderPublicationCard = (publication) => {
   const visual = publication.image
     ? `<button class="pub-image-button" type="button" data-full-image="${fullImage}" data-image-title="${imageTitle}" aria-label="${isNepali ? `चित्रात्मक सार ठूलो बनाएर हेर्नुहोस्: ${imageTitle}` : `Expand graphical abstract for ${imageTitle}`}">
         <picture>
-          <source media="(max-width: 700px)" srcset="${fullImage}">
           <img class="pub-abstract" src="${thumbImage}" loading="${publication === window.PUBLICATIONS[0] ? "eager" : "lazy"}" decoding="async" alt="${imageAlt}">
         </picture>
       </button>`
@@ -353,7 +419,7 @@ const renderPublicationCard = (publication) => {
   const links = (publication.links || [])
     .map((link) => {
       const iconClass = actionIconClass[link.type] || "link-icon";
-      const nepaliActionLabels = { Paper: "शोधपत्र", PDF: "पीडीएफ", Code: "स्रोत कोड", "Media Coverage": "सञ्चारमाध्यममा" };
+      const nepaliActionLabels = { Paper: "शोधपत्र", PDF: "पीडीएफ", Code: "स्रोत कोड", GitHub: "गिटहब", "Media Coverage": "सञ्चारमाध्यममा" };
       const label = isNepali ? (nepaliActionLabels[link.label] || link.label) : link.label;
       return `<a href="${escapeHtml(link.url)}" target="_blank" rel="noopener"><span class="action-icon ${iconClass}"></span>${escapeHtml(label)}</a>`;
     })
@@ -361,7 +427,7 @@ const renderPublicationCard = (publication) => {
 
   const details = publication.detailsHtml
     ? `<details class="pub-details">
-        <summary>${isNepali ? "मूल विवरण (अङ्ग्रेजी)" : "Expand"}</summary>
+        <summary>${isNepali ? "मूल विवरण (अङ्ग्रेजी)" : "Paper details"}</summary>
         <div class="pub-details-body" lang="en">${isNepali ? '<p class="source-language-note" lang="ne">मूल विवरण अङ्ग्रेजीमा</p>' : ""}${publication.detailsHtml}</div>
       </details>`
     : "";
@@ -369,7 +435,7 @@ const renderPublicationCard = (publication) => {
   return `
     <article class="publication-card" data-topic="${escapeHtml(publication.topic)}" data-type="${escapeHtml(publication.type)}">
       <div class="pub-visual">
-        <span class="pub-meta">${escapeHtml(publication.venue)}</span>
+        <span class="pub-meta">${escapeHtml(isNepali ? nepaliVenue(publication.venue) : publication.venue)}</span>
         ${visual}
       </div>
       <div class="pub-body">
@@ -377,15 +443,25 @@ const renderPublicationCard = (publication) => {
         ${isNepali && localizedTitle !== publication.title ? `<p class="pub-original-title" lang="en">${escapeHtml(publication.title)}</p>` : ""}
         <div class="pub-summary-row">
           <p>${escapeHtml(summary)}</p>
-          ${details}
         </div>
-        <div class="pub-actions">${links}</div>
+        <div class="pub-actions">${links}${details}</div>
       </div>
     </article>`;
 };
 
 if (publicationList && Array.isArray(window.PUBLICATIONS)) {
   publicationList.innerHTML = window.PUBLICATIONS.map(renderPublicationCard).join("");
+  publicationList.querySelectorAll(".publication-card").forEach((card) => {
+    // Keep the full affiliation markers in the details, with a short byline above.
+    const authors = card.querySelector(".author-list");
+    if (!authors) return;
+    const byline = document.createElement("p");
+    byline.className = "pub-authors";
+    byline.lang = "en";
+    byline.append(...authors.cloneNode(true).childNodes);
+    byline.querySelectorAll("sup, .corresponding-note").forEach((node) => node.remove());
+    card.querySelector(".pub-summary-row").before(byline);
+  });
 }
 
 const NEWS_VISIBLE_COUNT = 4;
@@ -452,6 +528,14 @@ if (newsList && Array.isArray(window.NEWS)) {
   newsList.innerHTML = window.NEWS.map(renderNewsItem).join("");
 }
 
+// Collapsing a long section can move its toggle far above the viewport.
+const keepToggleVisible = (toggle) => {
+  const rect = toggle.getBoundingClientRect();
+  if (rect.top < (header?.offsetHeight || 0) || rect.bottom > innerHeight) {
+    toggle.scrollIntoView({ block: "center", behavior: "instant" });
+  }
+};
+
 const newsExtraItems = document.querySelectorAll(".news-extra");
 
 if (newsToggle) {
@@ -462,6 +546,7 @@ if (newsToggle) {
       newsExtraItems.forEach((item) => {
         item.hidden = expanded;
       });
+      if (expanded) keepToggleVisible(newsToggle);
       newsToggle.textContent = isNepali
         ? (expanded ? "थप हेर्नुहोस्" : "कम देखाउनुहोस्")
         : (expanded ? "See more" : "Less");
@@ -479,6 +564,7 @@ if (experienceToggle) {
       experienceExtraItems.forEach((item) => {
         item.hidden = expanded;
       });
+      if (expanded) keepToggleVisible(experienceToggle);
       experienceToggle.textContent = expanded
         ? experienceToggle.dataset.moreLabel
         : experienceToggle.dataset.lessLabel;
@@ -506,13 +592,16 @@ if (lightboxTriggers.length) {
   const lightboxTitle = lightbox.querySelector(".image-lightbox-title");
   const lightboxClose = lightbox.querySelector(".image-lightbox-close");
 
+  let opener;
   lightbox.addEventListener("close", () => {
+    opener?.focus({ preventScroll: true });
     document.body.classList.remove("lightbox-open");
   });
 
   document.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-full-image]");
     if (!button) return;
+    opener = button;
     lightboxImage.src = button.dataset.fullImage;
     lightboxImage.alt = button.querySelector("img")?.alt || "";
     lightboxTitle.textContent = button.dataset.imageTitle || "";
@@ -538,11 +627,18 @@ if (search && publicationList && additionalPapers) {
   const normalizeSearch = (text) =>
     text.normalize("NFC").toLocaleLowerCase()
       .replace(/[०-९]/g, (digit) => "०१२३४५६७८९".indexOf(digit));
-  const entries = [...cards, ...archive].map((element) => ({
-    element,
-    type: element.dataset.type || (element.querySelector(".other-pub-type.conf") ? "conference" : "journal"),
-    searchText: normalizeSearch(element.textContent),
-  }));
+  const entries = [...cards, ...archive].map((element, index) => {
+    const paper = window.PUBLICATIONS[index];
+    const translated = paper
+      ? [window.PUBLICATION_TITLES_NE?.[paper.title], window.PUBLICATION_SUMMARIES_NE?.[paper.title], paper.summary, paper.venue]
+      : [element.querySelector("[data-title-ne]")?.dataset.titleNe];
+    return {
+      element,
+      type: element.dataset.type || (element.querySelector(".other-pub-type.conf") ? "conference" : "journal"),
+      searchText: normalizeSearch([element.textContent, ...translated].join(" "))
+        .replace(/deepak ghimire|दीपक घिमिरे/g, "deepak ghimire दीपक घिमिरे"),
+    };
+  });
   // Number the full list once, so filtering preserves each paper's original position.
   entries.forEach(({ element }, index) => {
     const number = document.createElement("span");
@@ -551,7 +647,16 @@ if (search && publicationList && additionalPapers) {
     number.textContent = isNepali ? nepaliDigits(label) : label;
     element.querySelector(".pub-body h2, .other-pub-head").prepend(number);
   });
-  let topic = "all";
+  const clear = document.querySelector("[data-clear-filters]");
+  const topicNames = Array.from(filterButtons, (button) => button.dataset.filter);
+  let topic;
+  const readFilters = () => {
+    const params = new URLSearchParams(location.search);
+    topic = topicNames.includes(params.get("topic")) ? params.get("topic") : "all";
+    search.value = params.get("q") || "";
+    typeFilter.value = ["journal", "conference"].includes(params.get("type")) ? params.get("type") : "all";
+    updatePublications();
+  };
 
   const updatePublications = () => {
     const words = normalizeSearch(search.value.trim()).split(/\s+/).filter(Boolean);
@@ -573,47 +678,36 @@ if (search && publicationList && additionalPapers) {
         : `${nepaliDigits(entries.length)} मध्ये ${nepaliDigits(visibleCount)} शोधपत्र`)
       : (allVisible ? `${entries.length} papers` : `${visibleCount} of ${entries.length} papers`);
     empty.hidden = visibleCount > 0;
+    clear.hidden = !search.value && topic === "all" && selectedType === "all";
+    filterButtons.forEach((item) => {
+      const active = item.dataset.filter === topic;
+      item.classList.toggle("active", active);
+      item.setAttribute("aria-pressed", String(active));
+    });
+    shareFilters({
+      topic: topic === "all" ? "" : topic,
+      type: selectedType === "all" ? "" : selectedType,
+      q: search.value.trim(),
+    });
   };
 
   filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
       topic = button.dataset.filter;
-      filterButtons.forEach((item) => {
-        item.classList.toggle("active", item === button);
-        item.setAttribute("aria-pressed", String(item === button));
-      });
       updatePublications();
     });
   });
+  clear.addEventListener("click", () => {
+    topic = "all";
+    typeFilter.value = "all";
+    search.value = "";
+    updatePublications();
+    search.focus({ preventScroll: true });
+  });
   search.addEventListener("input", updatePublications);
   typeFilter?.addEventListener("change", updatePublications);
-  updatePublications();
-}
-
-if (scrollCue) {
-  const footer = document.querySelector(".site-footer");
-
-  const updateScrollCue = () => {
-    const scrollPosition = window.scrollY + window.innerHeight;
-    const pageHeight = document.documentElement.scrollHeight;
-    const nearBottom = pageHeight - scrollPosition < 320;
-    scrollCue.classList.toggle("hidden", nearBottom);
-  };
-
-  if (footer && "IntersectionObserver" in window) {
-    const footerObserver = new IntersectionObserver(
-      (entries) => {
-        const footerVisible = entries.some((entry) => entry.isIntersecting);
-        scrollCue.classList.toggle("hidden", footerVisible);
-      },
-      { rootMargin: "0px 0px -8% 0px" }
-    );
-
-    footerObserver.observe(footer);
-  };
-
-  updateScrollCue();
-  window.addEventListener("load", updateScrollCue);
-  window.addEventListener("scroll", updateScrollCue, { passive: true });
-  window.addEventListener("resize", updateScrollCue);
+  readFilters();
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted && location.protocol !== "file:") readFilters();
+  });
 }
