@@ -79,7 +79,7 @@
   font-weight: 750;
   font-size: 1.2rem;
 }
-.gallery-mobile-more { display: none; }
+.gallery-mobile-count { display: none; }
 .gallery-event-info { padding: 9px 10px 8px; display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .gallery-event-info h2 { margin: 0 0 3px; font-size: min(1.02rem, calc(var(--page-title-size) - 1pt)); line-height: 1.3; letter-spacing: normal; }
 .gallery-event-title {
@@ -162,19 +162,7 @@
   .gallery-event-photos[data-count="3"] { grid-template-rows: minmax(0, 1fr); }
   .gallery-event-photos[data-count="3"] .gallery-photo:first-child { grid-row: auto; }
   .gallery-event-photos .gallery-photo:not(:first-child) { display: none; }
-  .gallery-mobile-more {
-    position: absolute;
-    bottom: 6px;
-    right: 6px;
-    display: block;
-    padding: 3px 7px;
-    border-radius: 4px;
-    background: rgba(16, 47, 53, .84);
-    color: #fff;
-    font-size: var(--minimum-text-size);
-    font-weight: 750;
-    line-height: 1.3;
-  }
+  .gallery-mobile-count { display: inline; color: var(--river); white-space: nowrap; }
   .gallery-photo img { position: absolute; inset: 0; }
   .gallery-event-info { padding: 8px 9px 7px; }
   .gallery-event-info h2 { margin-bottom: 4px; }
