@@ -18,6 +18,42 @@
   const filters = document.querySelector(".gallery-filters");
   const grid = document.querySelector(".gallery-albums");
   const count = document.querySelector(".gallery-count");
+  const previewImages = new Map();
+  const pendingImages = new Map();
+  const imageRevision = "?v=2";
+  const previewUrl = (photo, small = false) => `${base}thumbs/${small ? "small/" : ""}${photo.file}${imageRevision}`;
+  const detailUrl = (photo) => `${base}${window.innerWidth <= 900 ? "viewer/" : ""}${photo.file}${imageRevision}`;
+
+  // Fetch card images only when they are near the viewport. Give the first visible cover priority.
+  function loadPreview(img, highPriority = false) {
+    if (img.hasAttribute("src")) return;
+    img.fetchPriority = highPriority ? "high" : "auto";
+    if (img.dataset.large) img.srcset = `${img.dataset.src} 1x, ${img.dataset.large} 2x`;
+    img.src = img.dataset.src;
+  }
+
+  const previewObserver = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
+    entries.forEach(({ isIntersecting, target }) => {
+      if (!isIntersecting) return;
+      previewObserver.unobserve(target);
+      loadPreview(target);
+    });
+  }, { rootMargin: "200px 0px" }) : null;
+
+  // Share requests when a visitor opens a photo while it is being prefetched.
+  function loadDetail(url, priority) {
+    const pending = pendingImages.get(url);
+    if (pending) {
+      if (priority === "high") pending.img.fetchPriority = "high";
+      return pending.ready;
+    }
+    const img = new Image();
+    img.fetchPriority = priority;
+    img.src = url;
+    const ready = img.decode().finally(() => pendingImages.delete(url));
+    pendingImages.set(url, { img, ready });
+    return ready;
+  }
 
   const dialog = document.createElement("dialog");
   dialog.className = "image-lightbox gallery-lightbox";
@@ -52,18 +88,36 @@
   let currentAlbum;
   let currentIndex = 0;
   let opener;
+  let imageRequest = 0;
 
   function showPhoto(index) {
+    const direction = index < currentIndex ? -1 : 1;
     currentIndex = index;
     const photo = currentAlbum.photos[index];
-    image.src = `${base}${photo.file}`;
+    const request = ++imageRequest;
+    const preview = previewImages.get(photo.file);
+    const thumb = thumbnails.children[index]?.querySelector("img");
+    image.src = preview?.naturalWidth ? preview.currentSrc : thumb?.naturalWidth ? thumb.currentSrc : previewUrl(photo, true);
     image.alt = photo[language];
+    image.dataset.tone = photo.tone || "";
     caption.textContent = photo[language];
     viewerCount.textContent = `${number(index + 1)} / ${number(currentAlbum.photos.length)}`;
     previous.disabled = index === 0;
     next.disabled = index === currentAlbum.photos.length - 1;
     Array.from(thumbnails.children).forEach((button, i) => {
       button.setAttribute("aria-current", String(i === index));
+    });
+
+    const url = detailUrl(photo);
+    loadDetail(url, "high").then(() => {
+      if (request !== imageRequest || !dialog.open) return;
+      image.src = url;
+      const connection = navigator.connection;
+      if (connection?.saveData || /2g/.test(connection?.effectiveType || "")) return;
+      const adjacent = currentAlbum.photos[index + direction] || currentAlbum.photos[index - direction];
+      if (adjacent) loadDetail(detailUrl(adjacent), "low").catch(() => {});
+    }).catch(() => {
+      // Retain the available preview if the higher-resolution request fails.
     });
   }
 
@@ -79,8 +133,11 @@
       thumb.type = "button";
       thumb.setAttribute("aria-label", photo[language]);
       const img = document.createElement("img");
-      img.src = `${base}thumbs/${photo.file}`;
+      img.src = previewUrl(photo, true);
       img.alt = "";
+      img.decoding = "async";
+      img.fetchPriority = "low";
+      img.dataset.tone = photo.tone || "";
       thumb.append(img);
       thumb.addEventListener("click", () => showPhoto(i));
       return thumb;
@@ -97,6 +154,7 @@
     if (event.target === dialog) dialog.close();
   });
   dialog.addEventListener("close", () => {
+    imageRequest++;
     document.body.classList.remove("lightbox-open");
     opener?.focus();
   });
@@ -112,7 +170,7 @@
   });
 
   // Two or three images are visible together; every photo opens at its own position in the album.
-  const cards = galleryAlbums.map((album, albumIndex) => {
+  const cards = galleryAlbums.map((album) => {
     const event = document.createElement("article");
     event.className = "gallery-event";
     event.dataset.category = album.category;
@@ -126,12 +184,15 @@
       button.className = "gallery-photo";
       button.setAttribute("aria-label", `${photo[language]} ${ne ? "ठूलो पारेर हेर्नुहोस्" : "View photo"}`);
       const img = document.createElement("img");
-      img.src = `${base}thumbs/${photo.file}`;
+      img.dataset.src = previewUrl(photo, true);
+      // The larger cover uses a sharper thumbnail on high-density screens.
+      if (i === 0) img.dataset.large = previewUrl(photo);
       img.alt = photo[language];
-      if (albumIndex >= 6) img.loading = "lazy";
+      img.dataset.tone = photo.tone || "";
       img.decoding = "async";
       if (photo.position) img.style.objectPosition = photo.position;
       button.append(img);
+      previewImages.set(photo.file, img);
       if (i === visibleCount - 1 && album.photos.length > visibleCount) {
         const more = document.createElement("span");
         more.className = "gallery-more-photos";
@@ -186,4 +247,18 @@
     filters.append(button);
   });
   filterAlbums("all");
+
+  let firstCover = true;
+  previewImages.forEach((img) => {
+    const rect = img.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      loadPreview(img, firstCover);
+      firstCover = false;
+    } else if (previewObserver) {
+      previewObserver.observe(img);
+    } else {
+      img.loading = "lazy";
+      loadPreview(img);
+    }
+  });
 })();
