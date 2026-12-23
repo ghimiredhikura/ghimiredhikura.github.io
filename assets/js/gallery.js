@@ -9,10 +9,10 @@
   const categories = {
     all: { en: "All photos", ne: "सबै फोटो" },
     conferences: { en: "Conferences", ne: "सम्मेलन" },
-    work: { en: "Research & work", ne: "अनुसन्धान र काम" },
-    personal: { en: "Family & personal life", ne: "परिवार र व्यक्तिगत जीवन" },
+    work: { en: "Research & work", ne: "काम र अनुसन्धान" },
+    personal: { en: "Family & personal life", ne: "घरपरिवार" },
     travel: { en: "Personal travel", ne: "घुमफिर" },
-    nepal: { en: "Nepal visits", ne: "नेपाल भ्रमण" },
+    nepal: { en: "Nepal visits", ne: "नेपाल जाँदा" },
   };
   const photoCount = (count) => ne ? `${number(count)} फोटो` : `${count} ${count === 1 ? "photo" : "photos"}`;
   const filters = document.querySelector(".gallery-filters");
@@ -73,7 +73,7 @@
         <p class="gallery-caption" aria-live="polite"></p>
         <span class="gallery-viewer-count" aria-live="polite"></span>
       </div>
-      <div class="gallery-viewer-thumbs" aria-label="${ne ? "एल्बमका फोटोहरू" : "Album photos"}"></div>
+      <div class="gallery-viewer-thumbs" aria-label="${ne ? "यस एल्बमका फोटो" : "Album photos"}"></div>
     </div>`;
   document.body.appendChild(dialog);
 
@@ -198,7 +198,7 @@
       const button = document.createElement("button");
       button.type = "button";
       button.className = "gallery-photo";
-      button.setAttribute("aria-label", `${photo[language]} ${ne ? "ठूलो पारेर हेर्नुहोस्" : "View photo"}`);
+      button.setAttribute("aria-label", `${photo[language]} ${ne ? "फोटो ठूलो बनाएर हेर्नुहोस्" : "View photo"}`);
       const img = document.createElement("img");
       img.dataset.src = previewUrl(photo, true);
       // The larger cover uses a sharper thumbnail on high-density screens.

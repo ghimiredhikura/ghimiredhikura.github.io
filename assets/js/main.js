@@ -114,13 +114,15 @@ if (cvMenus.length) {
 if (siteNav) {
   const quickMenu = document.createElement("nav");
   quickMenu.className = "quick-menu";
-  quickMenu.setAttribute("aria-label", isNepali ? "छोटो मेनु" : "Quick menu");
+  const onHomepage = Boolean(document.querySelector(".page-sections"));
+  const menuLabel = isNepali ? (onHomepage ? "छोटो मेनु" : "मेनु") : "Quick menu";
+  quickMenu.setAttribute("aria-label", menuLabel);
   quickMenu.hidden = true;
 
   const toggle = document.createElement("button");
   toggle.type = "button";
   toggle.className = "quick-menu-toggle";
-  toggle.textContent = isNepali ? "छोटो मेनु" : "Quick menu";
+  toggle.textContent = menuLabel;
   toggle.title = toggle.textContent;
   toggle.setAttribute("aria-label", toggle.textContent);
   toggle.setAttribute("aria-expanded", "false");
@@ -158,7 +160,9 @@ if (siteNav) {
   heading.className = "quick-menu-heading";
   heading.textContent = isNepali ? "मेनु सार्नुहोस्" : "Move menu";
   heading.title = isNepali
-    ? "मेनु सार्न तान्नुहोस् वा किबोर्डका तीर भएका बटन थिच्नुहोस्"
+    ? (onHomepage
+      ? "मेनु सार्न तान्नुहोस् वा किबोर्डका तीर भएका बटन थिच्नुहोस्"
+      : "मेनु सार्न यसलाई तान्नुहोस् वा किबोर्डका तीर थिच्नुहोस्")
     : "Drag to move; arrow keys also move the menu";
   heading.setAttribute("aria-label", heading.title);
   links.appendChild(heading);
@@ -175,7 +179,9 @@ if (siteNav) {
   const backToTop = document.createElement("button");
   backToTop.type = "button";
   backToTop.className = "quick-menu-top";
-  backToTop.textContent = isNepali ? "↑ माथि जानुहोस्" : "↑ Back to top";
+  backToTop.textContent = isNepali
+    ? (onHomepage ? "↑ माथि जानुहोस्" : "↑ माथि फर्कनुहोस्")
+    : "↑ Back to top";
   backToTop.addEventListener("click", () => {
     setQuickMenuExpanded(false);
     homeLink?.focus({ preventScroll: true });
@@ -354,7 +360,7 @@ document.querySelectorAll(".writing-section").forEach((section) => {
     olderEntries.forEach((entry) => { entry.hidden = expanded; });
     if (expanded) keepToggleVisible(toggle);
     toggle.setAttribute("aria-expanded", String(!expanded));
-    toggle.textContent = expanded ? moreLabel : (isNepali ? "थप सामग्री लुकाउनुहोस्" : "Show fewer entries");
+    toggle.textContent = expanded ? moreLabel : (isNepali ? "पहिले जति मात्र देखाउनुहोस्" : "Show fewer entries");
   });
   const revealTarget = () => {
     const target = olderEntries.find((entry) => entry.id && "#" + entry.id === location.hash);
@@ -392,7 +398,7 @@ const thumbnailSrc = (imagePath) => {
 const nepaliVenue = (venue) => nepaliDigits(venue)
   .replace("Accepted for publication", "प्रकाशनका लागि स्वीकृत")
   .replace("Published online", "अनलाइन प्रकाशित")
-  .replace("Open Access", "खुला पहुँच")
+  .replace("Open Access", "निःशुल्क पढ्न मिल्छ")
   .replace(/\bJournal(?=\s*\/|$)/, "जर्नल")
   .replace(/\bConference(?=\s*\/|$)/, "सम्मेलन");
 
@@ -409,7 +415,7 @@ const renderPublicationCard = (publication) => {
     ? window.PUBLICATION_SUMMARIES_NE?.[publication.title] || publication.summary
     : publication.summary;
   const visual = publication.image
-    ? `<button class="pub-image-button" type="button" data-full-image="${fullImage}" data-image-title="${imageTitle}" aria-label="${isNepali ? `चित्रात्मक सार ठूलो बनाएर हेर्नुहोस्: ${imageTitle}` : `Expand graphical abstract for ${imageTitle}`}">
+    ? `<button class="pub-image-button" type="button" data-full-image="${fullImage}" data-image-title="${imageTitle}" aria-label="${isNepali ? `चित्र ठूलो बनाएर हेर्नुहोस् — ${imageTitle}` : `Expand graphical abstract for ${imageTitle}`}">
         <picture>
           <img class="pub-abstract" src="${thumbImage}" loading="${publication === window.PUBLICATIONS[0] ? "eager" : "lazy"}" decoding="async" alt="${imageAlt}">
         </picture>
@@ -419,7 +425,7 @@ const renderPublicationCard = (publication) => {
   const links = (publication.links || [])
     .map((link) => {
       const iconClass = actionIconClass[link.type] || "link-icon";
-      const nepaliActionLabels = { Paper: "शोधपत्र", PDF: "पीडीएफ", Code: "स्रोत कोड", GitHub: "गिटहब", "Media Coverage": "सञ्चारमाध्यममा" };
+      const nepaliActionLabels = { Paper: "शोधपत्र हेर्नुहोस्", PDF: "पीडीएफ", Code: "कोड हेर्नुहोस्", GitHub: "GitHub", "Media Coverage": "समाचारमा" };
       const label = isNepali ? (nepaliActionLabels[link.label] || link.label) : link.label;
       return `<a href="${escapeHtml(link.url)}" target="_blank" rel="noopener"><span class="action-icon ${iconClass}"></span>${escapeHtml(label)}</a>`;
     })
@@ -427,8 +433,8 @@ const renderPublicationCard = (publication) => {
 
   const details = publication.detailsHtml
     ? `<details class="pub-details">
-        <summary>${isNepali ? "मूल विवरण (अङ्ग्रेजी)" : "Paper details"}</summary>
-        <div class="pub-details-body" lang="en">${isNepali ? '<p class="source-language-note" lang="ne">मूल विवरण अङ्ग्रेजीमा</p>' : ""}${publication.detailsHtml}</div>
+        <summary>${isNepali ? "थप जानकारी (अंग्रेजीमा)" : "Paper details"}</summary>
+        <div class="pub-details-body" lang="en">${isNepali ? '<p class="source-language-note" lang="ne">तलको विवरण मूल शोधपत्रकै भाषामा छ।</p>' : ""}${publication.detailsHtml}</div>
       </details>`
     : "";
 

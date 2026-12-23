@@ -50,11 +50,11 @@ main { margin-inline: auto; }
 .pub-actions a, .filter-button, .publication-type-control select { min-height: 40px; border-radius: 5px; }
 .pub-visual { border-radius: 6px; }
 html[lang="ne"] .pub-visual .pub-meta, html[lang="ne"] .pub-visual::after { font-family: inherit; }
-html[lang="ne"] .publication-card[data-topic="edge-ai"] .pub-visual::after { content: "कम स्रोतमा चल्ने एआई"; }
-html[lang="ne"] .publication-card[data-topic="vision"] .pub-visual::after { content: "कम्प्युटर दृष्टि"; }
+html[lang="ne"] .publication-card[data-topic="edge-ai"] .pub-visual::after { content: "छरितो एआई"; }
+html[lang="ne"] .publication-card[data-topic="vision"] .pub-visual::after { content: "कम्प्युटर भिजन"; }
 html[lang="ne"] .publication-card[data-topic="agri"] .pub-visual::after { content: "कृषि"; }
-html[lang="ne"] .publication-card[data-topic="health"] .pub-visual::after { content: "स्वास्थ्यमा एआई"; }
-html[lang="ne"] .publication-card[data-topic="systems"] .pub-visual::after { content: "प्रणाली"; }
+html[lang="ne"] .publication-card[data-topic="health"] .pub-visual::after { content: "स्वास्थ्य र एआई"; }
+html[lang="ne"] .publication-card[data-topic="systems"] .pub-visual::after { content: "अन्य विषय"; }
 .writing-entry-copy h3 a { display: block; color: inherit; text-decoration: none; }
 .writing-entry { padding-block: 22px; }
 .writing-entry:target { background: var(--surface-tint); outline: 6px solid var(--surface-tint); }
