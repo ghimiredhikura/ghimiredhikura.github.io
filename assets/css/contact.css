@@ -29,7 +29,7 @@
   gap: 20px;
 }
 .contact-heading h1 {
-  font-size: clamp(2.5rem, 4.2vw, 3.55rem);
+  font-size: calc(clamp(2.5rem, 4.2vw, 3.55rem) * 0.85);
   letter-spacing: -.046em;
   line-height: 1.12;
 }
@@ -176,7 +176,7 @@ html[lang="ne"] .contact-profiles small { font-size: .93rem; }
 }
 @media (max-width: 570px) {
   .contact-heading { gap: 14px; }
-  .contact-heading h1 { font-size: clamp(2rem, 9.4vw, 2.55rem); }
+  .contact-heading h1 { font-size: calc(clamp(2rem, 9.4vw, 2.55rem) * 0.85); }
   .contact-facts li { font-size: .94rem; gap: 8px; }
   .contact-zone { font-size: .825rem; padding-left: 7px; margin-left: 3px; }
   .contact-profiles h2 { font-size: 1.14rem; }
