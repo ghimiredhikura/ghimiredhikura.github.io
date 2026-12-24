@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 160" width="1040" height="320">
+  <title>Person tracking and scene segmentation sharing an edge board</title>
+  <defs>
+    <linearGradient id="pcb" x1="0" y1="0" x2=".9" y2="1">
+      <stop stop-color="#238378"/><stop offset="1" stop-color="#075253"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2=".5" y2="1">
+      <stop stop-color="#fbfdfc"/><stop offset=".7" stop-color="#bbd0d2"/><stop offset="1" stop-color="#eaf2ef"/>
+    </linearGradient>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#bbd8e4"/><stop offset="1" stop-color="#edf6f6"/>
+    </linearGradient>
+    <pattern id="windows" width="7" height="9" patternUnits="userSpaceOnUse">
+      <path fill="#466575" d="M1 1h3.5v5H1z"/>
+    </pattern>
+    <clipPath id="frame"><rect width="128" height="98" rx="4"/></clipPath>
+    <g id="person">
+      <circle cy="-36" r="3.8"/>
+      <path d="M-2-32Q-7-31-7-26L-9-16Q-9-14-7-15L-3.5-25-4-16-5-9-8-1Q-8 .5-5 0L-1-8 0-14 3-8 4 0H9L7-2 7-10 4-17 4-26 8-20Q10-19 10-21L6-30 3-32Z"/>
+    </g>
+    <g id="street">
+      <path d="M0 75 61 51 78 51 128 68V98H0Z"/>
+    </g>
+    <g id="tree">
+      <path d="M93 61 92 36 87 37C70 34 76 17 84 17 84 3 109 5 109 17 124 19 119 40 106 38L98 36 97 61Z"/>
+    </g>
+    <g id="car">
+      <path d="M0 17V9L4 5 7 0H27L32 7 35 9V17Z"/>
+      <path d="M2 16h6v4H2zm25 0h6v4h-6z"/>
+    </g>
+    <g id="port" stroke="#344e56" stroke-width=".8" stroke-linejoin="round">
+      <path d="m0 0 17-8 18 8-17 8Z" fill="url(#metal)"/>
+      <path d="m0 0 18 8v15L0 15Z" fill="#94adb2"/>
+      <path d="m18 8 17-8v15l-17 8Z" fill="#d6e2df"/>
+      <path d="m20 10 13-6v9l-13 6Z" fill="#183944"/>
+      <path d="m21 12 11-5" fill="none" stroke="#5dade0" stroke-width="1.7"/>
+    </g>
+    <g id="fin" stroke-linejoin="round" stroke="#153541" stroke-width=".7">
+      <path d="M0 0v-26l44 20v26Z" fill="#203f4a"/>
+      <path d="m0-26 3-1.4 44 20L44-6Z" fill="#b6c9cd"/>
+      <path d="m44-6 3-1.4v26L44 20Z" fill="#678896"/>
+    </g>
+    <g id="pin"><path d="M0 0v-7" stroke="#102e34" stroke-width="2.4"/><path d="M0-6v-4" stroke="#efc175" stroke-width="1.7"/></g>
+    <g id="pins"><use href="#pin"/><use href="#pin" x="4" y="-1.84"/><use href="#pin" x="8" y="-3.68"/><use href="#pin" x="12" y="-5.52"/></g>
+    <g id="hole"><ellipse rx="4" ry="2.2" fill="#eaca88"/><ellipse rx="2.2" ry="1.2" fill="#173c45"/></g>
+    <g id="component">
+      <path fill="#17313d" d="m0 0 11-5 10 4v3L10 7 0 3Z"/>
+      <path fill="#375562" d="m0 0 11-5 10 4-11 5Z"/>
+      <path stroke="#a6c0c1" stroke-width="1.5" stroke-dasharray="1 1.6" d="m1 3 9 4 11-5" fill="none"/>
+    </g>
+    <g id="flow" stroke="#245a65" stroke-width="1.9" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M0 0h25m-6-5 6 5-6 5"/>
+    </g>
+  </defs>
+
+  <!-- Tracking and segmentation are separate input streams. -->
+  <g transform="translate(16 30)">
+    <g clip-path="url(#frame)">
+      <rect width="128" height="98" fill="url(#sky)"/>
+      <path fill="#8ba3ae" d="M0 0h24v12l13 5v8h8v7h10v14h10V30h12v14h51v34H0Z"/>
+      <path fill="url(#windows)" d="M0 0h24v12l13 5v8h8v7h10v20L0 69Z"/>
+      <path fill="#dae0dc" d="M24 0 34 5V14L24 12Zm13 17 5 3v5h-5ZM0 62l51-13v4L0 70Z"/>
+      <path fill="#93aea0" d="M128 22q-24-2-23 15-8 0-9 10-13 2-13 9l45 12Z"/>
+      <use href="#tree" fill="#557a70"/>
+      <path fill="#c9d5d5" d="M0 68 61 51h18l49 12v35H0Z"/>
+      <use href="#street" fill="#738c99"/>
+      <path d="m5 98 56-45M92 98 75 54" stroke="#becfce" fill="none" stroke-width="1.3"/>
+      <path fill="#d5e1dc" d="m56 98 3-10h4l-1 10zm6-17 2-8h2l-.8 8zm3-14 1-5h1l-.5 5z"/>
+      <use href="#car" transform="translate(74 49) scale(.42)" fill="#334f5f"/>
+      <path fill="#ccd8d8" d="M78 50h7l1 2h-9Z"/>
+      <use href="#person" x="39" y="79" fill="#142f40"/>
+      <use href="#person" transform="translate(94 67) scale(-.65 .65)" fill="#142f40"/>
+      <path d="M6 91Q22 89 39 81M122 89Q110 86 94 69" fill="none" stroke="#163941" stroke-width="3.5"/>
+      <g stroke="#91ffe3" fill="none" stroke-width="1.8">
+        <path d="M6 91Q22 89 39 81"/><rect x="26" y="35" width="26" height="47"/>
+        <circle cx="39" cy="81" r="2" fill="#91ffe3"/>
+      </g>
+      <g stroke="#ffda8b" fill="none" stroke-width="1.8">
+        <path d="M122 89Q110 86 94 69"/><rect x="84" y="38" width="20" height="32"/>
+        <circle cx="94" cy="69" r="2" fill="#ffda8b"/>
+      </g>
+    </g>
+    <rect width="128" height="98" rx="4" fill="none" stroke="#203f4b" stroke-width="1.5"/>
+  </g>
+  <use href="#flow" x="152" y="79"/>
+  <use href="#flow" transform="translate(368 79) scale(-1 1)"/>
+
+  <!-- Generic ARM development board with two ports, headers and a finned heat sink. -->
+  <g stroke-linejoin="round">
+    <path d="m186 97 75-33 74 33-75 38Z" fill="#152e3c" opacity=".1"/>
+    <path d="m186 85 74 34 75-34v8l-75 35-74-35Z" fill="#12454a" stroke="#183c40"/>
+    <path d="m186 85 75-34 74 34-75 35Z" fill="url(#pcb)" stroke="#123e44"/>
+    <path d="m186 86 74 34 75-34" fill="none" stroke="#61aa96"/>
+    <path d="m203 90 25-11 28 12h12m-61 1 21-9 27 11h14m-56 0 15-7 24 10h16m-31 10 26 11m16-50 30 14-20 9" stroke="#6bb9a1" fill="none" stroke-width=".9"/>
+    <use href="#hole" x="196" y="85"/><use href="#hole" x="260" y="115"/><use href="#hole" x="325" y="85"/>
+    <use href="#pins" x="198" y="80"/><use href="#pins" x="214" y="72.64"/><use href="#pins" x="230" y="65.28"/><use href="#pins" x="246" y="57.92"/>
+    <use href="#component" x="213" y="94"/><use href="#component" x="238" y="105"/>
+    <path d="m224 79 40-18 44 20v6l-40 19-44-21Z" fill="#132f3d"/>
+    <use href="#fin" x="262" y="60"/><use href="#fin" x="257" y="62.3"/>
+    <use href="#fin" x="252" y="64.6"/><use href="#fin" x="247" y="66.9"/>
+    <use href="#fin" x="242" y="69.2"/><use href="#fin" x="237" y="71.5"/>
+    <use href="#fin" x="232" y="73.8"/><use href="#fin" x="227" y="76.1"/>
+    <use href="#fin" x="222" y="78.4"/>
+    <path d="m227 64 7 3-4 1.8-3-1.3zm0 6 7 3-4 1.8-3-1.3z" fill="#71c9bb"/>
+    <use href="#port" x="290" y="85"/><use href="#port" x="270" y="94"/>
+    <path d="m200 90 10 4.5v6l-10-4.5Z" fill="#e0e8e6" stroke="#375360"/>
+    <path d="m202 93 6 2.7" stroke="#173e46" stroke-width="1.9"/>
+    <circle cx="225" cy="100" r="1.7" fill="#ffde82"/>
+  </g>
+  <g transform="translate(376 30)">
+    <g clip-path="url(#frame)" stroke="#f7fcfb" stroke-linejoin="round" stroke-width="1">
+      <rect width="128" height="98" fill="#a7d7df"/>
+      <path fill="#738aa4" d="M-1-1h15v12H31v17h12V17h20v24h16v7l51 8V99H-1Z"/>
+      <path fill="#5c9a80" d="M-2 53q2-32 14-23 0-9 12-8T38 43Q48 47 58 47l31-2q22-26 41-16V74L-2 72Z"/>
+      <use href="#tree" fill="#409078"/>
+      <path fill="#cedeae" d="M-1 72 51 49h31l47 13v37H-1Z"/>
+      <path fill="#497489" d="M-5 98 54 50h23l56 37v16H-5Z"/>
+      <use href="#car" transform="translate(62 50) scale(1.18)" fill="#243f5d"/>
+      <use href="#person" transform="translate(33 84) scale(1.33)" fill="#efb955"/>
+      <use href="#person" transform="translate(109 71) scale(-.72 .72)" fill="#efb955"/>
+    </g>
+    <rect width="128" height="98" rx="4" fill="none" stroke="#203f4b" stroke-width="1.5"/>
+  </g>
+</svg>

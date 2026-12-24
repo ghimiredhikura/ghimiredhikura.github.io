@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 160" width="1040" height="320">
+  <title>Channel selection stabilizes, then the network continues training with fewer channels</title>
+  <defs>
+    <pattern id="cells" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 8V0H8" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".8"/>
+    </pattern>
+    <linearGradient id="blue" x1="0" y1="0" x2=".9" y2="1">
+      <stop stop-color="#9abaca"/><stop offset="1" stop-color="#436c85"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2=".9" y2="1">
+      <stop stop-color="#66c2ae"/><stop offset="1" stop-color="#08675f"/>
+    </linearGradient>
+    <!-- Each plane represents one channel, with a schematic activation grid. -->
+    <g id="map" stroke-linejoin="round">
+      <path d="M0 0 3-1.5 59 22.5 56 24ZM56 24 59 22.5V86.5L56 88Z" fill="currentColor" stroke="currentColor"/>
+      <g transform="skewY(23.2)">
+        <rect width="56" height="64" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M8 24h8v-8h8V8h16v8h8v16h-8v8h-8v16H16v-8H8Z" fill="#fff" opacity=".19"/>
+        <path d="M0 48h8v8h16v8H0ZM24 40h8v-8h8V16h8v8h8v16h-8v8H24Z" fill="#072c45" opacity=".28"/>
+        <path d="M8 32h8v-8h8v-8h8v8h-8v8h-8v8H8Z" fill="#fff" opacity=".53"/>
+        <rect width="56" height="64" fill="url(#cells)"/>
+      </g>
+    </g>
+    <g id="drop">
+      <path d="m0 0 56 24v64L0 64Z" fill="#fff0d7" fill-opacity=".48" stroke="#b97028" stroke-width="1.6" stroke-dasharray="3 2.6"/>
+      <path d="m-3 7 6 6m0-6-6 6" stroke="#99521c" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g id="flow" stroke="#245a65" stroke-width="1.9" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M0 0h27m-6-5 6 5-6 5"/>
+    </g>
+  </defs>
+  <g fill="#113444" opacity=".08">
+    <path d="m17 118 72-32 60 26-72 32Z"/>
+    <path d="m194 118 72-32 60 26-72 32Z"/>
+    <path d="m390 110 36-16 60 26-36 16Z"/>
+  </g>
+  <g fill="url(#blue)" color="#315773">
+    <use href="#map" x="89" y="20"/>
+    <use href="#map" x="77" y="25"/>
+    <use href="#map" x="65" y="30"/>
+    <use href="#map" x="53" y="35"/>
+    <use href="#map" x="41" y="40"/>
+    <use href="#map" x="29" y="45"/>
+    <use href="#map" x="17" y="50"/>
+  </g>
+  <use href="#flow" x="157" y="79"/>
+  <g fill="url(#green)" color="#095653">
+    <use href="#map" x="266" y="20"/>
+    <use href="#drop" x="254" y="25"/>
+    <use href="#map" x="242" y="30"/>
+    <use href="#map" x="230" y="35"/>
+    <use href="#drop" x="218" y="40"/>
+    <use href="#drop" x="206" y="45"/>
+    <use href="#map" x="194" y="50"/>
+  </g>
+  <use href="#flow" x="338" y="79"/>
+  <g fill="url(#green)" color="#095653">
+    <use href="#map" x="426" y="28"/>
+    <use href="#map" x="414" y="33"/>
+    <use href="#map" x="402" y="38"/>
+    <use href="#map" x="390" y="43"/>
+  </g>
+</svg>

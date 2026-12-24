@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="assets/css/styles.css?v=7">
   <link rel="stylesheet" href="assets/css/redesign.css?v=97">
   <link rel="stylesheet" href="assets/css/pages.css?v=1">
-  <link rel="stylesheet" href="assets/css/projects.css?v=3">
+  <link rel="stylesheet" href="assets/css/projects.css?v=5">
   <link rel="icon" type="image/svg+xml" href="assets/images/dg.svg">
   <link rel="canonical" href="https://ghimiredeepak.com.np/projects.html">
   <link rel="alternate" hreflang="en" href="https://ghimiredeepak.com.np/projects.html">
@@ -381,24 +381,36 @@
         <article id="arm" aria-labelledby="arm-title">
           <p class="case-meta">ARM devices<span>2026</span></p>
           <h3 id="arm-title">Can two vision tasks share one board?</h3>
-          <p>I ran object tracking and scene segmentation separately and together on five ARM boards. On Jetson Nano and AGX Orin, I checked which combinations met the timing, quality and memory limits for both tasks.</p>
-          <figure class="trial-result">
-            <div class="trial-bar" aria-hidden="true"></div>
-            <figcaption><strong>20 of 36</strong> configurations passed the 120-second tests on the two Jetson boards.</figcaption>
+          <p>I tested person tracking and segmentation on five ARM boards at several frame rates. On Jetson Nano at six frames per second per task, tracking met <strong>99.2%</strong> of deadlines alone and <strong>84.9%</strong> alongside segmentation.</p>
+          <figure class="edge-result">
+            <button type="button" class="project-photo" data-full-image="assets/images/projects/shared-board.svg" data-image-title="Two tasks share one ARM board. Tracking follows people across frames. Segmentation assigns a class to each pixel." aria-label="Enlarge the shared board diagram">
+              <img src="assets/images/projects/shared-board.svg" width="520" height="160" loading="lazy" alt="Two input streams share a processor. Boxes and trails mark people in one scene, while colors identify regions in another.">
+            </button>
+            <div class="trial-result">
+              <strong>36 two-minute tests</strong>
+              <div class="trial-bar" aria-hidden="true"></div>
+              <div class="trial-key"><span>20 met all limits</span><span>16 fell short</span></div>
+            </div>
+            <figcaption>With both tasks running, each had to deliver at least <strong>99%</strong> of results on time and retain at least <strong>95%</strong> of its solo quality. They shared a <strong>256 MiB</strong> memory budget.</figcaption>
           </figure>
           <div>
-            <details class="project-notes"><summary>How I tested the boards</summary><p>Each task had to deliver at least 99% of its outputs on time and retain at least 95% of its solo quality. Each worker had a 256 MiB memory limit.</p><p>In earlier work at BeEmotion.ai (2018–2022), I benchmarked nine inference engines on Raspberry Pi and Jetson Nano. Here the question was how much performance each task loses when it shares the board.</p></details>
-            <div class="evidence"><a href="https://github.com/ghimiredhikura/arm-vision-limits" target="_blank" rel="noopener">Measurements and scripts<span aria-hidden="true">↗</span></a><a href="https://github.com/ghimiredhikura/arm-edge-runtime-selection" target="_blank" rel="noopener">Runtime comparison<span aria-hidden="true">↗</span></a></div>
+            <details class="project-notes"><summary>How I tested the boards</summary><p>For the 36 tests, I varied the frame rates for tracking and segmentation on Jetson Nano and AGX Orin. Each test lasted two minutes. I measured tracking quality with HOTA, segmentation quality with mean IoU and peak memory use with the workers’ combined resident set size (RSS).</p><p>The six-frame-per-second comparison used two separate 60-second runs on Jetson Nano. The tracker finished 714 of 720 frames on time alone and 611 of 720 alongside segmentation. Segmentation finished all 720 on time.</p><p>In earlier work at BeEmotion.ai (2018–2022), I benchmarked nine inference engines on Raspberry Pi and Jetson Nano.</p></details>
+            <div class="evidence"><a href="https://github.com/ghimiredhikura/arm-vision-limits" target="_blank" rel="noopener">Data and scripts<span aria-hidden="true">↗</span></a><a href="https://github.com/ghimiredhikura/arm-edge-runtime-selection" target="_blank" rel="noopener">Runtime comparison<span aria-hidden="true">↗</span></a></div>
           </div>
         </article>
         <article id="ocspruner" aria-labelledby="ocs-title">
           <p class="case-meta">OCSPruner<span>2023–2026</span></p>
           <h3 id="ocs-title">When can we shrink a neural network?</h3>
-          <p>Building on my research at Soongsil University, I co-developed OCSPruner. It tracks which channels a network would keep. When that choice stabilizes, it removes the rest and continues training the smaller model.</p>
-          <figure class="latency-plot">
-            <div><span>Original</span><i></i><b>256.9 ms</b></div>
-            <div><span>Pruned</span><i></i><b>133.1 ms</b></div>
-            <figcaption>Time per 16-image batch on Jetson Xavier NX, averaged over 200 runs of ResNet-50.</figcaption>
+          <p>Building on my research at Soongsil University, I co-developed OCSPruner. It checks which channels to keep during training. Once the selection stabilizes, it removes the rest and continues training the smaller network.</p>
+          <figure class="edge-result">
+            <button type="button" class="project-photo" data-full-image="assets/images/projects/channel-pruning.svg" data-image-title="Each plane represents a channel. Once the selection stabilizes, OCSPruner removes the dashed planes and trains the remaining channels. Channel counts are illustrative." aria-label="Enlarge the channel pruning diagram">
+              <img src="assets/images/projects/channel-pruning.svg" width="520" height="160" loading="lazy" alt="Example of pruning a layer. Dashed planes mark channels to remove. The remaining channels form a smaller layer.">
+            </button>
+            <div class="latency-plot">
+              <div><span>Original</span><i></i><b>256.9 ms</b></div>
+              <div><span>Pruned</span><i></i><b>133.1 ms</b></div>
+            </div>
+            <figcaption>Pruning ResNet‑50 gave a <strong>1.93× speedup</strong> on Jetson Xavier NX. Each bar shows the mean time for 16 images over 200 runs.</figcaption>
           </figure>
           <div>
             <details class="project-notes"><summary>How did accuracy change?</summary><p>This version required 57% fewer floating-point operations. ImageNet top-1 accuracy changed from 76.29% to 75.49%, a drop of 0.80 percentage points. The chart shows measured batch latency on the device.</p></details>
