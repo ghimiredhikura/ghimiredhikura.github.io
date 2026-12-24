@@ -119,9 +119,85 @@ for (const comparison of document.querySelectorAll(".case-views")) {
   choices.hidden = false;
 }
 
+// Keep the poster unobstructed and only request an MP4 after a play gesture.
+// Without JavaScript the same link opens the clip directly.
+for (const link of document.querySelectorAll(".project-demo a")) {
+  const player = link.previousElementSibling;
+  link.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    player.src = link.href;
+    player.controls = true;
+    link.remove();
+    player.focus({ preventScroll: true });
+    player.play().catch(() => {
+      // Native controls remain available if playback was paused or blocked.
+      if (player.error) {
+        player.controls = false;
+        player.after(link);
+        link.focus({ preventScroll: true });
+      }
+    });
+  });
+}
+
+// Each 10 cm step along the field has a row of 201 elevations spaced 20 cm
+// across it. 255 marks positions beyond the first or last measured cell.
+async function setupProfiles(figure) {
+  const slider = figure.querySelector("input");
+  const marker = figure.querySelector(".field-map span");
+  const output = figure.querySelector("output");
+  const graph = figure.querySelector(".profile");
+  const columns = 201;
+  const rowIndex = () => Math.round((slider.valueAsNumber - slider.min) / slider.step);
+  const response = await fetch(figure.dataset.profiles);
+  if (!response.ok) throw new Error("Field data unavailable");
+  const rows = new Uint8Array(await response.arrayBuffer());
+  const count = 1 + Math.round((slider.max - slider.min) / slider.step);
+  if (rows.length !== count * columns) throw new Error("Unexpected field data size");
+
+  function renderProfile() {
+    const start = rowIndex() * columns;
+    const row = rows.subarray(start, start + columns);
+    const distance = slider.valueAsNumber;
+    const label = nepaliProjects ? nepaliDigits(distance) + " मि." : distance + " m";
+    marker.style.top = (distance / 80.3 * 100) + "%";
+    marker.textContent = output.value = label;
+    slider.setAttribute("aria-valuetext", label);
+
+    // Undo the original height raster's scaling, then map metres to SVG units.
+    const metres = value => value * 3.58727487 / 255 - 1.5;
+    const points = [];
+    for (let i = 0; i < columns; i++) {
+      if (row[i] === 255) continue;
+      const x = (34 + i * 1.4).toFixed(1);
+      const y = (100 - metres(row[i]) * 39).toFixed(1);
+      points.push(x + "," + y);
+    }
+    const line = points.join(" ");
+    const first = points[0].split(",")[0];
+    const last = points[points.length - 1].split(",")[0];
+    graph.querySelector("polyline").setAttribute("points", line);
+    graph.querySelector("polygon").setAttribute("points", first + ",159 " + line + " " + last + ",159");
+    const left = metres(row[185]).toFixed(2);
+    const right = metres(row[195]).toFixed(2);
+    graph.setAttribute("aria-label", nepaliProjects
+      ? nepaliDigits(`लम्बाइतर्फ ${label} मा, चौडाइतर्फ ३७ मिटरमा उचाइ ${left} मिटर र ३९ मिटरमा ${right} मिटर छ।`)
+      : `At ${label} along the field, the heights at 37 m and 39 m across are ${left} m and ${right} m.`);
+  }
+
+  renderProfile();
+  slider.addEventListener("input", renderProfile);
+  figure.querySelector(".profile-control").hidden = false;
+}
+
+// Keep the static 40 m profile visible if the optional data cannot be loaded.
+setupProfiles(document.querySelector(".profile-views")).catch(error => console.warn(error.message));
+
 // Keep the full-resolution image pannable on phones, with controls outside the image.
 const viewer = document.querySelector(".image-lightbox");
 const picture = viewer.querySelector("img");
+const dashboard = document.querySelector("#kimchi [data-full-image]");
 const viewport = document.createElement("div");
 viewport.className = "project-image-viewport";
 picture.replaceWith(viewport);
@@ -132,14 +208,17 @@ zoom.className = "project-zoom";
 zoom.type = "button";
 viewport.after(zoom);
 function setZoom(expanded) {
+  // The production summary and the first slot totals start at the lower left.
+  const showTotals = expanded && picture.getAttribute("src") === dashboard.dataset.fullImage;
+  viewport.classList.toggle("show-totals", showTotals);
   viewport.classList.toggle("is-zoomed", expanded);
   zoom.textContent = expanded ? "−" : "+";
   zoom.setAttribute("aria-label", expanded
     ? (nepaliProjects ? "पूरै चित्र हेर्नुहोस्" : "Fit image to screen")
     : (nepaliProjects ? "चित्र ठूलो पार्नुहोस्" : "Zoom in"));
   viewport.tabIndex = expanded ? 0 : -1;
-  viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
-  viewport.scrollTop = (viewport.scrollHeight - viewport.clientHeight) / 2;
+  viewport.scrollLeft = showTotals ? 0 : (viewport.scrollWidth - viewport.clientWidth) / 2;
+  viewport.scrollTop = showTotals ? viewport.scrollHeight : (viewport.scrollHeight - viewport.clientHeight) / 2;
 }
 function toggleZoom() {
   const expanded = !viewport.classList.contains("is-zoomed");

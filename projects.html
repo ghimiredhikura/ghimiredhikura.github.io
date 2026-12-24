@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="assets/css/styles.css?v=7">
   <link rel="stylesheet" href="assets/css/redesign.css?v=97">
   <link rel="stylesheet" href="assets/css/pages.css?v=1">
-  <link rel="stylesheet" href="assets/css/projects.css?v=5">
+  <link rel="stylesheet" href="assets/css/projects.css?v=8">
   <link rel="icon" type="image/svg+xml" href="assets/images/dg.svg">
   <link rel="canonical" href="https://ghimiredeepak.com.np/projects.html">
   <link rel="alternate" hreflang="en" href="https://ghimiredeepak.com.np/projects.html">
@@ -107,29 +107,29 @@
           <p class="case-meta">Factory automation · KETI<span>2026</span></p>
           <h2 id="kimchi-title">Tracking kimchi from conveyor to scale</h2>
           <p>Where two cameras overlap, the same piece of kimchi can be counted twice. I built software that follows each piece across both views and matches it to a reading on the scale.</p>
-          <p>In a recorded test, the combined view matched the manual count of <strong>26 pieces</strong>. Processing each view separately was faster but missed one of two pieces traveling close together.</p>
+          <p>In a separate test, the combined view matched the manual count of <strong>26 pieces</strong>. Processing each view separately was faster but missed one of two pieces traveling close together.</p>
           <details class="project-notes"><summary>How I compared the three workflows</summary><p>I replayed 7,240 synchronized frame pairs on an RTX 4080. Separate tracking processed 34.74 pairs/s. The original stitch processed 30.07 pairs/s, and the checkerboard calibration reached 32.49 pairs/s. Both stitched versions counted all 26 exits in this clip.</p></details>
         </div>
         <div class="case-views line-trace">
           <div class="view-frames" aria-live="polite" aria-atomic="true">
-            <div class="view-panel"><button type="button" class="project-photo" data-full-image="assets/images/projects/kimchi-line.webp" data-image-title="The workstation shows both camera feeds and the counting line on the conveyor." aria-label="Enlarge — The workstation shows both camera feeds and the counting line on the conveyor.">
-            <img src="assets/images/projects/kimchi-line.webp" srcset="assets/images/projects/kimchi-line-small.webp 900w, assets/images/projects/kimchi-line.webp 1600w" sizes="(max-width: 820px) 94vw, (max-width: 1240px) 49vw, 596px" width="1600" height="1080" alt="The workstation shows both camera feeds and the counting line on the conveyor." loading="lazy" decoding="async">
-          </button><p class="view-caption">The belt moves from right to left. The two views overlap in the middle.</p></div>
+            <div class="view-panel"><button type="button" class="project-photo" data-full-image="assets/images/projects/kimchi-line.webp?v=3" data-image-title="The production summary shows 23 pieces and 23 linked scale readings totaling 37.559 kg. The next piece is approaching the counting line." aria-label="Enlarge the production summary and slot totals">
+              <img src="assets/images/projects/kimchi-line-small.webp?v=3" srcset="assets/images/projects/kimchi-line-small.webp?v=3 960w, assets/images/projects/kimchi-line.webp?v=3 2560w" sizes="(max-width: 820px) 94vw, (max-width: 1240px) 49vw, 596px" width="2560" height="1440" alt="The production summary shows 23 pieces and 23 linked scale readings totaling 37.559 kg. The next piece is approaching the counting line." loading="lazy" decoding="async">
+            </button><p class="view-caption">23 pieces, 23 linked scale readings and 37.559 kg in total.</p></div>
             <div class="view-panel" hidden><div class="trace-pair"><div><button type="button" class="project-photo" data-full-image="assets/images/projects/kimchi-cam5.webp" data-image-title="Kimchi moving toward the end of Camera 5’s view." aria-label="Enlarge — Kimchi moving toward the end of Camera 5’s view.">
             <img src="assets/images/projects/kimchi-cam5.webp" width="474" height="223" alt="Kimchi moving toward the end of Camera 5’s view." loading="lazy" decoding="async">
-          </button><span>Camera 5 · Track 53</span></div><div><button type="button" class="project-photo" data-full-image="assets/images/projects/kimchi-cam4.webp" data-image-title="The same piece on the right of the second view." aria-label="Enlarge — The same piece on the right of the second view.">
+          </button><span>Camera 5<br>Track 53</span></div><div><button type="button" class="project-photo" data-full-image="assets/images/projects/kimchi-cam4.webp" data-image-title="The same piece on the right of the second view." aria-label="Enlarge — The same piece on the right of the second view.">
             <img src="assets/images/projects/kimchi-cam4.webp" width="474" height="223" alt="The same piece on the right of the second view." loading="lazy" decoding="async">
-          </button><span>Camera 4 · Track 109</span></div></div><p class="view-caption">2.13 s after release, the software links the two tracks under a single ID, 83.</p></div>
+          </button><span>Camera 4<br>Track 109</span></div></div><p class="view-caption">2.13 s after release, the software links the two tracks under a single ID, 83.</p></div>
             <div class="view-panel" hidden><div class="trace-pair"><div><button type="button" class="project-photo" data-full-image="assets/images/projects/kimchi-release.webp" data-image-title="One piece placed on the moving belt." aria-label="Enlarge — One piece placed on the moving belt.">
             <img src="assets/images/projects/kimchi-release.webp" width="474" height="337" alt="One piece placed on the moving belt." loading="lazy" decoding="async">
-          </button><span>Release · 0 s</span></div><div><button type="button" class="project-photo" data-full-image="assets/images/projects/kimchi-exit.webp" data-image-title="The tracked piece reaches the end of the conveyor." aria-label="Enlarge — The tracked piece reaches the end of the conveyor.">
+          </button><span>Release<br>0 s</span></div><div><button type="button" class="project-photo" data-full-image="assets/images/projects/kimchi-exit.webp" data-image-title="The tracked piece reaches the end of the conveyor." aria-label="Enlarge — The tracked piece reaches the end of the conveyor.">
             <img src="assets/images/projects/kimchi-exit.webp" width="474" height="337" alt="The tracked piece reaches the end of the conveyor." loading="lazy" decoding="async">
-          </button><span>Exit · 11.64 s</span></div></div><p class="view-caption">The piece crosses the line once. At 19.56 s the scale records 1,795.5 g for ID 83.</p></div>
+          </button><span>Exit<br>11.64 s</span></div></div><p class="view-caption">The piece crosses the line once. At 19.56 s the scale records 1,795.5 g for ID 83.</p></div>
           </div>
           <div class="view-switch" role="group" aria-label="Follow one piece of kimchi" hidden>
-            <button type="button" aria-pressed="true">Line view</button>
-            <button type="button" aria-pressed="false">Camera handoff</button>
-            <button type="button" aria-pressed="false">Exit and weight</button>
+            <button type="button" aria-pressed="true">Summary</button>
+            <button type="button" aria-pressed="false">Handoff</button>
+            <button type="button" aria-pressed="false">Weighing</button>
           </div>
         </div>
       </article>
@@ -216,58 +216,32 @@
           <p class="case-meta">Terrain mapping · KETI<span>2025</span></p>
           <h3 id="field-title">Finding the edges of a rice field</h3>
           <p>I converted <strong>1.6 million LiDAR points</strong> into a height map to help a tractor distinguish a rice field from its raised banks.</p>
-          <p>Choose a distance along the field to move the white line. The graph shows the height across that line. At all three positions, the right bank rises sharply near 38 m.</p>
+          <p>Move the slider to shift the white line along the field. The graph shows the ground rising at the right bank, about 38 m across.</p>
           <details class="project-notes"><summary>From point cloud to profile</summary><p>I aligned the scan with the field, divided it into 10 cm squares and kept the lowest return in each occupied square. I interpolated gaps and smoothed the surface, then limited each profile to the extent of the measurements. Heights use a local reference, and the map runs from dark teal at low elevations to sand at high elevations.</p></details>
         </div>
-        <div class="case-views profile-views">
-          <div class="view-frames" aria-live="polite" aria-atomic="true">
-            <div class="view-panel" hidden><div class="field-slice">
-              <div class="field-map">
-                <img src="assets/images/projects/paddy-height.webp" alt="LiDAR elevation map of a rice field. The light strips mark higher ground." width="410" height="803" loading="lazy" decoding="async">
-                <span style="top: 18.68%">15 m</span>
-              </div>
-              <svg viewBox="0 0 336 219" role="img" aria-label="At 15 m along the field, the surface rises from -0.60 m at 37 m across to 0.54 m at 39 m." class="profile">
-                <text x="34" y="18">Relative height (m)</text>
-                <path d="M34 61h280"/><text x="26" y="66" text-anchor="end">1</text><path d="M34 100h280"/><text x="26" y="105" text-anchor="end">0</text><path d="M34 139h280"/><text x="26" y="144" text-anchor="end">-1</text>
-                <path d="M34 31V159H314"/><text x="34" y="178" text-anchor="middle">0</text><text x="104" y="178" text-anchor="middle">10</text><text x="174" y="178" text-anchor="middle">20</text><text x="244" y="178" text-anchor="middle">30</text><text x="314" y="178" text-anchor="middle">40</text>
-                <polygon points="42.4,159 42.4,112.9 43.8,107.5 45.2,100.4 46.6,93.8 48,87.2 49.4,80.6 50.8,74.6 52.2,73.4 53.6,75.1 55,77.3 56.4,78.9 57.8,81.1 59.2,83.3 60.6,85.0 62,87.2 63.4,88.8 64.8,91.0 66.2,93.2 67.6,94.9 69,97.0 70.4,98.7 71.8,100.9 73.2,103.1 74.6,109.1 76,111.9 77.4,110.8 78.8,109.1 80.2,108.0 81.6,108.6 83,109.7 84.4,111.3 85.8,112.4 87.2,111.3 88.6,110.2 90,109.1 91.4,109.1 92.8,110.2 94.2,109.7 95.6,109.1 97,109.1 98.4,109.7 99.8,109.7 101.2,109.7 102.6,110.2 104,110.8 105.4,110.2 106.8,110.2 108.2,111.9 109.6,112.4 111,108.6 112.4,105.8 113.8,106.4 115.2,106.9 116.6,109.1 118,108.6 119.4,106.9 120.8,108.0 122.2,109.7 123.6,111.9 125,111.3 126.4,109.1 127.8,108.6 129.2,108.6 130.6,108.0 132,106.9 133.4,108.0 134.8,109.1 136.2,110.2 137.6,111.3 139,111.3 140.4,110.8 141.8,110.8 143.2,110.8 144.6,110.8 146,110.8 147.4,110.8 148.8,109.7 150.2,109.7 151.6,109.7 153,109.1 154.4,109.1 155.8,109.1 157.2,111.3 158.6,113.5 160,111.9 161.4,110.2 162.8,110.2 164.2,109.7 165.6,110.2 167,110.2 168.4,111.3 169.8,110.8 171.2,111.3 172.6,113.5 174,115.7 175.4,114.6 176.8,112.9 178.2,112.4 179.6,112.4 181,114.1 182.4,115.2 183.8,113.5 185.2,112.9 186.6,113.5 188,114.6 189.4,114.6 190.8,114.1 192.2,112.9 193.6,112.4 195,112.4 196.4,112.4 197.8,111.9 199.2,111.9 200.6,112.9 202,114.1 203.4,114.1 204.8,114.1 206.2,115.7 207.6,115.2 209,114.6 210.4,115.7 211.8,117.4 213.2,116.8 214.6,115.2 216,114.1 217.4,114.6 218.8,115.7 220.2,116.8 221.6,115.7 223,114.1 224.4,113.5 225.8,114.1 227.2,115.2 228.6,114.6 230,113.5 231.4,112.4 232.8,113.5 234.2,115.2 235.6,116.3 237,116.3 238.4,116.3 239.8,116.3 241.2,116.3 242.6,116.3 244,116.3 245.4,115.7 246.8,111.9 248.2,112.9 249.6,112.9 251,114.1 252.4,115.7 253.8,116.8 255.2,116.3 256.6,114.1 258,115.7 259.4,118.4 260.8,119.0 262.2,118.4 263.6,118.4 265,119.0 266.4,119.0 267.8,119.5 269.2,120.1 270.6,121.2 272,121.2 273.4,120.1 274.8,119.0 276.2,119.0 277.6,119.5 279,120.1 280.4,120.6 281.8,121.2 283.2,121.7 284.6,122.9 286,122.9 287.4,122.3 288.8,121.7 290.2,121.2 291.6,121.2 293,123.4 294.4,123.9 295.8,123.4 297.2,119.5 298.6,112.4 300,105.3 301.4,99.8 302.8,94.3 304.2,88.3 305.6,82.8 307,78.9 308.4,73.4 309.8,66.9 311.2,60.8 312.6,56.4 314,53.2 314,159" fill="#d8ebe6"/>
-                <polyline points="42.4,112.9 43.8,107.5 45.2,100.4 46.6,93.8 48,87.2 49.4,80.6 50.8,74.6 52.2,73.4 53.6,75.1 55,77.3 56.4,78.9 57.8,81.1 59.2,83.3 60.6,85.0 62,87.2 63.4,88.8 64.8,91.0 66.2,93.2 67.6,94.9 69,97.0 70.4,98.7 71.8,100.9 73.2,103.1 74.6,109.1 76,111.9 77.4,110.8 78.8,109.1 80.2,108.0 81.6,108.6 83,109.7 84.4,111.3 85.8,112.4 87.2,111.3 88.6,110.2 90,109.1 91.4,109.1 92.8,110.2 94.2,109.7 95.6,109.1 97,109.1 98.4,109.7 99.8,109.7 101.2,109.7 102.6,110.2 104,110.8 105.4,110.2 106.8,110.2 108.2,111.9 109.6,112.4 111,108.6 112.4,105.8 113.8,106.4 115.2,106.9 116.6,109.1 118,108.6 119.4,106.9 120.8,108.0 122.2,109.7 123.6,111.9 125,111.3 126.4,109.1 127.8,108.6 129.2,108.6 130.6,108.0 132,106.9 133.4,108.0 134.8,109.1 136.2,110.2 137.6,111.3 139,111.3 140.4,110.8 141.8,110.8 143.2,110.8 144.6,110.8 146,110.8 147.4,110.8 148.8,109.7 150.2,109.7 151.6,109.7 153,109.1 154.4,109.1 155.8,109.1 157.2,111.3 158.6,113.5 160,111.9 161.4,110.2 162.8,110.2 164.2,109.7 165.6,110.2 167,110.2 168.4,111.3 169.8,110.8 171.2,111.3 172.6,113.5 174,115.7 175.4,114.6 176.8,112.9 178.2,112.4 179.6,112.4 181,114.1 182.4,115.2 183.8,113.5 185.2,112.9 186.6,113.5 188,114.6 189.4,114.6 190.8,114.1 192.2,112.9 193.6,112.4 195,112.4 196.4,112.4 197.8,111.9 199.2,111.9 200.6,112.9 202,114.1 203.4,114.1 204.8,114.1 206.2,115.7 207.6,115.2 209,114.6 210.4,115.7 211.8,117.4 213.2,116.8 214.6,115.2 216,114.1 217.4,114.6 218.8,115.7 220.2,116.8 221.6,115.7 223,114.1 224.4,113.5 225.8,114.1 227.2,115.2 228.6,114.6 230,113.5 231.4,112.4 232.8,113.5 234.2,115.2 235.6,116.3 237,116.3 238.4,116.3 239.8,116.3 241.2,116.3 242.6,116.3 244,116.3 245.4,115.7 246.8,111.9 248.2,112.9 249.6,112.9 251,114.1 252.4,115.7 253.8,116.8 255.2,116.3 256.6,114.1 258,115.7 259.4,118.4 260.8,119.0 262.2,118.4 263.6,118.4 265,119.0 266.4,119.0 267.8,119.5 269.2,120.1 270.6,121.2 272,121.2 273.4,120.1 274.8,119.0 276.2,119.0 277.6,119.5 279,120.1 280.4,120.6 281.8,121.2 283.2,121.7 284.6,122.9 286,122.9 287.4,122.3 288.8,121.7 290.2,121.2 291.6,121.2 293,123.4 294.4,123.9 295.8,123.4 297.2,119.5 298.6,112.4 300,105.3 301.4,99.8 302.8,94.3 304.2,88.3 305.6,82.8 307,78.9 308.4,73.4 309.8,66.9 311.2,60.8 312.6,56.4 314,53.2" fill="none" stroke="#07685e" stroke-width="2.3" stroke-linejoin="round"/>
-                <text text-anchor="middle" x="174" y="208">Distance across the field (m)</text>
-              </svg>
-            </div></div>
-            <div class="view-panel"><div class="field-slice">
-              <div class="field-map">
-                <img src="assets/images/projects/paddy-height.webp" alt="LiDAR elevation map of a rice field. The light strips mark higher ground." width="410" height="803" loading="lazy" decoding="async">
-                <span style="top: 49.81%">40 m</span>
-              </div>
-              <svg viewBox="0 0 336 219" role="img" aria-label="At 40 m along the field, the surface rises from -0.82 m at 37 m across to 0.32 m at 39 m." class="profile">
-                <text x="34" y="18">Relative height (m)</text>
-                <path d="M34 61h280"/><text x="26" y="66" text-anchor="end">1</text><path d="M34 100h280"/><text x="26" y="105" text-anchor="end">0</text><path d="M34 139h280"/><text x="26" y="144" text-anchor="end">-1</text>
-                <path d="M34 31V159H314"/><text x="34" y="178" text-anchor="middle">0</text><text x="104" y="178" text-anchor="middle">10</text><text x="174" y="178" text-anchor="middle">20</text><text x="244" y="178" text-anchor="middle">30</text><text x="314" y="178" text-anchor="middle">40</text>
-                <polygon points="38.2,159 38.2,96.5 39.6,100.9 41,100.4 42.4,89.9 43.8,82.8 45.2,75.1 46.6,63.6 48,68.5 49.4,89.9 50.8,101.4 52.2,102.0 53.6,102.5 55,102.5 56.4,102.0 57.8,102.0 59.2,102.0 60.6,102.5 62,102.0 63.4,103.6 64.8,107.5 66.2,112.9 67.6,117.4 69,120.6 70.4,122.3 71.8,121.7 73.2,120.6 74.6,120.6 76,121.7 77.4,121.7 78.8,120.6 80.2,121.2 81.6,120.1 83,120.1 84.4,121.2 85.8,121.2 87.2,121.7 88.6,122.9 90,122.9 91.4,122.3 92.8,121.7 94.2,121.7 95.6,122.3 97,121.7 98.4,121.7 99.8,121.2 101.2,121.7 102.6,121.2 104,121.2 105.4,120.1 106.8,120.6 108.2,121.2 109.6,120.1 111,115.7 112.4,114.6 113.8,115.7 115.2,117.9 116.6,120.6 118,122.3 119.4,120.6 120.8,117.4 122.2,116.3 123.6,117.4 125,119.0 126.4,119.5 127.8,119.5 129.2,119.0 130.6,118.4 132,118.4 133.4,118.4 134.8,118.4 136.2,120.1 137.6,120.6 139,120.1 140.4,119.5 141.8,120.1 143.2,121.2 144.6,121.7 146,120.6 147.4,120.1 148.8,120.6 150.2,121.2 151.6,121.2 153,119.0 154.4,119.5 155.8,121.7 157.2,122.3 158.6,121.2 160,121.2 161.4,121.2 162.8,121.2 164.2,121.2 165.6,121.7 167,118.4 168.4,118.4 169.8,119.5 171.2,120.6 172.6,121.2 174,121.2 175.4,121.7 176.8,121.7 178.2,121.2 179.6,121.2 181,121.2 182.4,120.6 183.8,120.6 185.2,121.2 186.6,122.3 188,121.2 189.4,120.1 190.8,121.2 192.2,121.2 193.6,120.6 195,121.2 196.4,121.7 197.8,121.2 199.2,120.1 200.6,119.5 202,120.1 203.4,122.3 204.8,123.4 206.2,125.6 207.6,123.9 209,122.3 210.4,121.7 211.8,122.3 213.2,123.4 214.6,123.4 216,122.3 217.4,122.3 218.8,121.2 220.2,121.7 221.6,121.7 223,123.4 224.4,123.9 225.8,123.4 227.2,123.4 228.6,123.4 230,123.9 231.4,123.4 232.8,123.9 234.2,124.5 235.6,123.9 237,123.9 238.4,125.0 239.8,124.5 241.2,123.4 242.6,123.9 244,126.1 245.4,126.7 246.8,125.6 248.2,124.5 249.6,122.9 251,123.9 252.4,126.1 253.8,125.6 255.2,125.0 256.6,124.5 258,126.1 259.4,128.3 260.8,128.9 262.2,127.2 263.6,127.8 265,129.4 266.4,129.4 267.8,128.3 269.2,128.9 270.6,128.9 272,128.9 273.4,127.8 274.8,128.9 276.2,130.5 277.6,131.1 279,131.1 280.4,130.5 281.8,130.5 283.2,131.1 284.6,131.1 286,130.5 287.4,130.5 288.8,131.1 290.2,130.0 291.6,130.5 293,132.2 294.4,132.2 295.8,131.6 297.2,131.6 298.6,127.2 300,119.5 301.4,112.4 302.8,105.3 304.2,98.2 305.6,92.7 307,87.7 308.4,81.7 309.8,74.0 311.2,66.9 311.2,159" fill="#d8ebe6"/>
-                <polyline points="38.2,96.5 39.6,100.9 41,100.4 42.4,89.9 43.8,82.8 45.2,75.1 46.6,63.6 48,68.5 49.4,89.9 50.8,101.4 52.2,102.0 53.6,102.5 55,102.5 56.4,102.0 57.8,102.0 59.2,102.0 60.6,102.5 62,102.0 63.4,103.6 64.8,107.5 66.2,112.9 67.6,117.4 69,120.6 70.4,122.3 71.8,121.7 73.2,120.6 74.6,120.6 76,121.7 77.4,121.7 78.8,120.6 80.2,121.2 81.6,120.1 83,120.1 84.4,121.2 85.8,121.2 87.2,121.7 88.6,122.9 90,122.9 91.4,122.3 92.8,121.7 94.2,121.7 95.6,122.3 97,121.7 98.4,121.7 99.8,121.2 101.2,121.7 102.6,121.2 104,121.2 105.4,120.1 106.8,120.6 108.2,121.2 109.6,120.1 111,115.7 112.4,114.6 113.8,115.7 115.2,117.9 116.6,120.6 118,122.3 119.4,120.6 120.8,117.4 122.2,116.3 123.6,117.4 125,119.0 126.4,119.5 127.8,119.5 129.2,119.0 130.6,118.4 132,118.4 133.4,118.4 134.8,118.4 136.2,120.1 137.6,120.6 139,120.1 140.4,119.5 141.8,120.1 143.2,121.2 144.6,121.7 146,120.6 147.4,120.1 148.8,120.6 150.2,121.2 151.6,121.2 153,119.0 154.4,119.5 155.8,121.7 157.2,122.3 158.6,121.2 160,121.2 161.4,121.2 162.8,121.2 164.2,121.2 165.6,121.7 167,118.4 168.4,118.4 169.8,119.5 171.2,120.6 172.6,121.2 174,121.2 175.4,121.7 176.8,121.7 178.2,121.2 179.6,121.2 181,121.2 182.4,120.6 183.8,120.6 185.2,121.2 186.6,122.3 188,121.2 189.4,120.1 190.8,121.2 192.2,121.2 193.6,120.6 195,121.2 196.4,121.7 197.8,121.2 199.2,120.1 200.6,119.5 202,120.1 203.4,122.3 204.8,123.4 206.2,125.6 207.6,123.9 209,122.3 210.4,121.7 211.8,122.3 213.2,123.4 214.6,123.4 216,122.3 217.4,122.3 218.8,121.2 220.2,121.7 221.6,121.7 223,123.4 224.4,123.9 225.8,123.4 227.2,123.4 228.6,123.4 230,123.9 231.4,123.4 232.8,123.9 234.2,124.5 235.6,123.9 237,123.9 238.4,125.0 239.8,124.5 241.2,123.4 242.6,123.9 244,126.1 245.4,126.7 246.8,125.6 248.2,124.5 249.6,122.9 251,123.9 252.4,126.1 253.8,125.6 255.2,125.0 256.6,124.5 258,126.1 259.4,128.3 260.8,128.9 262.2,127.2 263.6,127.8 265,129.4 266.4,129.4 267.8,128.3 269.2,128.9 270.6,128.9 272,128.9 273.4,127.8 274.8,128.9 276.2,130.5 277.6,131.1 279,131.1 280.4,130.5 281.8,130.5 283.2,131.1 284.6,131.1 286,130.5 287.4,130.5 288.8,131.1 290.2,130.0 291.6,130.5 293,132.2 294.4,132.2 295.8,131.6 297.2,131.6 298.6,127.2 300,119.5 301.4,112.4 302.8,105.3 304.2,98.2 305.6,92.7 307,87.7 308.4,81.7 309.8,74.0 311.2,66.9" fill="none" stroke="#07685e" stroke-width="2.3" stroke-linejoin="round"/>
-                <text text-anchor="middle" x="174" y="208">Distance across the field (m)</text>
-              </svg>
-            </div></div>
-            <div class="view-panel" hidden><div class="field-slice">
-              <div class="field-map">
-                <img src="assets/images/projects/paddy-height.webp" alt="LiDAR elevation map of a rice field. The light strips mark higher ground." width="410" height="803" loading="lazy" decoding="async">
-                <span style="top: 80.95%">65 m</span>
-              </div>
-              <svg viewBox="0 0 336 219" role="img" aria-label="At 65 m along the field, the surface rises from -1.06 m at 37 m across to 0.16 m at 39 m." class="profile">
-                <text x="34" y="18">Relative height (m)</text>
-                <path d="M34 61h280"/><text x="26" y="66" text-anchor="end">1</text><path d="M34 100h280"/><text x="26" y="105" text-anchor="end">0</text><path d="M34 139h280"/><text x="26" y="144" text-anchor="end">-1</text>
-                <path d="M34 31V159H314"/><text x="34" y="178" text-anchor="middle">0</text><text x="104" y="178" text-anchor="middle">10</text><text x="174" y="178" text-anchor="middle">20</text><text x="244" y="178" text-anchor="middle">30</text><text x="314" y="178" text-anchor="middle">40</text>
-                <polygon points="45.2,159 45.2,51.5 46.6,40.5 48,37.8 49.4,41.7 50.8,46.0 52.2,50.4 53.6,54.8 55,59.2 56.4,63.0 57.8,66.3 59.2,70.2 60.6,74.0 62,78.4 63.4,85.5 64.8,89.4 66.2,93.8 67.6,99.3 69,105.8 70.4,112.4 71.8,119.0 73.2,124.5 74.6,130.0 76,134.4 77.4,134.4 78.8,132.7 80.2,132.2 81.6,132.7 83,132.2 84.4,130.5 85.8,131.6 87.2,132.7 88.6,132.2 90,131.6 91.4,132.2 92.8,132.7 94.2,133.3 95.6,132.7 97,132.7 98.4,132.2 99.8,131.1 101.2,130.5 102.6,131.1 104,131.6 105.4,131.6 106.8,131.1 108.2,133.3 109.6,133.3 111,132.7 112.4,131.6 113.8,131.1 115.2,130.0 116.6,129.4 118,129.4 119.4,130.5 120.8,130.0 122.2,129.4 123.6,130.0 125,131.1 126.4,130.5 127.8,130.5 129.2,130.5 130.6,131.1 132,131.6 133.4,132.2 134.8,132.2 136.2,132.2 137.6,132.7 139,133.3 140.4,132.7 141.8,132.2 143.2,132.2 144.6,132.7 146,132.2 147.4,132.2 148.8,131.6 150.2,130.5 151.6,129.4 153,128.3 154.4,127.8 155.8,130.5 157.2,131.6 158.6,132.2 160,132.2 161.4,132.2 162.8,132.2 164.2,133.3 165.6,134.4 167,133.8 168.4,133.8 169.8,133.8 171.2,134.4 172.6,133.8 174,133.3 175.4,132.7 176.8,132.2 178.2,131.6 179.6,131.6 181,130.5 182.4,129.4 183.8,130.5 185.2,133.3 186.6,135.5 188,136.0 189.4,135.5 190.8,134.9 192.2,134.4 193.6,133.3 195,132.2 196.4,132.7 197.8,133.3 199.2,133.3 200.6,134.4 202,133.8 203.4,133.3 204.8,133.3 206.2,134.4 207.6,136.0 209,136.5 210.4,136.0 211.8,135.5 213.2,135.5 214.6,136.0 216,134.9 217.4,134.9 218.8,134.4 220.2,135.5 221.6,135.5 223,136.0 224.4,136.0 225.8,135.5 227.2,136.0 228.6,136.5 230,133.3 231.4,131.6 232.8,132.2 234.2,133.8 235.6,135.5 237,136.5 238.4,136.5 239.8,137.6 241.2,138.8 242.6,138.2 244,137.1 245.4,136.5 246.8,136.0 248.2,136.0 249.6,134.9 251,133.8 252.4,133.8 253.8,135.5 255.2,138.8 256.6,139.3 258,136.5 259.4,136.5 260.8,138.8 262.2,140.4 263.6,140.9 265,140.9 266.4,140.4 267.8,139.9 269.2,139.3 270.6,138.8 272,139.9 273.4,140.4 274.8,139.9 276.2,138.2 277.6,136.5 279,138.8 280.4,139.9 281.8,140.4 283.2,140.4 284.6,140.4 286,140.9 287.4,140.9 288.8,139.9 290.2,139.9 291.6,141.5 293,141.5 294.4,140.4 295.8,140.4 297.2,136.5 298.6,128.3 300,119.5 301.4,112.9 302.8,106.9 304.2,102.5 305.6,98.7 307,93.8 308.4,87.7 309.8,81.1 311.2,75.1 311.2,159" fill="#d8ebe6"/>
-                <polyline points="45.2,51.5 46.6,40.5 48,37.8 49.4,41.7 50.8,46.0 52.2,50.4 53.6,54.8 55,59.2 56.4,63.0 57.8,66.3 59.2,70.2 60.6,74.0 62,78.4 63.4,85.5 64.8,89.4 66.2,93.8 67.6,99.3 69,105.8 70.4,112.4 71.8,119.0 73.2,124.5 74.6,130.0 76,134.4 77.4,134.4 78.8,132.7 80.2,132.2 81.6,132.7 83,132.2 84.4,130.5 85.8,131.6 87.2,132.7 88.6,132.2 90,131.6 91.4,132.2 92.8,132.7 94.2,133.3 95.6,132.7 97,132.7 98.4,132.2 99.8,131.1 101.2,130.5 102.6,131.1 104,131.6 105.4,131.6 106.8,131.1 108.2,133.3 109.6,133.3 111,132.7 112.4,131.6 113.8,131.1 115.2,130.0 116.6,129.4 118,129.4 119.4,130.5 120.8,130.0 122.2,129.4 123.6,130.0 125,131.1 126.4,130.5 127.8,130.5 129.2,130.5 130.6,131.1 132,131.6 133.4,132.2 134.8,132.2 136.2,132.2 137.6,132.7 139,133.3 140.4,132.7 141.8,132.2 143.2,132.2 144.6,132.7 146,132.2 147.4,132.2 148.8,131.6 150.2,130.5 151.6,129.4 153,128.3 154.4,127.8 155.8,130.5 157.2,131.6 158.6,132.2 160,132.2 161.4,132.2 162.8,132.2 164.2,133.3 165.6,134.4 167,133.8 168.4,133.8 169.8,133.8 171.2,134.4 172.6,133.8 174,133.3 175.4,132.7 176.8,132.2 178.2,131.6 179.6,131.6 181,130.5 182.4,129.4 183.8,130.5 185.2,133.3 186.6,135.5 188,136.0 189.4,135.5 190.8,134.9 192.2,134.4 193.6,133.3 195,132.2 196.4,132.7 197.8,133.3 199.2,133.3 200.6,134.4 202,133.8 203.4,133.3 204.8,133.3 206.2,134.4 207.6,136.0 209,136.5 210.4,136.0 211.8,135.5 213.2,135.5 214.6,136.0 216,134.9 217.4,134.9 218.8,134.4 220.2,135.5 221.6,135.5 223,136.0 224.4,136.0 225.8,135.5 227.2,136.0 228.6,136.5 230,133.3 231.4,131.6 232.8,132.2 234.2,133.8 235.6,135.5 237,136.5 238.4,136.5 239.8,137.6 241.2,138.8 242.6,138.2 244,137.1 245.4,136.5 246.8,136.0 248.2,136.0 249.6,134.9 251,133.8 252.4,133.8 253.8,135.5 255.2,138.8 256.6,139.3 258,136.5 259.4,136.5 260.8,138.8 262.2,140.4 263.6,140.9 265,140.9 266.4,140.4 267.8,139.9 269.2,139.3 270.6,138.8 272,139.9 273.4,140.4 274.8,139.9 276.2,138.2 277.6,136.5 279,138.8 280.4,139.9 281.8,140.4 283.2,140.4 284.6,140.4 286,140.9 287.4,140.9 288.8,139.9 290.2,139.9 291.6,141.5 293,141.5 294.4,140.4 295.8,140.4 297.2,136.5 298.6,128.3 300,119.5 301.4,112.9 302.8,106.9 304.2,102.5 305.6,98.7 307,93.8 308.4,87.7 309.8,81.1 311.2,75.1" fill="none" stroke="#07685e" stroke-width="2.3" stroke-linejoin="round"/>
-                <text text-anchor="middle" x="174" y="208">Distance across the field (m)</text>
-              </svg>
-            </div></div>
+        <div class="profile-views" data-profiles="assets/data/field-profiles.bin">
+          <div class="field-slice">
+            <div class="field-map">
+              <img src="assets/images/projects/paddy-height.webp" alt="LiDAR elevation map of a rice field. The light strips mark higher ground." width="410" height="803" loading="lazy" decoding="async">
+              <span style="top: 49.81%" aria-hidden="true">40 m</span>
+            </div>
+            <svg viewBox="0 0 336 219" role="img" aria-label="Elevation profile at 40 m along the field." class="profile">
+              <text x="34" y="18">Relative height (m)</text>
+              <path d="M34 61h280"/><text x="26" y="66" text-anchor="end">1</text><path d="M34 100h280"/><text x="26" y="105" text-anchor="end">0</text><path d="M34 139h280"/><text x="26" y="144" text-anchor="end">-1</text>
+              <path d="M34 31V159H314"/><text x="34" y="178" text-anchor="middle">0</text><text x="104" y="178" text-anchor="middle">10</text><text x="174" y="178" text-anchor="middle">20</text><text x="244" y="178" text-anchor="middle">30</text><text x="314" y="178" text-anchor="middle">40</text>
+              <polygon points="38.2,159 38.2,96.5 39.6,100.9 41,100.4 42.4,89.9 43.8,82.8 45.2,75.1 46.6,63.6 48,68.5 49.4,89.9 50.8,101.4 52.2,102.0 53.6,102.5 55,102.5 56.4,102.0 57.8,102.0 59.2,102.0 60.6,102.5 62,102.0 63.4,103.6 64.8,107.5 66.2,112.9 67.6,117.4 69,120.6 70.4,122.3 71.8,121.7 73.2,120.6 74.6,120.6 76,121.7 77.4,121.7 78.8,120.6 80.2,121.2 81.6,120.1 83,120.1 84.4,121.2 85.8,121.2 87.2,121.7 88.6,122.9 90,122.9 91.4,122.3 92.8,121.7 94.2,121.7 95.6,122.3 97,121.7 98.4,121.7 99.8,121.2 101.2,121.7 102.6,121.2 104,121.2 105.4,120.1 106.8,120.6 108.2,121.2 109.6,120.1 111,115.7 112.4,114.6 113.8,115.7 115.2,117.9 116.6,120.6 118,122.3 119.4,120.6 120.8,117.4 122.2,116.3 123.6,117.4 125,119.0 126.4,119.5 127.8,119.5 129.2,119.0 130.6,118.4 132,118.4 133.4,118.4 134.8,118.4 136.2,120.1 137.6,120.6 139,120.1 140.4,119.5 141.8,120.1 143.2,121.2 144.6,121.7 146,120.6 147.4,120.1 148.8,120.6 150.2,121.2 151.6,121.2 153,119.0 154.4,119.5 155.8,121.7 157.2,122.3 158.6,121.2 160,121.2 161.4,121.2 162.8,121.2 164.2,121.2 165.6,121.7 167,118.4 168.4,118.4 169.8,119.5 171.2,120.6 172.6,121.2 174,121.2 175.4,121.7 176.8,121.7 178.2,121.2 179.6,121.2 181,121.2 182.4,120.6 183.8,120.6 185.2,121.2 186.6,122.3 188,121.2 189.4,120.1 190.8,121.2 192.2,121.2 193.6,120.6 195,121.2 196.4,121.7 197.8,121.2 199.2,120.1 200.6,119.5 202,120.1 203.4,122.3 204.8,123.4 206.2,125.6 207.6,123.9 209,122.3 210.4,121.7 211.8,122.3 213.2,123.4 214.6,123.4 216,122.3 217.4,122.3 218.8,121.2 220.2,121.7 221.6,121.7 223,123.4 224.4,123.9 225.8,123.4 227.2,123.4 228.6,123.4 230,123.9 231.4,123.4 232.8,123.9 234.2,124.5 235.6,123.9 237,123.9 238.4,125.0 239.8,124.5 241.2,123.4 242.6,123.9 244,126.1 245.4,126.7 246.8,125.6 248.2,124.5 249.6,122.9 251,123.9 252.4,126.1 253.8,125.6 255.2,125.0 256.6,124.5 258,126.1 259.4,128.3 260.8,128.9 262.2,127.2 263.6,127.8 265,129.4 266.4,129.4 267.8,128.3 269.2,128.9 270.6,128.9 272,128.9 273.4,127.8 274.8,128.9 276.2,130.5 277.6,131.1 279,131.1 280.4,130.5 281.8,130.5 283.2,131.1 284.6,131.1 286,130.5 287.4,130.5 288.8,131.1 290.2,130.0 291.6,130.5 293,132.2 294.4,132.2 295.8,131.6 297.2,131.6 298.6,127.2 300,119.5 301.4,112.4 302.8,105.3 304.2,98.2 305.6,92.7 307,87.7 308.4,81.7 309.8,74.0 311.2,66.9 311.2,159" fill="#d8ebe6"/>
+              <polyline points="38.2,96.5 39.6,100.9 41,100.4 42.4,89.9 43.8,82.8 45.2,75.1 46.6,63.6 48,68.5 49.4,89.9 50.8,101.4 52.2,102.0 53.6,102.5 55,102.5 56.4,102.0 57.8,102.0 59.2,102.0 60.6,102.5 62,102.0 63.4,103.6 64.8,107.5 66.2,112.9 67.6,117.4 69,120.6 70.4,122.3 71.8,121.7 73.2,120.6 74.6,120.6 76,121.7 77.4,121.7 78.8,120.6 80.2,121.2 81.6,120.1 83,120.1 84.4,121.2 85.8,121.2 87.2,121.7 88.6,122.9 90,122.9 91.4,122.3 92.8,121.7 94.2,121.7 95.6,122.3 97,121.7 98.4,121.7 99.8,121.2 101.2,121.7 102.6,121.2 104,121.2 105.4,120.1 106.8,120.6 108.2,121.2 109.6,120.1 111,115.7 112.4,114.6 113.8,115.7 115.2,117.9 116.6,120.6 118,122.3 119.4,120.6 120.8,117.4 122.2,116.3 123.6,117.4 125,119.0 126.4,119.5 127.8,119.5 129.2,119.0 130.6,118.4 132,118.4 133.4,118.4 134.8,118.4 136.2,120.1 137.6,120.6 139,120.1 140.4,119.5 141.8,120.1 143.2,121.2 144.6,121.7 146,120.6 147.4,120.1 148.8,120.6 150.2,121.2 151.6,121.2 153,119.0 154.4,119.5 155.8,121.7 157.2,122.3 158.6,121.2 160,121.2 161.4,121.2 162.8,121.2 164.2,121.2 165.6,121.7 167,118.4 168.4,118.4 169.8,119.5 171.2,120.6 172.6,121.2 174,121.2 175.4,121.7 176.8,121.7 178.2,121.2 179.6,121.2 181,121.2 182.4,120.6 183.8,120.6 185.2,121.2 186.6,122.3 188,121.2 189.4,120.1 190.8,121.2 192.2,121.2 193.6,120.6 195,121.2 196.4,121.7 197.8,121.2 199.2,120.1 200.6,119.5 202,120.1 203.4,122.3 204.8,123.4 206.2,125.6 207.6,123.9 209,122.3 210.4,121.7 211.8,122.3 213.2,123.4 214.6,123.4 216,122.3 217.4,122.3 218.8,121.2 220.2,121.7 221.6,121.7 223,123.4 224.4,123.9 225.8,123.4 227.2,123.4 228.6,123.4 230,123.9 231.4,123.4 232.8,123.9 234.2,124.5 235.6,123.9 237,123.9 238.4,125.0 239.8,124.5 241.2,123.4 242.6,123.9 244,126.1 245.4,126.7 246.8,125.6 248.2,124.5 249.6,122.9 251,123.9 252.4,126.1 253.8,125.6 255.2,125.0 256.6,124.5 258,126.1 259.4,128.3 260.8,128.9 262.2,127.2 263.6,127.8 265,129.4 266.4,129.4 267.8,128.3 269.2,128.9 270.6,128.9 272,128.9 273.4,127.8 274.8,128.9 276.2,130.5 277.6,131.1 279,131.1 280.4,130.5 281.8,130.5 283.2,131.1 284.6,131.1 286,130.5 287.4,130.5 288.8,131.1 290.2,130.0 291.6,130.5 293,132.2 294.4,132.2 295.8,131.6 297.2,131.6 298.6,127.2 300,119.5 301.4,112.4 302.8,105.3 304.2,98.2 305.6,92.7 307,87.7 308.4,81.7 309.8,74.0 311.2,66.9" fill="none" stroke="#07685e" stroke-width="2.3" stroke-linejoin="round"/>
+              <text text-anchor="middle" x="174" y="208">Distance across the field (m)</text>
+            </svg>
           </div>
-          <div class="view-switch" role="group" aria-label="Distance along the field" hidden>
-            <button type="button" aria-pressed="false">15 m</button>
-            <button type="button" aria-pressed="true">40 m</button>
-            <button type="button" aria-pressed="false">65 m</button>
+          <div class="profile-control" hidden>
+            <label for="field-distance">Distance along the field</label>
+            <output for="field-distance">40 m</output>
+            <div class="profile-range">
+              <span aria-hidden="true">15 m</span>
+              <input type="range" id="field-distance" min="15" max="65" step="0.1" value="40">
+              <span aria-hidden="true">65 m</span>
+            </div>
           </div>
         </div>
       </article>
@@ -300,46 +274,32 @@
           <p class="case-meta">LiDAR replay<span>2026</span></p>
           <h3 id="lidar-history-title">When a person disappears from a scan</h3>
           <div class="case-views">
-          <div class="view-frames" aria-live="polite" aria-atomic="true">
-            <div class="view-panel"><svg class="scan" viewBox="0 0 360 230" role="img" aria-label="Overhead LiDAR scan. 549 returns within the marked area around the annotated person.">
-              <path fill="none" stroke="#214158" d="M10 10H220V220H10ZM115 10V220M10 115H220"/>
-              <path fill="#275363" d="M164 206h6v6h-6ZM38 192h6v6h-6Z"/><path fill="#327687" d="M52 213h6v6h-6ZM199 213h6v6h-6ZM59 206h6v6h-6ZM157 206h6v6h-6ZM171 206h6v6h-6ZM192 206h6v6h-6ZM59 199h6v6h-6ZM17 192h6v6h-6ZM31 192h6v6h-6ZM59 185h6v6h-6ZM122 185h6v6h-6ZM136 185h6v6h-6ZM10 157h6v6h-6Z"/><path fill="#3a9fa5" d="M10 213h6v6h-6ZM59 213h6v6h-6ZM115 213h6v6h-6ZM143 213h6v6h-6ZM185 213h6v6h-6ZM10 206h6v6h-6ZM122 206h6v6h-6ZM129 199h6v6h-6ZM10 192h6v6h-6ZM24 192h6v6h-6ZM122 192h6v6h-6ZM17 185h6v6h-6ZM52 185h6v6h-6ZM129 185h6v6h-6ZM38 178h6v6h-6ZM150 171h6v6h-6ZM115 150h6v6h-6ZM115 143h6v6h-6ZM10 136h6v6h-6ZM171 136h6v6h-6ZM164 129h6v6h-6ZM164 122h6v6h-6ZM171 115h6v6h-6ZM164 101h6v6h-6ZM73 87h6v6h-6ZM59 80h6v6h-6ZM157 73h6v6h-6ZM164 66h6v6h-6Z"/><path fill="#64c5c1" d="M31 213h6v6h-6ZM45 213h6v6h-6ZM122 213h6v6h-6ZM129 213h6v6h-6ZM150 213h6v6h-6ZM10 185h6v6h-6ZM24 185h6v6h-6ZM31 185h6v6h-6ZM38 185h6v6h-6ZM45 185h6v6h-6ZM10 178h6v6h-6ZM31 178h6v6h-6ZM45 178h6v6h-6ZM52 178h6v6h-6ZM122 178h6v6h-6ZM129 178h6v6h-6ZM136 178h6v6h-6ZM150 178h6v6h-6ZM10 171h6v6h-6ZM38 171h6v6h-6ZM143 171h6v6h-6ZM136 143h6v6h-6ZM171 129h6v6h-6ZM171 108h6v6h-6ZM17 101h6v6h-6ZM178 101h6v6h-6ZM38 94h6v6h-6ZM171 94h6v6h-6ZM108 80h6v6h-6ZM150 73h6v6h-6ZM171 73h6v6h-6ZM157 66h6v6h-6Z"/><path fill="#acf0d7" d="M38 213h6v6h-6ZM192 213h6v6h-6ZM45 206h6v6h-6ZM52 206h6v6h-6ZM122 199h6v6h-6ZM129 192h6v6h-6ZM24 178h6v6h-6ZM59 178h6v6h-6ZM115 178h6v6h-6ZM17 171h6v6h-6ZM24 171h6v6h-6ZM31 171h6v6h-6ZM45 171h6v6h-6ZM52 171h6v6h-6ZM59 171h6v6h-6ZM115 171h6v6h-6ZM122 171h6v6h-6ZM129 171h6v6h-6ZM136 171h6v6h-6ZM38 164h6v6h-6ZM45 164h6v6h-6ZM52 164h6v6h-6ZM59 164h6v6h-6ZM115 164h6v6h-6ZM122 164h6v6h-6ZM129 164h6v6h-6ZM136 164h6v6h-6ZM10 150h6v6h-6ZM122 150h6v6h-6ZM10 143h6v6h-6ZM108 143h6v6h-6ZM129 143h6v6h-6ZM108 136h6v6h-6ZM115 136h6v6h-6ZM136 136h6v6h-6ZM143 136h6v6h-6ZM150 136h6v6h-6ZM157 136h6v6h-6ZM164 136h6v6h-6ZM178 129h6v6h-6ZM171 122h6v6h-6ZM178 122h6v6h-6ZM178 115h6v6h-6ZM94 108h6v6h-6ZM101 108h6v6h-6ZM178 108h6v6h-6ZM94 101h6v6h-6ZM101 101h6v6h-6ZM171 101h6v6h-6ZM17 94h6v6h-6ZM24 94h6v6h-6ZM31 94h6v6h-6ZM178 94h6v6h-6ZM24 87h6v6h-6ZM31 87h6v6h-6ZM38 87h6v6h-6ZM45 87h6v6h-6ZM52 87h6v6h-6ZM59 87h6v6h-6ZM66 87h6v6h-6ZM66 80h6v6h-6ZM73 80h6v6h-6ZM80 80h6v6h-6ZM87 80h6v6h-6ZM94 80h6v6h-6ZM101 80h6v6h-6ZM171 80h6v6h-6ZM101 73h6v6h-6ZM108 73h6v6h-6ZM115 73h6v6h-6ZM122 73h6v6h-6ZM129 73h6v6h-6ZM136 73h6v6h-6ZM143 73h6v6h-6ZM143 66h6v6h-6ZM150 66h6v6h-6Z"/>
-              <circle cx="73.85" cy="116.94" r="3.8" fill="white"/>
-              <rect x="171.16" y="102.01" width="15" height="15" fill="none" stroke="#ffbf64" stroke-width="2.5"/>
-              <g fill="white" font-size="15">
-                <text x="238" y="62" font-size="36" font-weight="650">549</text>
-                <text x="238" y="84">LiDAR points</text>
-                <rect x="239" y="119" width="10" height="10" fill="none" stroke="#ffbf64" stroke-width="2"/>
-                <text x="260" y="130">Person</text>
-                <circle cx="244" cy="155" r="4" fill="white"/>
-                <text x="260" y="160">LiDAR</text>
-                <path d="M238 190v5h35v-5" fill="none" stroke="#a3c5cf" stroke-width="2"/>
-                <text x="283" y="199">2 m</text>
-              </g>
-            </svg></div>
-            <div class="view-panel" hidden><svg class="scan" viewBox="0 0 360 230" role="img" aria-label="Overhead LiDAR scan. 0 returns within the marked area around the annotated person.">
-              <path fill="none" stroke="#214158" d="M10 10H220V220H10ZM115 10V220M10 115H220"/>
-              <path fill="#275363" d="M31 213h6v6h-6ZM108 136h6v6h-6Z"/><path fill="#327687" d="M17 178h6v6h-6ZM10 164h6v6h-6ZM52 157h6v6h-6ZM10 136h6v6h-6ZM115 136h6v6h-6ZM10 122h6v6h-6Z"/><path fill="#3a9fa5" d="M24 206h6v6h-6ZM38 206h6v6h-6ZM17 199h6v6h-6ZM45 192h6v6h-6ZM38 185h6v6h-6ZM108 178h6v6h-6ZM24 164h6v6h-6ZM10 157h6v6h-6ZM171 129h6v6h-6ZM171 108h6v6h-6Z"/><path fill="#64c5c1" d="M45 206h6v6h-6ZM31 199h6v6h-6ZM45 199h6v6h-6ZM31 178h6v6h-6ZM38 178h6v6h-6ZM52 178h6v6h-6ZM17 171h6v6h-6ZM31 171h6v6h-6ZM38 171h6v6h-6ZM31 164h6v6h-6ZM38 164h6v6h-6ZM45 164h6v6h-6ZM17 157h6v6h-6ZM24 157h6v6h-6ZM136 143h6v6h-6ZM52 101h6v6h-6Z"/><path fill="#acf0d7" d="M38 213h6v6h-6ZM31 206h6v6h-6ZM24 199h6v6h-6ZM38 199h6v6h-6ZM52 171h6v6h-6ZM17 164h6v6h-6ZM52 164h6v6h-6ZM31 157h6v6h-6ZM38 157h6v6h-6ZM45 157h6v6h-6ZM115 150h6v6h-6ZM122 150h6v6h-6ZM129 150h6v6h-6ZM136 150h6v6h-6ZM143 150h6v6h-6ZM150 150h6v6h-6ZM108 143h6v6h-6ZM115 143h6v6h-6ZM143 143h6v6h-6ZM150 143h6v6h-6ZM157 143h6v6h-6ZM164 143h6v6h-6ZM171 143h6v6h-6ZM178 143h6v6h-6ZM164 136h6v6h-6ZM171 136h6v6h-6ZM178 136h6v6h-6ZM178 129h6v6h-6ZM171 122h6v6h-6ZM178 122h6v6h-6ZM171 115h6v6h-6ZM178 115h6v6h-6ZM52 108h6v6h-6ZM59 108h6v6h-6ZM178 108h6v6h-6ZM59 101h6v6h-6ZM178 101h6v6h-6ZM178 94h6v6h-6ZM24 87h6v6h-6ZM171 87h6v6h-6ZM178 87h6v6h-6ZM24 80h6v6h-6ZM31 80h6v6h-6ZM38 80h6v6h-6ZM45 80h6v6h-6ZM52 80h6v6h-6ZM59 80h6v6h-6ZM66 80h6v6h-6ZM73 80h6v6h-6ZM80 80h6v6h-6ZM87 80h6v6h-6ZM94 80h6v6h-6ZM101 80h6v6h-6ZM108 80h6v6h-6ZM115 80h6v6h-6ZM122 80h6v6h-6ZM129 80h6v6h-6ZM136 80h6v6h-6ZM143 80h6v6h-6ZM150 80h6v6h-6ZM157 80h6v6h-6ZM164 80h6v6h-6ZM171 80h6v6h-6Z"/>
-              <circle cx="115.00" cy="115.00" r="3.8" fill="white"/>
-              <rect x="121.72" y="96.26" width="15" height="15" fill="none" stroke="#ffbf64" stroke-width="2.5"/>
-              <g fill="white" font-size="15">
-                <text x="238" y="62" font-size="36" font-weight="650">0</text>
-                <text x="238" y="84">LiDAR points</text>
-                <rect x="239" y="119" width="10" height="10" fill="none" stroke="#ffbf64" stroke-width="2"/>
-                <text x="260" y="130">Person</text>
-                <circle cx="244" cy="155" r="4" fill="white"/>
-                <text x="260" y="160">LiDAR</text>
-                <path d="M238 190v5h35v-5" fill="none" stroke="#a3c5cf" stroke-width="2"/>
-                <text x="283" y="199">2 m</text>
-              </g>
-            </svg></div>
+            <div class="view-frames" aria-live="polite" aria-atomic="true">
+              <div class="view-panel scan-pair">
+                <button type="button" class="project-photo" data-full-image="assets/images/projects/navware-earlier.webp" data-image-title="2.4 seconds earlier. The yellow box contains 549 LiDAR points at the annotated position. The white dot marks the sensor." aria-label="Enlarge LiDAR point cloud — 2.4 seconds earlier">
+                  <img src="assets/images/projects/navware-earlier-small.webp" srcset="assets/images/projects/navware-earlier-small.webp 640w, assets/images/projects/navware-earlier.webp 1170w" sizes="(max-width: 620px) 92vw, (max-width: 1000px) 40vw, (max-width: 1240px) 30vw, 372px" width="1170" height="750" loading="lazy" decoding="async" alt="2.4 seconds earlier. The yellow box contains 549 LiDAR points at the annotated position. The white dot marks the sensor.">
+                  <span class="scan-count">549 points</span>
+                </button>
+                <button type="button" class="project-photo scan-camera" data-full-image="assets/images/projects/navware-earlier-camera.jpg" data-image-title="Robot camera, 2.4 seconds earlier. A pedestrian approaches the robot." aria-label="Enlarge robot camera view — 2.4 seconds earlier">
+                  <img src="assets/images/projects/navware-earlier-camera.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Robot camera, 2.4 seconds earlier. A pedestrian approaches the robot.">
+                </button>
+              </div>
+              <div class="view-panel scan-pair" hidden>
+                <button type="button" class="project-photo" data-full-image="assets/images/projects/navware-current.webp" data-image-title="Current scan. No LiDAR points fall inside the yellow box. The white dot marks the sensor." aria-label="Enlarge LiDAR point cloud — Current scan">
+                  <img src="assets/images/projects/navware-current-small.webp" srcset="assets/images/projects/navware-current-small.webp 640w, assets/images/projects/navware-current.webp 1170w" sizes="(max-width: 620px) 92vw, (max-width: 1000px) 40vw, (max-width: 1240px) 30vw, 372px" width="1170" height="750" loading="lazy" decoding="async" alt="Current scan. No LiDAR points fall inside the yellow box. The white dot marks the sensor.">
+                  <span class="scan-count">0 points</span>
+                </button>
+                <button type="button" class="project-photo scan-camera" data-full-image="assets/images/projects/navware-current-camera.jpg" data-image-title="Robot camera, current view. Two people stand at the end of the corridor." aria-label="Enlarge robot camera view — Current scan">
+                  <img src="assets/images/projects/navware-current-camera.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Robot camera, current view. Two people stand at the end of the corridor.">
+                </button>
+              </div>
+            </div>
+            <div class="view-switch" role="group" aria-label="NavWareSet recording" hidden>
+              <button type="button" aria-pressed="true">2.4 s earlier</button>
+              <button type="button" aria-pressed="false">Current scan</button>
+            </div>
           </div>
-          <div class="view-switch" role="group" aria-label="NavWareSet recording" hidden>
-            <button type="button" aria-pressed="true">2.4 s earlier</button>
-            <button type="button" aria-pressed="false">Current scan</button>
-          </div>
-        </div>
-          <p>I aligned 16 scans from a 4.5-second NavWareSet recording. The yellow box marks the person’s known position. It contained 549 LiDAR points 2.4 seconds earlier and none in the last six scans.</p>
+          <p>I aligned 16 scans from 4.5 seconds of NavWareSet data. The yellow box follows one pedestrian’s annotated position. The point count inside dropped from 549 to zero and stayed at zero for the last six scans. The inset shows the robot’s view.</p>
           <div>
             <details class="project-notes"><summary>What did the longer replay reveal?</summary><p>In an offline replay, I examined 943 simulated paths that crossed a person’s position when few returns were visible. Looking back 1.5 seconds found earlier returns for 437 paths. Extending that window to 4.5 seconds raised the count to 919. This measures the availability of past observations. I used the dataset’s labels to locate the person. Nearby objects can also contribute points inside the box.</p></details>
             <div class="evidence"><a href="https://anr-navware.github.io/navwareset/" target="_blank" rel="noopener">Dataset<span aria-hidden="true">↗</span></a></div>
@@ -383,8 +343,8 @@
           <h3 id="arm-title">Can two vision tasks share one board?</h3>
           <p>I tested person tracking and segmentation on five ARM boards at several frame rates. On Jetson Nano at six frames per second per task, tracking met <strong>99.2%</strong> of deadlines alone and <strong>84.9%</strong> alongside segmentation.</p>
           <figure class="edge-result">
-            <button type="button" class="project-photo" data-full-image="assets/images/projects/shared-board.svg" data-image-title="Two tasks share one ARM board. Tracking follows people across frames. Segmentation assigns a class to each pixel." aria-label="Enlarge the shared board diagram">
-              <img src="assets/images/projects/shared-board.svg" width="520" height="160" loading="lazy" alt="Two input streams share a processor. Boxes and trails mark people in one scene, while colors identify regions in another.">
+            <button type="button" class="project-photo" data-full-image="assets/images/projects/shared-board.svg?v=3" data-image-title="The boxes and paths show tracks 5 and 6 from the Orin test. I ran PP-HumanSeg separately on the same street scene to show the people in green." aria-label="Enlarge the tracking and segmentation results">
+              <img src="assets/images/projects/shared-board-small.webp" width="540" height="324" loading="lazy" decoding="async" alt="Two pedestrians with numbered tracking boxes, paths and green segmentation masks, beside a Jetson AGX Orin.">
             </button>
             <div class="trial-result">
               <strong>36 two-minute tests</strong>
@@ -403,8 +363,8 @@
           <h3 id="ocs-title">When can we shrink a neural network?</h3>
           <p>Building on my research at Soongsil University, I co-developed OCSPruner. It checks which channels to keep during training. Once the selection stabilizes, it removes the rest and continues training the smaller network.</p>
           <figure class="edge-result">
-            <button type="button" class="project-photo" data-full-image="assets/images/projects/channel-pruning.svg" data-image-title="Each plane represents a channel. Once the selection stabilizes, OCSPruner removes the dashed planes and trains the remaining channels. Channel counts are illustrative." aria-label="Enlarge the channel pruning diagram">
-              <img src="assets/images/projects/channel-pruning.svg" width="520" height="160" loading="lazy" alt="Example of pruning a layer. Dashed planes mark channels to remove. The remaining channels form a smaller layer.">
+            <button type="button" class="project-photo" data-full-image="assets/images/projects/channel-pruning.svg?v=2" data-image-title="Each plane represents a channel. Once the selection stabilizes, OCSPruner removes the dashed planes and trains the remaining channels. Channel counts are illustrative." aria-label="Enlarge the channel pruning diagram">
+              <img src="assets/images/projects/channel-pruning.svg?v=2" width="360" height="216" loading="lazy" alt="Example of pruning a layer. Dashed planes mark channels to remove. The remaining channels form a smaller layer.">
             </button>
             <div class="latency-plot">
               <div><span>Original</span><i></i><b>256.9 ms</b></div>
@@ -424,12 +384,13 @@
       <h2 id="earlier-heading">Earlier systems and prototypes</h2>
       <article class="history-entry" id="driver-assistance" aria-labelledby="driver-assistance-title">
         <h3 id="driver-assistance-title"><span>2017</span>Collision and lane departure warnings</h3>
-        <button type="button" class="project-photo" data-full-image="assets/images/projects/android.webp" data-image-title="Forward vehicle and lane overlays on the Android prototype." aria-label="Enlarge — Forward vehicle and lane overlays on the Android prototype.">
-            <img src="assets/images/projects/android.webp" srcset="assets/images/projects/android-small.webp 480w, assets/images/projects/android.webp 848w" sizes="(max-width: 455px) 92vw, (max-width: 620px) 420px, (max-width: 1010px) 180px, 245px" width="848" height="464" alt="Forward vehicle and lane overlays on the Android prototype." loading="lazy" decoding="async">
-          </button>
+        <div class="project-demo">
+          <video playsinline muted preload="none" width="848" height="464" poster="assets/videos/projects/galaxy-s8.webp" aria-label="Galaxy S8+ demo showing lane boundaries and the vehicle ahead. The box turns red as the gap closes."></video>
+          <a href="assets/videos/projects/galaxy-s8.mp4" aria-label="Play video · 0:14 — Galaxy S8+ demo showing lane boundaries and the vehicle ahead. The box turns red as the gap closes."><span aria-hidden="true">0:14</span></a>
+        </div>
         <div>
           <p>I trained separate vehicle detectors for day and night, tracked the vehicle ahead and ported the warning software to dashcams and Android phones. The demo shows it running on a Galaxy S8+.</p>
-          <div class="evidence"><a href="https://www.youtube.com/watch?v=oHpZK1kOYsc" target="_blank" rel="noopener">Watch demo<span aria-hidden="true">↗</span></a></div>
+          <div class="evidence"><a href="https://www.youtube.com/watch?v=oHpZK1kOYsc" target="_blank" rel="noopener">Watch on YouTube<span aria-hidden="true">↗</span></a></div>
         </div>
       </article>
       <article class="history-entry" id="stereo-matching" aria-labelledby="stereo-matching-title">
@@ -459,12 +420,13 @@
       </article>
       <article class="history-entry" id="intersection" aria-labelledby="intersection-title">
         <h3 id="intersection-title"><span>2013–2016</span>Tracking pedestrians at intersections</h3>
-        <button type="button" class="project-photo" data-full-image="assets/images/projects/intersection.webp" data-image-title="Pedestrians crossing at night, with tracking boxes and paths overlaid." aria-label="Enlarge — Pedestrians crossing at night, with tracking boxes and paths overlaid.">
-            <img src="assets/images/projects/intersection.webp" srcset="assets/images/projects/intersection-small.webp 480w, assets/images/projects/intersection.webp 1024w" sizes="(max-width: 455px) 92vw, (max-width: 620px) 420px, (max-width: 1010px) 180px, 245px" width="1024" height="576" alt="Pedestrians crossing at night, with tracking boxes and paths overlaid." loading="lazy" decoding="async">
-          </button>
+        <div class="project-demo">
+          <video playsinline muted preload="none" width="774" height="410" poster="assets/videos/projects/crosswalk.webp" aria-label="Daytime intersection demo. Boxes follow pedestrians and vehicles while the system monitors the crossing signal."></video>
+          <a href="assets/videos/projects/crosswalk.mp4" aria-label="Play video · 0:16 — Daytime intersection demo. Boxes follow pedestrians and vehicles while the system monitors the crossing signal."><span aria-hidden="true">0:16</span></a>
+        </div>
         <div>
           <p>I built a system that follows vehicles and pedestrians through a crosswalk. It checks their paths against the traffic signal to flag crossings during a red light.</p>
-          <div class="evidence"><a href="https://www.youtube.com/watch?v=8ZBidKQGgJ0" target="_blank" rel="noopener">Watch demo<span aria-hidden="true">↗</span></a><a href="https://doi.org/10.1117/12.2242877" target="_blank" rel="noopener">Study<span aria-hidden="true">↗</span></a></div>
+          <div class="evidence"><a href="https://www.youtube.com/watch?v=8ZBidKQGgJ0" target="_blank" rel="noopener">Watch on YouTube<span aria-hidden="true">↗</span></a><a href="https://doi.org/10.1117/12.2242877" target="_blank" rel="noopener">Study<span aria-hidden="true">↗</span></a></div>
         </div>
       </article>
       <article class="history-entry" id="driver-monitoring" aria-labelledby="driver-monitoring-title">
@@ -499,7 +461,7 @@
         </div>
       </article>
       <article class="history-entry" id="touchless" aria-labelledby="touchless-title">
-        <h3 id="touchless-title"><span>2010</span>A touchless display with two infrared cameras</h3>
+        <h3 id="touchless-title"><span>2010</span>Touchless display with two IR cameras</h3>
         <button type="button" class="project-photo" data-full-image="assets/images/projects/touchless.webp" data-image-title="Writing “Deepak” in Paint by pointing at a large display. Ghimire et al., International Journal of Contents (2010), p. 55." aria-label="Enlarge — Writing “Deepak” in Paint by pointing at a large display. Ghimire et al., International Journal of Contents (2010), p. 55.">
             <img src="assets/images/projects/touchless.webp" srcset="assets/images/projects/touchless-small.webp 480w, assets/images/projects/touchless.webp 912w" sizes="(max-width: 455px) 92vw, (max-width: 620px) 420px, (max-width: 1010px) 180px, 245px" width="912" height="684" alt="Writing “Deepak” in Paint by pointing at a large display. Ghimire et al., International Journal of Contents (2010), p. 55." loading="lazy" decoding="async">
           </button>
@@ -513,9 +475,11 @@
     <details class="project-credits">
       <summary>Image and dataset credits</summary>
       <ul>
+        <li>Tracking and segmentation overlays on a crop of frame 1047 from <a href="https://motchallenge.net/data/MOT17/" target="_blank" rel="noopener">MOT17-04<span aria-hidden="true">↗</span></a>.</li>
+        <li>Board photograph, cropped and resized <a href="https://commons.wikimedia.org/wiki/File:NVidia_Jetson_Orin_AGX.png" target="_blank" rel="noopener">Auledas · Jetson AGX Orin<span aria-hidden="true">↗</span></a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0<span aria-hidden="true">↗</span></a></li>
         <li>Tomato detection overlays on a cropped image from <a href="https://github.com/laboroai/LaboroTomato" target="_blank" rel="noopener">Laboro.AI · Laboro Tomato<span aria-hidden="true">↗</span></a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0<span aria-hidden="true">↗</span></a></li>
         <li>Stereo and Complex-YOLOv3 examples use images and data from <a href="https://www.cvlibs.net/datasets/kitti/" target="_blank" rel="noopener">Geiger et al. · KITTI Vision Benchmark Suite<span aria-hidden="true">↗</span></a> · <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank" rel="noopener">CC BY-NC-SA 3.0<span aria-hidden="true">↗</span></a></li>
-        <li>LiDAR grids and return counts computed from <a href="https://anr-navware.github.io/navwareset/" target="_blank" rel="noopener">Brayan et al. · NavWareSet<span aria-hidden="true">↗</span></a> · <a href="https://huggingface.co/datasets/Voxel51/navwareset" target="_blank" rel="noopener">Voxel51 MCAP<span aria-hidden="true">↗</span></a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0<span aria-hidden="true">↗</span></a></li>
+        <li>Robot camera frames and LiDAR point clouds from scene 47, with the annotated region highlighted <a href="https://anr-navware.github.io/navwareset/" target="_blank" rel="noopener">Brayan et al. · NavWareSet<span aria-hidden="true">↗</span></a> · <a href="https://huggingface.co/datasets/Voxel51/navwareset" target="_blank" rel="noopener">Voxel51 MCAP<span aria-hidden="true">↗</span></a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0<span aria-hidden="true">↗</span></a></li>
       </ul>
     </details>
 
@@ -531,6 +495,6 @@
     <p class="copyright">&copy; 2026 Deepak Ghimire. All rights reserved.</p>
   </footer>
   <script src="assets/js/main.js?v=20"></script>
-  <script src="assets/js/projects.js?v=3"></script>
+  <script src="assets/js/projects.js?v=4"></script>
 </body>
 </html>
