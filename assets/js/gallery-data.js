@@ -2,6 +2,18 @@
 // Each album shares the same photos between the English and Nepali pages.
 const galleryAlbums = [
   {
+    category: "work",
+    layout: "documents",
+    title: { en: "OpenCV 5 technical book review", ne: "OpenCV 5 पुस्तकको प्राविधिक समीक्षा" },
+    date: { en: "December 2026", ne: "डिसेम्बर २०२६" },
+    shortDate: { en: "Dec 2026", ne: "डिसे. २०२६" },
+    place: { en: "Fourth Edition · Packt Publishing", ne: "चौथो संस्करण · Packt प्रकाशन" },
+    photos: [
+      { file: "opencv5-book-cover.webp", en: "My printed copy of Learning OpenCV 5 Computer Vision with Python, Fourth Edition, by Joseph Howse and Joe Minichino.", ne: "Joseph Howse र Joe Minichino द्वारा लिखित Learning OpenCV 5 Computer Vision with Python (चौथो संस्करण) को प्राप्त प्रति।" },
+      { file: "opencv5-reviewer-credit.webp", en: "The printed About the reviewers page, with my technical reviewer biography highlighted.", ne: "पुस्तकको समीक्षक परिचय पृष्ठमा मेरो नाम र परिचय हाइलाइट गरिएको तस्बिर।" },
+    ],
+  },
+  {
     category: "personal",
     title: { en: "Family moments", ne: "परिवारसँगका रमाइला पल" },
     date: { en: "2026", ne: "२०२६" },

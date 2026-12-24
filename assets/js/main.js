@@ -35,7 +35,7 @@ if (header && "ResizeObserver" in window) {
   new ResizeObserver(updateHeaderHeight).observe(header);
 }
 
-const syncLanguageHash = otherLanguage && document.querySelector(".page-sections, .writing-page");
+const syncLanguageHash = otherLanguage && document.querySelector(".page-sections, .writing-page, .projects-page");
 if (syncLanguageHash) {
   const syncSection = () => { otherLanguage.hash = location.hash; };
   window.addEventListener("hashchange", syncSection);

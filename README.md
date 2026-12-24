@@ -13,6 +13,7 @@ Static bilingual personal and academic website for Deepak Ghimire.
 | Content | English | Nepali or shared data |
 | --- | --- | --- |
 | Homepage | `index.html` | `ne/index.html` |
+| Selected projects | `projects.html` | `ne/projects.html` |
 | Selected publications | `assets/js/publications-data.js` | `assets/js/publications-ne.js` |
 | Additional publication archive | `publications.html` | `ne/publications.html` |
 | Recent News | `assets/js/news-data.js` | `assets/js/news-ne.js` |
@@ -49,6 +50,8 @@ Open these pages:
 
 - `http://localhost:8000/`
 - `http://localhost:8000/ne/`
+- `http://localhost:8000/projects.html`
+- `http://localhost:8000/ne/projects.html`
 - `http://localhost:8000/publications.html`
 - `http://localhost:8000/ne/publications.html`
 - `http://localhost:8000/writing.html`
@@ -59,6 +62,14 @@ Use another port if `8000` is already occupied:
 ```powershell
 python -m http.server 8080
 ```
+
+## Update Selected Projects
+
+Use the Projects page to show a problem, Deepak’s contribution, and a working example or measured outcome. Keep citations and publication abstracts on Publications. Link to demos, code, or supporting results when available. For benchmarks, name the hardware and identify exactly what was timed.
+
+Keep the article IDs identical in both languages so the language switch preserves links to a project. Store web-sized images in `assets/images/projects/`. The two pages share `assets/css/projects.css`, the comparison controls in `assets/js/projects.js`, and the image viewer in `assets/js/main.js`.
+
+For a comparison, put the `.view-panel` elements in the same order as their `.view-switch` buttons. Leave just the default panel visible and give its button `aria-pressed="true"`. The switch appears when JavaScript loads. Keep the labels, captions, and source credits in both languages. The LiDAR height profiles use the same 10 cm grid as the map. In the replay, each cell represents 40 cm and the box follows an annotation in the recording.
 
 ## Add a Selected Publication
 

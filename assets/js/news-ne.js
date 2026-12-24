@@ -1,6 +1,12 @@
 // Nepali copy for the same dated updates shown on the English homepage.
 window.NEWS = [
   {
+    date: "2026-12", tag: "service", tagLabel: "पुस्तक समीक्षक",
+    text: "Packt को Learning OpenCV 5 Computer Vision with Python (चौथो संस्करण) मा प्राविधिक समीक्षकका रूपमा नाम र परिचय समेटियो।",
+    url: "https://www.packtpub.com/en-gb/product/learning-opencv-5-computer-vision-with-python-9781803234250",
+    linkLabel: "पुस्तक हेर्नुहोस्"
+  },
+  {
     date: "2026-12", tag: "conference", tagLabel: "स्वीकृत",
     text: "दृश्य र भाषा बुझ्ने एआईलाई कम गणनामा चलाउने LAVIC अध्ययन ICLR 2027 मा स्वीकृत भयो।",
     url: "https://openreview.net/forum?id=kPZaBiizAj",

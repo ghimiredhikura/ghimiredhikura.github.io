@@ -19,6 +19,14 @@
 window.NEWS = [
   {
     date: "2026-12",
+    tag: "service",
+    tagLabel: "Technical Reviewer",
+    text: "Credited as a technical reviewer in Packt's Learning OpenCV 5 Computer Vision with Python (4th ed.).",
+    url: "https://www.packtpub.com/en-gb/product/learning-opencv-5-computer-vision-with-python-9781803234250",
+    linkLabel: "View book"
+  },
+  {
+    date: "2026-12",
     tag: "conference",
     tagLabel: "Accepted",
     text: "LAVIC visual token compression for vision-language models accepted at ICLR 2027.",

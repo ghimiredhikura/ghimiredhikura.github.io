@@ -192,6 +192,7 @@
     event.dataset.category = album.category;
     const pictures = document.createElement("div");
     pictures.className = "gallery-event-photos";
+    if (album.layout === "documents") pictures.classList.add("gallery-document-photos");
     const visibleCount = Math.min(album.photos.length, 3);
     pictures.dataset.count = String(visibleCount);
     album.photos.slice(0, visibleCount).forEach((photo, i) => {
