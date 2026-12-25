@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Compare three photographs before and after local color enhancement. Explore the C++17 and OpenCV pipeline behind Deepak Ghimire’s 2010–2011 research.">
+  <meta name="description" content="Explore Deepak Ghimire’s master’s research on color image enhancement, published with Professor Joonwhoan Lee in 2010–2011. Compare three photos before and after processing.">
   <title>Bringing out detail in uneven light | Deepak Ghimire</title>
   <link rel="stylesheet" href="../assets/css/styles.css?v=7">
   <link rel="stylesheet" href="../assets/css/redesign.css?v=97">
   <link rel="stylesheet" href="../assets/css/pages.css?v=1">
-  <link rel="stylesheet" href="../assets/css/enhancement.css?v=2">
+  <link rel="stylesheet" href="../assets/css/enhancement.css?v=3">
   <link rel="icon" type="image/svg+xml" href="../assets/images/dg.svg">
   <link rel="canonical" href="https://ghimiredeepak.com.np/case-studies/color-image-enhancement.html">
   <link rel="alternate" hreflang="en" href="https://ghimiredeepak.com.np/case-studies/color-image-enhancement.html">
   <link rel="alternate" hreflang="ne" href="https://ghimiredeepak.com.np/ne/case-studies/color-image-enhancement.html">
   <meta property="og:url" content="https://ghimiredeepak.com.np/case-studies/color-image-enhancement.html">
   <meta property="og:title" content="Bringing out detail in uneven light | Deepak Ghimire">
-  <meta property="og:description" content="Compare three photographs before and after local color enhancement. Explore the C++17 and OpenCV pipeline behind Deepak Ghimire’s 2010–2011 research.">
+  <meta property="og:description" content="Explore Deepak Ghimire’s master’s research on color image enhancement, published with Professor Joonwhoan Lee in 2010–2011. Compare three photos before and after processing.">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://ghimiredeepak.com.np/assets/images/projects/enhancement/dome-output.webp">
 </head>
@@ -43,9 +43,9 @@
       <a href="../projects.html#local-contrast">← All projects</a>
       <a class="source" href="https://github.com/ghimiredhikura/color-image-enhancement">Code on GitHub <span aria-hidden="true">↗</span></a>
     </div>
-    <p class="study-kicker">2010–2011 &nbsp; / &nbsp; Color image enhancement &nbsp; / &nbsp; C++17 · OpenCV</p>
+    <p class="study-kicker">2010–2011 &nbsp; / &nbsp; Master’s research &nbsp; / &nbsp; Color image enhancement</p>
     <h1>Bringing out detail in uneven light</h1>
-    <p class="study-lead">How much can we brighten a shadow before the grain becomes distracting? I revisited my research with Joonwhoan Lee and built a C++ system that lifts dark areas while limiting contrast in smooth patches.</p>
+    <p class="study-lead">I developed and implemented this method during my master’s studies at Jeonbuk National University under the supervision of Professor Joonwhoan Lee, who also supervised my PhD. The method uses <strong>nonlinear equations to reveal shadow detail without deep learning</strong>.</p>
     <div class="workbench">
       <section aria-label="Interactive comparison">
         <div class="scene-picker" role="group" aria-label="Choose a scene" hidden>
@@ -85,11 +85,18 @@
           </li>
           <li>
             <img src="../assets/images/projects/enhancement/dome-result.webp" data-map="result" alt="" width="100" height="75">
-            <div><h3><span aria-hidden="true">04</span> Restore contrast and color</h3><p>Two neighborhood sizes help recover detail. Scaling all three color channels together preserves their ratios.</p></div>
+            <div><h3><span aria-hidden="true">04</span> Restore contrast and color</h3><p>The curve’s slope and local texture guide contrast recovery. Scaling all three color channels together preserves their ratios.</p></div>
           </li>
         </ol>
       </section>
     </div>
+    <details class="tone-curve">
+      <summary>How the equation adapts to the light</summary>
+      <p>In step 3, the curve gives a target brightness for each pixel. <var>V</var> is the original brightness on a scale from 0 to 1. The parameter <var>z</var> depends on the 10th percentile of brightness in nearby regions and across the whole photo.</p>
+      <div class="tone-equation"><span><var>p</var>(<var>V</var>) = ½ [<var>V</var><sup>0.25 + 0.75<var>z</var></sup></span> <span>+ 0.4(1 − <var>z</var>)(1 − <var>V</var>)</span> <span>+ <var>V</var><sup>2 − <var>z</var></sup>]</span></div>
+      <p>At <var>z</var> = 1, both powers reduce to <var>V</var> and the middle term vanishes. The curve leaves brightness unchanged. Lower values of <var>z</var> lift shadows more strongly. The code limits that lift near black and in bright highlights.</p>
+      <a href="https://github.com/ghimiredhikura/color-image-enhancement/blob/main/src/enhancement.cpp#L103-L109">See the curve in C++ ↗</a>
+    </details>
     <section class="study-results">
       <div>
         <h2>How much detail came back?</h2>
@@ -108,12 +115,12 @@
             <tr><th scope="row">Adaptive C++ implementation</th><td>20.10</td><td>0.926</td></tr>
           </tbody>
         </table>
-        <p>Higher scores mean closer pixel values (PSNR) and structure (SSIM). These are new tests against a reconstruction of the published method.</p>
+        <p>Higher scores mean closer pixel values (PSNR) and structure (SSIM). These 18 tests compare the adaptive method with a baseline derived from the papers. The scores are specific to this demonstration.</p>
       </div>
     </section>
     <section class="study-links" aria-labelledby="papers-title">
       <h2 id="papers-title">Related papers</h2>
-      <p>The three photographs come from these papers by Deepak Ghimire and Joonwhoan Lee. The new C++ implementation generated the enhanced images and processing maps shown above.</p>
+      <p>Professor Lee and I published our results in three papers in 2010 and 2011. The original photographs come from those papers. The C++17 and OpenCV code on GitHub generates the enhanced images and processing maps shown here.</p>
       <ul>
         <li>
           <span>IEEE TCE 2011</span>

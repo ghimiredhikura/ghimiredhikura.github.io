@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="तस्बिरका अँध्यारा भाग उज्यालो बनाउँदा कस्तो फरक पर्छ? सन् २०१०–२०११ को अनुसन्धानमा आधारित C++17 र OpenCV प्रणालीका चरण र तीन तस्बिरका नतिजा हेर्नुहोस्।">
+  <meta name="description" content="स्नातकोत्तर अध्ययनका क्रममा दीपक घिमिरेले रङ्गीन तस्बिर सुधारबारे गरेको अनुसन्धान र प्राध्यापक जोनह्वान लीसँग सन् २०१०–२०११ मा प्रकाशित नतिजा हेर्नुहोस्। तीन तस्बिरमा सुधारअघिको र पछिको फरक तुलना गर्नुहोस्।">
   <title>अँध्यारा भागमा लुकेका विवरण देखाउँदा | दीपक घिमिरे</title>
   <link rel="stylesheet" href="../../assets/css/styles.css?v=7">
   <link rel="stylesheet" href="../../assets/css/redesign.css?v=97">
   <link rel="stylesheet" href="../../assets/css/pages.css?v=1">
-  <link rel="stylesheet" href="../../assets/css/enhancement.css?v=2">
+  <link rel="stylesheet" href="../../assets/css/enhancement.css?v=3">
   <link rel="icon" type="image/svg+xml" href="../../assets/images/dg.svg">
   <link rel="canonical" href="https://ghimiredeepak.com.np/ne/case-studies/color-image-enhancement.html">
   <link rel="alternate" hreflang="en" href="https://ghimiredeepak.com.np/case-studies/color-image-enhancement.html">
   <link rel="alternate" hreflang="ne" href="https://ghimiredeepak.com.np/ne/case-studies/color-image-enhancement.html">
   <meta property="og:url" content="https://ghimiredeepak.com.np/ne/case-studies/color-image-enhancement.html">
   <meta property="og:title" content="अँध्यारा भागमा लुकेका विवरण देखाउँदा | दीपक घिमिरे">
-  <meta property="og:description" content="तस्बिरका अँध्यारा भाग उज्यालो बनाउँदा कस्तो फरक पर्छ? सन् २०१०–२०११ को अनुसन्धानमा आधारित C++17 र OpenCV प्रणालीका चरण र तीन तस्बिरका नतिजा हेर्नुहोस्।">
+  <meta property="og:description" content="स्नातकोत्तर अध्ययनका क्रममा दीपक घिमिरेले रङ्गीन तस्बिर सुधारबारे गरेको अनुसन्धान र प्राध्यापक जोनह्वान लीसँग सन् २०१०–२०११ मा प्रकाशित नतिजा हेर्नुहोस्। तीन तस्बिरमा सुधारअघिको र पछिको फरक तुलना गर्नुहोस्।">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://ghimiredeepak.com.np/assets/images/projects/enhancement/dome-output.webp">
   <link rel="preload" href="../../assets/fonts/noto-sans-devanagari-variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -44,9 +44,9 @@
       <a href="../projects.html#local-contrast">← सबै परियोजना</a>
       <a class="source" href="https://github.com/ghimiredhikura/color-image-enhancement">GitHub मा कोड <span aria-hidden="true">↗</span></a>
     </div>
-    <p class="study-kicker">२०१०–२०११ &nbsp; / &nbsp; रङ्गीन तस्बिर सुधार &nbsp; / &nbsp; C++17 · OpenCV</p>
+    <p class="study-kicker">२०१०–२०११ &nbsp; / &nbsp; स्नातकोत्तर अनुसन्धान &nbsp; / &nbsp; रङ्गीन तस्बिर सुधार</p>
     <h1>अँध्यारा भागमा लुकेका विवरण देखाउँदा</h1>
-    <p class="study-lead">छाया कति उज्यालो बनाउँदा तस्बिरमा दानादार धब्बा देखिन थाल्छन्? जोनह्वान लीसँग गरेको अनुसन्धानलाई आधार बनाएर मैले C++ मा यस्तो प्रणाली बनाएँ जसले अँध्यारा भाग उज्यालो बनाउँछ र एकनासका भागमा कन्ट्रास्ट धेरै बढ्न दिँदैन।</p>
+    <p class="study-lead">जिओनबुक राष्ट्रिय विश्वविद्यालयमा स्नातकोत्तर अध्ययन गर्दा मैले यो विधि विकास गरी कार्यान्वयन गरेँ। प्राध्यापक जोनह्वान ली मेरो स्नातकोत्तर र विद्यावारिधि दुवै तहका अनुसन्धान निर्देशक हुनुहुन्थ्यो। यस विधिले <strong>डिप लर्निङबिना नै गैररेखीय समीकरणहरूको सहायताले अँध्यारा भागका विवरण प्रस्ट पार्छ</strong>।</p>
     <div class="workbench">
       <section aria-label="तस्बिर तुलना">
         <div class="scene-picker" role="group" aria-label="दृश्य छान्नुहोस्" hidden>
@@ -86,11 +86,18 @@
           </li>
           <li>
             <img src="../../assets/images/projects/enhancement/dome-result.webp" data-map="result" alt="" width="100" height="75">
-            <div><h3><span aria-hidden="true">०४</span> कन्ट्रास्ट र रङ मिलाउने</h3><p>दुई फरक आकारका क्षेत्रमा तुलना गरेर सूक्ष्म विवरण प्रस्ट पारिन्छ। तीनै रङलाई एउटै अनुपातमा बदल्दा मूल रङ जोगिन्छ।</p></div>
+            <div><h3><span aria-hidden="true">०४</span> कन्ट्रास्ट र रङ मिलाउने</h3><p>वक्रको ढलान र स्थानीय बनावटका आधारमा कन्ट्रास्ट मिलाइन्छ। तीनै रङलाई एउटै अनुपातमा बदल्दा मूल रङ जोगिन्छ।</p></div>
           </li>
         </ol>
       </section>
     </div>
+    <details class="tone-curve">
+      <summary>उज्यालोअनुसार समीकरणले कसरी काम गर्छ?</summary>
+      <p>तेस्रो चरणमा वक्रले हरेक पिक्सेलको उज्यालो कति पुर्‍याउने भन्ने देखाउँछ। <var>V</var> ले ० देखि १ सम्मको मापनमा पिक्सेलको सुरुको उज्यालो जनाउँछ। <var>z</var> निकाल्न वरिपरिको क्षेत्र र पूरै तस्बिर दुवैका सबैभन्दा अँध्यारा १०% पिक्सेलको उज्यालो हेरिन्छ।</p>
+      <div class="tone-equation"><span><var>p</var>(<var>V</var>) = ½ [<var>V</var><sup>0.25 + 0.75<var>z</var></sup></span> <span>+ 0.4(1 − <var>z</var>)(1 − <var>V</var>)</span> <span>+ <var>V</var><sup>2 − <var>z</var></sup>]</span></div>
+      <p><var>z</var> = १ हुँदा दुवै घातको मान १ हुन्छ र बीचको पद शून्य हुन्छ। त्यसैले वक्रले उज्यालो बदल्दैन। <var>z</var> घट्दै जाँदा छाया अझ उज्यालो हुन्छ। कालो र धेरै चहकिला भागमा भने कोडले यो वृद्धि सीमित राख्छ।</p>
+      <a href="https://github.com/ghimiredhikura/color-image-enhancement/blob/main/src/enhancement.cpp#L103-L109">C++ मा समीकरण हेर्नुहोस् ↗</a>
+    </details>
     <section class="study-results">
       <div>
         <h2>कति विवरण प्रस्ट भए?</h2>
@@ -109,12 +116,12 @@
             <tr><th scope="row">परिमार्जित C++ विधि</th><td>२०.१०</td><td>०.९२६</td></tr>
           </tbody>
         </table>
-        <p>धेरै अङ्क आउनु भनेको पिक्सेलको मान (PSNR) र संरचना (SSIM) मूल तस्बिरसँग बढी मिल्नु हो। यी नयाँ परीक्षणमा प्रकाशित विधिलाई पुनः कार्यान्वयन गरी तुलना गरिएको छ।</p>
+        <p>धेरै अङ्क आउनु भनेको पिक्सेलको मान (PSNR) र संरचना (SSIM) मूल तस्बिरसँग बढी मिल्नु हो। यहाँ देखाइएका अङ्क यस प्रदर्शनका लागि गरिएका १८ परीक्षणका हुन्। यी परीक्षणमा परिमार्जित विधिलाई शोधपत्रमा आधारित विधिसँग तुलना गरिएको छ।</p>
       </div>
     </section>
     <section class="study-links" aria-labelledby="papers-title">
       <h2 id="papers-title">सम्बन्धित शोधपत्र</h2>
-      <p>माथिका तीन तस्बिर दीपक घिमिरे र जोनह्वान लीका यी शोधपत्रबाट लिइएका हुन्। सुधारिएका तस्बिर र प्रशोधनका नक्सा नयाँ C++ प्रोग्रामले तयार पारेको हो।</p>
+      <p>प्राध्यापक ली र मैले सन् २०१० र २०११ मा तीनवटा शोधपत्रमा हाम्रा नतिजा प्रकाशित गर्‍यौँ। मूल तस्बिरहरू तिनै शोधपत्रबाट लिइएका हुन्। यहाँ देखाइएका सुधारिएका तस्बिर र प्रशोधनका नक्सा GitHub मा उपलब्ध C++17 र OpenCV कोडबाट तयार पारिएका हुन्।</p>
       <ul>
         <li>
           <span>IEEE TCE २०११</span>
