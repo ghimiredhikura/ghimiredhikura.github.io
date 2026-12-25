@@ -860,7 +860,7 @@ window.PUBLICATIONS = [
         "type": "paper"
       },
       {
-        "label": "Code",
+        "label": "GitHub",
         "url": "https://github.com/ghimiredhikura/color-image-enhancement",
         "type": "github"
       }
@@ -883,7 +883,7 @@ window.PUBLICATIONS = [
         "type": "paper"
       },
       {
-        "label": "Code",
+        "label": "GitHub",
         "url": "https://github.com/ghimiredhikura/color-image-enhancement",
         "type": "github"
       }
@@ -929,7 +929,7 @@ window.PUBLICATIONS = [
         "type": "paper"
       },
       {
-        "label": "Code",
+        "label": "GitHub",
         "url": "https://github.com/ghimiredhikura/color-image-enhancement",
         "type": "github"
       }
