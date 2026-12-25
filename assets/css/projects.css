@@ -301,7 +301,7 @@ html { scroll-padding-top: 0; }
 }
 .history-entry .case-views { max-width: 420px; }
 .history-entry .view-switch button { padding: 4px; font-size: .8rem; }
-#local-contrast .project-photo { aspect-ratio: 1.43; }
+#local-contrast .project-photo { aspect-ratio: 4 / 3; }
 
 /* The factory sequence uses a line overview and paired camera captures. */
 #kimchi { padding-block: 30px; }

@@ -858,6 +858,11 @@ window.PUBLICATIONS = [
         "label": "Paper",
         "url": "https://doi.org/10.1007/978-3-642-25367-6_1",
         "type": "paper"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/ghimiredhikura/color-image-enhancement",
+        "type": "github"
       }
     ],
     "detailsHtml": "<dl>\n  <div>\n    <dt>Venue</dt>\n    <dd>Advances in Image and Video Technology, Pacific-Rim Symposium on Image and Video Technology (PSIVT 2011), Lecture Notes in Computer Science, pp. 1-12. DOI: <a href=\"https://doi.org/10.1007/978-3-642-25367-6_1\" target=\"_blank\" rel=\"noopener\">10.1007/978-3-642-25367-6_1</a>.</dd>\n  </div>\n  <div>\n    <dt>Authors</dt>\n    <dd class=\"author-list\"><strong>Deepak Ghimire</strong>, Joonwhoan Lee</dd>\n  </div>\n  <div>\n    <dt>Affiliation</dt>\n    <dd>All authors: Computer Science and Engineering, Chonbuk National University, Jeonju 561-756, Jeollabuk-do, Republic of Korea.</dd>\n  </div>\n  <div>\n    <dt>Abstract</dt>\n    <dd>This paper presents a color-image enhancement method in HSV space that preserves image detail during dynamic range compression. The RGB image is converted to HSV and enhancement is applied only to the V channel, leaving H and S unchanged to preserve the original color. An image-dependent nonlinear transfer function performs local contrast-preserving dynamic range compression and contrast enhancement simultaneously. The enhanced V channel is then combined with the original H and S channels to reconstruct the RGB image. Subjective and objective evaluations show improved performance compared with conventional methods.</dd>\n  </div>\n  <div>\n    <dt>Keywords</dt>\n    <dd>Nonlinear transfer function; dynamic range compression; image local contrast; multiscale enhancement.</dd>\n  </div>\n</dl>"
@@ -876,6 +881,11 @@ window.PUBLICATIONS = [
         "label": "Paper",
         "url": "https://doi.org/10.1109/TCE.2011.5955233",
         "type": "paper"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/ghimiredhikura/color-image-enhancement",
+        "type": "github"
       }
     ],
     "detailsHtml": "<dl>\n  <div>\n    <dt>Venue</dt>\n    <dd>IEEE Transactions on Consumer Electronics, 57(2): 858-865. Published May 2011. DOI: <a href=\"https://doi.org/10.1109/TCE.2011.5955233\" target=\"_blank\" rel=\"noopener\">10.1109/TCE.2011.5955233</a>.</dd>\n  </div>\n  <div>\n    <dt>Authors</dt>\n    <dd class=\"author-list\"><strong>Deepak Ghimire</strong>, Joonwhoan Lee</dd>\n  </div>\n  <div>\n    <dt>Affiliation</dt>\n    <dd>All authors: Chonbuk National University, Jeonju, Republic of Korea.</dd>\n  </div>\n  <div>\n    <dt>Abstract</dt>\n    <dd>This paper proposes a local nonlinear transfer-function method for color-image enhancement with detail preservation. The method converts the image to HSV space and enhances only the V component, keeping hue and saturation unchanged to avoid color distortion. The V image is enhanced in two stages: first, overlapping local blocks are processed with a nonlinear transfer function for luminance enhancement; second, each pixel is further adjusted using the center-pixel value and neighboring pixels to improve local contrast. Subjective and objective evaluations show improved visual quality without changing the original color balance.</dd>\n  </div>\n  <div>\n    <dt>Index Terms</dt>\n    <dd>Luminance enhancement; contrast enhancement; bilinear interpolation; image local contrast.</dd>\n  </div>\n</dl>"
@@ -917,6 +927,11 @@ window.PUBLICATIONS = [
         "label": "Paper",
         "url": "https://doi.org/10.1109/PSIVT.2010.77",
         "type": "paper"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/ghimiredhikura/color-image-enhancement",
+        "type": "github"
       }
     ],
     "detailsHtml": "<dl>\n  <div>\n    <dt>Venue</dt>\n    <dd>2010 Fourth Pacific-Rim Symposium on Image and Video Technology (PSIVT), pp. 422-426. DOI: <a href=\"https://doi.org/10.1109/PSIVT.2010.77\" target=\"_blank\" rel=\"noopener\">10.1109/PSIVT.2010.77</a>.</dd>\n  </div>\n  <div>\n    <dt>Authors</dt>\n    <dd class=\"author-list\"><strong>Deepak Ghimire</strong>, Joonwhoan Lee</dd>\n  </div>\n  <div>\n    <dt>Affiliation</dt>\n    <dd>All authors: Computer Engineering Department, Chonbuk National University, Jeonju 561-756, Republic of Korea.</dd>\n  </div>\n  <div>\n    <dt>Abstract</dt>\n    <dd>This paper proposes a detail-preserving color-image enhancement method using HSV color space. The input RGB image is converted to HSV, and only the V component is enhanced so that hue and saturation remain unchanged. Enhancement is performed in two stages: dynamic range compression is first applied to smaller V-channel blocks using a nonlinear transfer function, and then pixel contrast is adjusted according to the center pixel and its neighborhood. The block-based design is intended to preserve details, and experiments show better detail preservation and color stability compared with other enhancement methods.</dd>\n  </div>\n  <div>\n    <dt>Keywords</dt>\n    <dd>Color image enhancement; HSV space; nonlinear transfer function; neighborhood-dependent enhancement; detail preservation.</dd>\n  </div>\n</dl>"

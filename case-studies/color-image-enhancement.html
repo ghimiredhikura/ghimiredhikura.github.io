@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compare three photographs before and after local color enhancement. Explore the C++17 and OpenCV pipeline behind Deepak Ghimire’s 2010–2011 research.">
+  <title>Bringing out detail in uneven light | Deepak Ghimire</title>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=7">
+  <link rel="stylesheet" href="../assets/css/redesign.css?v=97">
+  <link rel="stylesheet" href="../assets/css/pages.css?v=1">
+  <link rel="stylesheet" href="../assets/css/enhancement.css?v=1">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/dg.svg">
+  <link rel="canonical" href="https://ghimiredeepak.com.np/case-studies/color-image-enhancement.html">
+  <link rel="alternate" hreflang="en" href="https://ghimiredeepak.com.np/case-studies/color-image-enhancement.html">
+  <link rel="alternate" hreflang="ne" href="https://ghimiredeepak.com.np/ne/case-studies/color-image-enhancement.html">
+  <meta property="og:url" content="https://ghimiredeepak.com.np/case-studies/color-image-enhancement.html">
+  <meta property="og:title" content="Bringing out detail in uneven light | Deepak Ghimire">
+  <meta property="og:description" content="Compare three photographs before and after local color enhancement. Explore the C++17 and OpenCV pipeline behind Deepak Ghimire’s 2010–2011 research.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://ghimiredeepak.com.np/assets/images/projects/enhancement/dome-output.webp">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Deepak Ghimire, Ph.D. home">
+      <span class="brand-mark"><img src="../assets/images/deepak-portrait.jpg" alt="" width="43" height="43"></span>
+      <span>Deepak Ghimire, Ph.D.</span>
+    </a>
+    <span class="language-switch" role="group" aria-label="Language"><a class="active-lang" href="color-image-enhancement.html" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a><span aria-hidden="true">|</span><a href="../ne/case-studies/color-image-enhancement.html" lang="ne" hreflang="ne">नेपाली</a></span>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main menu">
+      <a href="../index.html">Home</a>
+      <a class="active" aria-current="location" href="../projects.html">Projects</a>
+      <a href="../publications.html">Publications</a>
+      <a href="../writing.html">Writing</a>
+      <a href="../gallery.html">Gallery</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="enhance-study" tabindex="-1">
+    <div class="study-nav">
+      <a href="../projects.html#local-contrast">← All projects</a>
+      <a class="source" href="https://github.com/ghimiredhikura/color-image-enhancement">Code on GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+    <p class="study-kicker">2010–2011 &nbsp; / &nbsp; Color image enhancement &nbsp; / &nbsp; C++17 · OpenCV</p>
+    <h1>Bringing out detail in uneven light</h1>
+    <p class="study-lead">How much can we brighten a shadow before the grain becomes distracting? I revisited my research with Joonwhoan Lee and built a C++ system that lifts dark areas while limiting contrast in smooth patches.</p>
+    <div class="workbench">
+      <section aria-label="Interactive comparison">
+        <div class="scene-picker" role="group" aria-label="Choose a scene" hidden>
+          <button type="button" aria-pressed="true" data-key="dome" data-alt="An illuminated dome and arch surrounded by buildings at night" data-note="Look at the windows on the left and the fountain below the dome. The brightest lights stay unchanged."><img width="52" height="38" alt="" src="../assets/images/projects/enhancement/dome-thumb.webp">Night skyline</button>
+          <button type="button" aria-pressed="false" data-key="columns" data-alt="White columns against a deeply shaded porch and shrubs" data-note="Watch the brickwork behind the white columns. The leaves in the foreground become easier to distinguish."><img width="52" height="38" alt="" src="../assets/images/projects/enhancement/columns-thumb.webp">Shaded porch</button>
+          <button type="button" aria-pressed="false" data-key="museum" data-alt="An elephant skeleton in a dim museum hall" data-note="Compare the railings and display cases behind the skeleton. The warm tone of the room remains visible."><img width="52" height="38" alt="" src="../assets/images/projects/enhancement/museum-thumb.webp">Museum</button>
+        </div>
+        <figure class="scene">
+          <div class="compare">
+            <img id="processed" width="800" height="600" src="../assets/images/projects/enhancement/dome-output.webp" alt="An illuminated dome and arch surrounded by buildings at night" fetchpriority="high">
+            <img id="original" width="800" height="600" src="../assets/images/projects/enhancement/dome-input.webp" alt="" fetchpriority="high">
+            <span class="before-tag">Before</span><span class="after-tag">After</span>
+            <span class="curtain" aria-hidden="true"><span>‹ ›</span></span>
+            <input type="range" min="0" max="100" value="42" aria-label="Move the divider to compare the original and enhanced photo">
+          </div>
+          <figcaption>
+            <strong>Drag to compare</strong>
+            <span aria-live="polite" id="observation">Look at the windows on the left and the fountain below the dome. The brightest lights stay unchanged.</span>
+          </figcaption>
+        </figure>
+        <noscript><a href="../assets/images/projects/enhancement/dome-input.webp">Original photo</a> · <a href="../assets/images/projects/enhancement/dome-output.webp">Enhanced photo</a></noscript>
+      </section>
+      <section class="pipeline">
+        <h2>Processing pipeline</h2>
+        <ol>
+          <li>
+            <img src="../assets/images/projects/enhancement/dome-value.webp" data-map="value" alt="" width="100" height="75">
+            <div><h3><span aria-hidden="true">01</span> Separate brightness</h3><p>Take the largest red, green or blue value at each pixel. This gives the V channel in HSV.</p></div>
+          </li>
+          <li>
+            <img src="../assets/images/projects/enhancement/dome-weight.webp" data-map="weight" alt="" width="100" height="75">
+            <div><h3><span aria-hidden="true">02</span> Map the lighting</h3><p>Overlapping windows measure local exposure. Lighter areas on this map allow more correction.</p></div>
+          </li>
+          <li>
+            <img src="../assets/images/projects/enhancement/dome-tone.webp" data-map="tone" alt="" width="100" height="75">
+            <div><h3><span aria-hidden="true">03</span> Lift the shadows</h3><p>A nonlinear curve lifts dark tones gradually and leaves the brightest pixels alone.</p></div>
+          </li>
+          <li>
+            <img src="../assets/images/projects/enhancement/dome-result.webp" data-map="result" alt="" width="100" height="75">
+            <div><h3><span aria-hidden="true">04</span> Restore contrast and color</h3><p>Two neighborhood sizes help recover detail. Scaling all three color channels together preserves their ratios.</p></div>
+          </li>
+        </ol>
+      </section>
+    </div>
+    <section class="study-results">
+      <div>
+        <h2>How much detail came back?</h2>
+        <p>In the night scene, contrast in textured shadows roughly doubled, from 9.88 to 20.11. In smooth shadows it rose from 0.89 to 1.37. I measured both using the same 5 × 5 pixel patches before and after processing.</p>
+        <p>I tuned the system on four photos, then tested it on six different ones. I darkened each test photo three ways, including uneven lighting and added noise, and compared the results with the originals.</p>
+        <p>The adaptive method scored higher on structural similarity in 17 of 18 tests. The baseline did slightly better on one beach scene with uneven light.</p>
+        <a href="https://github.com/ghimiredhikura/color-image-enhancement/blob/main/benchmarks/validation.csv">View all 18 tests ↗</a>
+      </div>
+      <div>
+        <table>
+          <caption>Mean scores across 18 controlled tests</caption>
+          <thead><tr><th scope="col">Image</th><th scope="col">PSNR (dB)</th><th scope="col">SSIM</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Darkened input</th><td>14.16</td><td>0.772</td></tr>
+            <tr><th scope="row">Research baseline</th><td>16.16</td><td>0.849</td></tr>
+            <tr><th scope="row">Adaptive C++ implementation</th><td>20.10</td><td>0.926</td></tr>
+          </tbody>
+        </table>
+        <p>Higher scores mean closer pixel values (PSNR) and structure (SSIM). These are new tests against a reconstruction of the published method.</p>
+      </div>
+    </section>
+    <section class="study-links">
+      <div><h2>Research and implementation</h2>
+      <p>The three examples above use input photographs from our papers. The C++ program generated the enhanced images and intermediate maps. The slider displays those results.</p></div>
+      <div><a href="../publications.html?q=nonlinear+transfer+color+enhancement">Three related papers →</a>
+      <a href="https://github.com/ghimiredhikura/color-image-enhancement#quick-start">Build and run the code ↗</a>
+      <a href="../projects.html#local-contrast">← Back to projects</a></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Deepak Ghimire, Ph.D. - Computer Vision, Edge AI, Robotics, and Autonomous Systems</p>
+    <p class="copyright">&copy; 2026 Deepak Ghimire. All rights reserved.</p>
+  </footer>
+  <script src="../assets/js/main.js?v=20"></script>
+  <script src="../assets/js/enhancement.js?v=1"></script>
+</body>
+</html>

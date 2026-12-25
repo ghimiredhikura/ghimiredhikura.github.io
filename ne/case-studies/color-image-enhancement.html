@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="तस्बिरका अँध्यारा भाग उज्यालो बनाउँदा कस्तो फरक पर्छ? सन् २०१०–२०११ को अनुसन्धानमा आधारित C++17 र OpenCV प्रणालीका चरण र तीन तस्बिरका नतिजा हेर्नुहोस्।">
+  <title>अँध्यारा भागमा लुकेका विवरण देखाउँदा | दीपक घिमिरे</title>
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=7">
+  <link rel="stylesheet" href="../../assets/css/redesign.css?v=97">
+  <link rel="stylesheet" href="../../assets/css/pages.css?v=1">
+  <link rel="stylesheet" href="../../assets/css/enhancement.css?v=1">
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/dg.svg">
+  <link rel="canonical" href="https://ghimiredeepak.com.np/ne/case-studies/color-image-enhancement.html">
+  <link rel="alternate" hreflang="en" href="https://ghimiredeepak.com.np/case-studies/color-image-enhancement.html">
+  <link rel="alternate" hreflang="ne" href="https://ghimiredeepak.com.np/ne/case-studies/color-image-enhancement.html">
+  <meta property="og:url" content="https://ghimiredeepak.com.np/ne/case-studies/color-image-enhancement.html">
+  <meta property="og:title" content="अँध्यारा भागमा लुकेका विवरण देखाउँदा | दीपक घिमिरे">
+  <meta property="og:description" content="तस्बिरका अँध्यारा भाग उज्यालो बनाउँदा कस्तो फरक पर्छ? सन् २०१०–२०११ को अनुसन्धानमा आधारित C++17 र OpenCV प्रणालीका चरण र तीन तस्बिरका नतिजा हेर्नुहोस्।">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://ghimiredeepak.com.np/assets/images/projects/enhancement/dome-output.webp">
+  <link rel="preload" href="../../assets/fonts/noto-sans-devanagari-variable.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">सीधै पढ्न जानुहोस्</a>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="दीपक घिमिरेको गृहपृष्ठ">
+      <span class="brand-mark"><img src="../../assets/images/deepak-portrait.jpg" alt="" width="43" height="43"></span>
+      <span>डा. दीपक घिमिरे</span>
+    </a>
+    <span class="language-switch" role="group" aria-label="भाषा"><a href="../../case-studies/color-image-enhancement.html" lang="en" hreflang="en" aria-label="English">EN</a><span aria-hidden="true">|</span><a href="color-image-enhancement.html" class="active-lang" lang="ne" hreflang="ne" aria-current="page">नेपाली</a></span>
+    <button class="nav-toggle" aria-label="मेनु खोल्नुहोस्" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="मुख्य मेनु">
+      <a href="../index.html">गृहपृष्ठ</a>
+      <a class="active" aria-current="location" href="../projects.html">परियोजना</a>
+      <a href="../publications.html">प्रकाशन</a>
+      <a href="../writing.html">लेख</a>
+      <a href="../gallery.html">फोटो</a>
+      <a href="../contact.html">सम्पर्क</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="enhance-study" tabindex="-1">
+    <div class="study-nav">
+      <a href="../projects.html#local-contrast">← सबै परियोजना</a>
+      <a class="source" href="https://github.com/ghimiredhikura/color-image-enhancement">GitHub मा कोड <span aria-hidden="true">↗</span></a>
+    </div>
+    <p class="study-kicker">२०१०–२०११ &nbsp; / &nbsp; रङ्गीन तस्बिर सुधार &nbsp; / &nbsp; C++17 · OpenCV</p>
+    <h1>अँध्यारा भागमा लुकेका विवरण देखाउँदा</h1>
+    <p class="study-lead">छाया कति उज्यालो बनाउँदा तस्बिरमा दानादार धब्बा देखिन थाल्छन्? जोनह्वान लीसँग गरेको अनुसन्धानलाई आधार बनाएर मैले C++ मा यस्तो प्रणाली बनाएँ जसले अँध्यारा भाग उज्यालो बनाउँछ र एकनासका भागमा कन्ट्रास्ट धेरै बढ्न दिँदैन।</p>
+    <div class="workbench">
+      <section aria-label="तस्बिर तुलना">
+        <div class="scene-picker" role="group" aria-label="दृश्य छान्नुहोस्" hidden>
+          <button type="button" aria-pressed="true" data-key="dome" data-alt="रातमा बत्तीले झलमल्ल गुम्बज, आर्च र वरिपरिका भवन" data-note="बायाँपट्टिका झ्याल र गुम्बजमुनिको फोहरा हेर्नुहोस्। चहकिला बत्तीको उज्यालो उस्तै छ।"><img width="52" height="38" alt="" src="../../assets/images/projects/enhancement/dome-thumb.webp">रातको सहर</button>
+          <button type="button" aria-pressed="false" data-key="columns" data-alt="सेता खम्बा, छायामा परेको पिँढी र झाडी" data-note="सेता खम्बापछाडिको इँटाको भित्ता हेर्नुहोस्। अगाडिका झाडीमा पातहरू पनि छुट्टिन थाल्छन्।"><img width="52" height="38" alt="" src="../../assets/images/projects/enhancement/columns-thumb.webp">छायामा पिँढी</button>
+          <button type="button" aria-pressed="false" data-key="museum" data-alt="मधुरो उज्यालो भएको सङ्ग्रहालयमा हात्तीको अस्थिपञ्जर" data-note="अस्थिपञ्जरपछाडिका बार र सिसाका दराज तुलना गर्नुहोस्। कोठाको न्यानो रङ कायमै छ।"><img width="52" height="38" alt="" src="../../assets/images/projects/enhancement/museum-thumb.webp">सङ्ग्रहालय</button>
+        </div>
+        <figure class="scene">
+          <div class="compare">
+            <img id="processed" width="800" height="600" src="../../assets/images/projects/enhancement/dome-output.webp" alt="रातमा बत्तीले झलमल्ल गुम्बज, आर्च र वरिपरिका भवन" fetchpriority="high">
+            <img id="original" width="800" height="600" src="../../assets/images/projects/enhancement/dome-input.webp" alt="" fetchpriority="high">
+            <span class="before-tag">पहिले</span><span class="after-tag">पछि</span>
+            <span class="curtain" aria-hidden="true"><span>‹ ›</span></span>
+            <input type="range" min="0" max="100" value="42" aria-label="पहिले र पछिका तस्बिर तुलना गर्न रेखा सार्नुहोस्">
+          </div>
+          <figcaption>
+            <strong>तुलना गर्न रेखा सार्नुहोस्</strong>
+            <span aria-live="polite" id="observation">बायाँपट्टिका झ्याल र गुम्बजमुनिको फोहरा हेर्नुहोस्। चहकिला बत्तीको उज्यालो उस्तै छ।</span>
+          </figcaption>
+        </figure>
+        <noscript><a href="../../assets/images/projects/enhancement/dome-input.webp">सुरुको तस्बिर</a> · <a href="../../assets/images/projects/enhancement/dome-output.webp">सुधारिएको तस्बिर</a></noscript>
+      </section>
+      <section class="pipeline">
+        <h2>तस्बिर प्रशोधनका चरण</h2>
+        <ol>
+          <li>
+            <img src="../../assets/images/projects/enhancement/dome-value.webp" data-map="value" alt="" width="100" height="75">
+            <div><h3><span aria-hidden="true">०१</span> उज्यालो छुट्याउने</h3><p>हरेक पिक्सेलमा रातो, हरियो र नीलोमध्ये सबैभन्दा ठूलो मान लिँदा HSV को V च्यानल बन्छ।</p></div>
+          </li>
+          <li>
+            <img src="../../assets/images/projects/enhancement/dome-weight.webp" data-map="weight" alt="" width="100" height="75">
+            <div><h3><span aria-hidden="true">०२</span> उज्यालोको नक्सा बनाउने</h3><p>एकअर्कासँग खप्टिने साना क्षेत्रमा उज्यालो नापिन्छ। नक्सामा उज्याला देखिने भागमा बढी सुधार गर्न सकिन्छ।</p></div>
+          </li>
+          <li>
+            <img src="../../assets/images/projects/enhancement/dome-tone.webp" data-map="tone" alt="" width="100" height="75">
+            <div><h3><span aria-hidden="true">०३</span> छाया उज्यालो बनाउने</h3><p>गैररेखीय वक्रले अँध्यारा भागको चमक बढाउँछ। धेरै उज्याला पिक्सेलको मान उस्तै रहन्छ।</p></div>
+          </li>
+          <li>
+            <img src="../../assets/images/projects/enhancement/dome-result.webp" data-map="result" alt="" width="100" height="75">
+            <div><h3><span aria-hidden="true">०४</span> कन्ट्रास्ट र रङ मिलाउने</h3><p>दुई फरक आकारका क्षेत्रमा तुलना गरेर सूक्ष्म विवरण प्रस्ट पारिन्छ। तीनै रङलाई एउटै अनुपातमा बदल्दा मूल रङ जोगिन्छ।</p></div>
+          </li>
+        </ol>
+      </section>
+    </div>
+    <section class="study-results">
+      <div>
+        <h2>कति विवरण प्रस्ट भए?</h2>
+        <p>रातको तस्बिरमा बुट्टा वा बनावट भएका अँध्यारा भागको कन्ट्रास्ट ९.८८ बाट बढेर २०.११ पुग्यो। एकनासका अँध्यारा भागमा भने ०.८९ बाट १.३७ पुग्यो। दुवै अवस्थामा मैले सुधारअघि र पछि उही ५ × ५ पिक्सेलका क्षेत्रमा कन्ट्रास्ट नापेँ।</p>
+        <p>चार तस्बिरमा सेटिङ मिलाएपछि मैले थप छवटा तस्बिरमा परीक्षण गरेँ। हरेकलाई तीन तरिकाले अँध्यारो बनाएँ। एउटा परीक्षणमा असमान उज्यालो र अर्कोमा न्वाइज थपेँ। त्यसपछि सुधारिएका तस्बिरलाई मूल तस्बिरसँग तुलना गरेँ।</p>
+        <p>१८ मध्ये १७ परीक्षणमा परिमार्जित विधिको संरचनात्मक समानता बढी थियो। असमान उज्यालो भएको समुद्रकिनारको एउटा तस्बिरमा भने मूल विधिमा आधारित नतिजा अलि राम्रो आयो।</p>
+        <a href="https://github.com/ghimiredhikura/color-image-enhancement/blob/main/benchmarks/validation.csv">सबै १८ परीक्षण हेर्नुहोस् ↗</a>
+      </div>
+      <div>
+        <table>
+          <caption>१८ नियन्त्रित परीक्षणको औसत</caption>
+          <thead><tr><th scope="col">तस्बिर</th><th scope="col">PSNR (dB)</th><th scope="col">SSIM</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">अँध्यारो बनाइएको तस्बिर</th><td>१४.१६</td><td>०.७७२</td></tr>
+            <tr><th scope="row">मूल विधिमा आधारित तुलना</th><td>१६.१६</td><td>०.८४९</td></tr>
+            <tr><th scope="row">परिमार्जित C++ विधि</th><td>२०.१०</td><td>०.९२६</td></tr>
+          </tbody>
+        </table>
+        <p>धेरै अङ्क आउनु भनेको पिक्सेलको मान (PSNR) र संरचना (SSIM) मूल तस्बिरसँग बढी मिल्नु हो। यी नयाँ परीक्षणमा प्रकाशित विधिलाई पुनः कार्यान्वयन गरी तुलना गरिएको छ।</p>
+      </div>
+    </section>
+    <section class="study-links">
+      <div><h2>अनुसन्धान र कार्यान्वयन</h2>
+      <p>माथिका तीन उदाहरणमा हाम्रा शोधपत्रमा प्रयोग भएका तस्बिर लिइएका छन्। सुधारिएका तस्बिर र हरेक चरणका नक्सा C++ प्रोग्रामले तयार पारेको हो।</p></div>
+      <div><a href="../publications.html?q=nonlinear+transfer+color+enhancement">सम्बन्धित तीन शोधपत्र →</a>
+      <a href="https://github.com/ghimiredhikura/color-image-enhancement#quick-start">कोड चलाउने तरिका ↗</a>
+      <a href="../projects.html#local-contrast">← परियोजनामा फर्कनुहोस्</a></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>दीपक घिमिरे — कम्प्युटर दृष्टि, साना उपकरणमै चल्ने कृत्रिम बुद्धिमत्ता, रोबोट र स्वचालित प्रणाली</p>
+    <p class="copyright">© २०२६ दीपक घिमिरे। सर्वाधिकार सुरक्षित।</p>
+  </footer>
+  <script src="../../assets/js/main.js?v=20"></script>
+  <script src="../../assets/js/enhancement.js?v=1"></script>
+</body>
+</html>
