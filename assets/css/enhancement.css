@@ -50,7 +50,8 @@
 .pipeline h3 { font-size: 1.02rem; letter-spacing: -.012em; line-height: 1.35; }
 .pipeline h3 span { color: var(--river); margin-right: 4px; font-weight: 600; font-variant-numeric: tabular-nums; font-size: .88em; }
 .pipeline p { margin-top: 5px; font-size: .935rem; line-height: 1.5; }
-.study-results, .study-links { border-top: 1px solid #9dbbbf; padding-block: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px clamp(25px,4vw,60px); }
+.study-results, .study-links { border-top: 1px solid #9dbbbf; padding-top: 26px; }
+.study-results { padding-bottom: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px clamp(25px,4vw,60px); }
 .study-results p, .study-links p { margin-top: 10px; font-size: .96rem; }
 .study-results a, .study-links a { display: block; width: fit-content; padding-block: 8px; }
 .study-results table { width: 100%; border-collapse: collapse; font-size: .93rem; font-variant-numeric: tabular-nums; }
@@ -60,7 +61,11 @@
 .study-results tbody th { font-weight: 450; }
 .study-results tbody tr:last-child > * { background: #e3f1ef; font-weight: 650; color: #064f51; }
 .study-results table + p { font-size: .89rem; }
-.study-links { grid-template-columns: 1.68fr 1fr; padding-bottom: 0; }
+.study-links ul { list-style: none; margin: 14px 0 8px; padding: 0; }
+.study-links li { display: grid; grid-template-columns: 8rem 1fr; gap: 12px; align-items: baseline; border-bottom: 1px solid var(--line); }
+.study-links li > span { font-size: .86rem; font-weight: 600; color: var(--muted); }
+.study-links li a { line-height: 1.55; padding-block: 11px; }
+.study-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 :lang(ne) .enhance-study :is(h1,h2,h3) { line-height: 1.45; letter-spacing: 0; }
 :lang(ne) .enhance-study p { line-height: 1.7; }
 @media (max-width: 1000px) {
@@ -79,7 +84,8 @@
   .pipeline ol { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px 14px; }
   .pipeline p { font-size: .9rem; }
   .pipeline h3 { font-size: .97rem; }
-  .study-links { grid-template-columns: 1fr; gap: 8px; }
+  .study-links li { display: block; padding-top: 10px; }
+  .study-links li a { padding-top: 3px; }
   .study-results :is(th,td) { padding: 8px 4px; font-size: .84rem; }
   .study-results thead th { white-space: nowrap; }
   .scene-picker:not([hidden]) { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
