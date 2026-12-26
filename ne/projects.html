@@ -382,16 +382,16 @@
     </section>
 
     <section class="project-section" id="earlier-work" aria-labelledby="earlier-heading">
-      <h2 id="earlier-heading">पहिलेका प्रणाली र नमुना</h2>
+      <h2 id="earlier-heading">क्यामेरामा आधारित प्रणालीहरू, २०१०–२०१८</h2>
       <article class="history-entry" id="driver-assistance" aria-labelledby="driver-assistance-title">
-        <h3 id="driver-assistance-title"><span>२०१७</span>ठक्कर र लेन छोड्ने जोखिमको चेतावनी</h3>
+        <h3 id="driver-assistance-title"><span>२०१७–२०१८</span>ठक्कर र लेन छोड्ने जोखिमको चेतावनी</h3>
         <div class="project-demo">
           <video playsinline muted preload="none" width="848" height="464" poster="../assets/videos/projects/galaxy-s8.webp" aria-label="Galaxy S8+ मा सडकको लेन र अगाडिको गाडी देखाइएको छ। दूरी घट्दा गाडीको चौकोस रातो हुन्छ।"></video>
           <a href="../assets/videos/projects/galaxy-s8.mp4" aria-label="भिडियो चलाउनुहोस् · ०:१४ — Galaxy S8+ मा सडकको लेन र अगाडिको गाडी देखाइएको छ। दूरी घट्दा गाडीको चौकोस रातो हुन्छ।"><span aria-hidden="true">०:१४</span></a>
         </div>
         <div>
-          <p>मैले दिन र रातका लागि छुट्टाछुट्टै मोडेललाई तालिम दिएँ। अगाडिको गाडी पछ्याउने र चेतावनी दिने सफ्टवेयर ड्यासक्याम र एन्ड्रोइड फोनमा चल्ने बनाएँ। डेमोमा Galaxy S8+ मा चलेको प्रणाली देखिन्छ।</p>
-          <div class="evidence"><a href="https://www.youtube.com/watch?v=oHpZK1kOYsc" target="_blank" rel="noopener">YouTube मा हेर्नुहोस्<span aria-hidden="true">↗</span></a></div>
+          <p>सडकतिर फर्केको एउटै क्यामेराबाट प्रणालीले हार क्यास्केडको सहायताले अगाडिको गाडी चिन्छ र हफ रूपान्तरणबाट लेनका रेखा पत्ता लगाउँछ। पीसी संस्करणमा <strong>Visual Studio C++ र OpenCV</strong> प्रयोग हुन्छ। यी विधि ड्यासक्यामको चिपमा पनि चल्छन्। भिडियोमा Galaxy S8+ मै चलेको प्रणाली देखिन्छ।</p>
+          <div class="evidence"><a href="case-studies/driver-assistance.html">पीसीमा नतिजा हेर्नुहोस् <span aria-hidden="true">→</span></a><a href="https://www.youtube.com/watch?v=oHpZK1kOYsc" target="_blank" rel="noopener">YouTube मा हेर्नुहोस्<span aria-hidden="true">↗</span></a></div>
         </div>
       </article>
       <article class="history-entry" id="stereo-matching" aria-labelledby="stereo-matching-title">
@@ -426,7 +426,7 @@
           <a href="../assets/videos/projects/vpdt/crossing-replay.mp4?v=hd20" aria-label="VPDT को पूरा भिडियो चलाउनुहोस् · ०:२०"><span aria-hidden="true">०:२०</span></a>
         </div>
         <div>
-          <p>मैले जेब्राक्रसिङमा पैदलयात्री र गाडीको बाटो पछ्याउन C++ र OpenCV प्रयोग गरेर VPDT बनाएँ। यसले उनीहरूको चाललाई पैदलयात्रीको ट्राफिक बत्तीसँग दाँजेर सम्भावित जोखिमका घटना समीक्षाका लागि छुट्याउँछ।</p>
+          <p>VPDT ले जेब्राक्रसिङमा पैदलयात्री र गाडीको चाललाई पैदलयात्रीको बत्तीसँग दाँज्छ। <strong>Visual C++ मा MFC र OpenCV</strong> प्रयोग गर्ने यस अनुप्रयोगमा प्रयोगकर्ताले जेब्राक्रसिङ र रोकिने रेखा तोक्छन्। त्यसपछि भिडियो एक–एक फ्रेम गर्दै हेर्दा चलिरहेका वस्तुको मास्क र तिनको बाटो सँगसँगै देखिन्छन्।</p>
           <div class="evidence"><a href="case-studies/vpdt.html">परियोजना र नतिजा हेर्नुहोस् <span aria-hidden="true">→</span></a><a href="https://github.com/ghimiredhikura/vpdt" target="_blank" rel="noopener">कोड <span aria-hidden="true">↗</span></a><a href="https://doi.org/10.1117/12.2242877" target="_blank" rel="noopener">अध्ययन<span aria-hidden="true">↗</span></a></div>
         </div>
       </article>
@@ -436,7 +436,7 @@
             <img src="../assets/images/projects/eyes.webp" width="638" height="391" alt="क्यामेरा र सानो स्क्रिन जडित बोर्डमा दुवै आँखाको ट्र्याकिङ।" loading="lazy" decoding="async">
           </button>
         <div>
-          <p>चालकले टाउको घुमाउँदा एउटा मात्र आँखा देखिए पनि काम गर्न सकोस् भनेर मैले दुवै आँखा छुट्टाछुट्टै ट्र्याक गरेँ। सफ्टवेयरलाई सानो बोर्डमा परीक्षण गरेँ। आँखा कति बेर बन्द रह्यो भनेर नाप्दा सामान्य झिम्काइ र लामो समय आँखा चिम्लिएको अवस्था छुट्याउन सकियो।</p>
+          <p>सानो बोर्डमा चल्ने यो प्रणालीले चालकका दुवै आँखा छुट्टाछुट्टै पछ्याउँछ। चालकले टाउको घुमाउँदा एउटा मात्र आँखा देखिए पनि त्यो आँखा कति बेर बन्द रहन्छ भन्ने मापन जारी रहन्छ। यही अवधिबाट सामान्य झिम्काइ र लामो समय आँखा बन्द रहेको अवस्था छुट्याउन सकिन्छ।</p>
           <div class="evidence"><a href="https://arxiv.org/abs/2504.14807" target="_blank" rel="noopener">अध्ययन<span aria-hidden="true">↗</span></a></div>
         </div>
       </article>
@@ -457,7 +457,7 @@
           </div>
         </div>
         <div>
-          <p>गुम्बजको चमक नबिगारी वरिपरिका अँध्यारा भवन कसरी प्रस्ट देखाउन सकिन्छ? स्नातकोत्तर अध्ययनका क्रममा मैले <strong>डिप लर्निङबिना नै गणितीय सूत्रहरू</strong> प्रयोग गरेर यो विधि विकास गरेँ। गैररेखीय समीकरणले तस्बिरको हरेक भागमा कति उज्यालो थप्ने भन्ने निर्धारण गर्छ।</p>
+          <p>गुम्बजका बत्तीको चमक जोगाउँदै वरिपरिका अँध्यारा भवन कसरी प्रस्ट देखाउन सकिन्छ? मेरो स्नातकोत्तर अनुसन्धानको यो विधिले तस्बिरको प्रत्येक भागको उज्यालोअनुसार गैररेखीय वक्र तय गर्छ। <strong>C++ र OpenCV</strong> मा चल्ने कोडले छायामा विवरण देखाउँछ र एकनासका भागमा कन्ट्रास्ट सीमित राख्छ।</p>
           <div class="evidence"><a href="case-studies/color-image-enhancement.html">परियोजना र नतिजा हेर्नुहोस् <span aria-hidden="true">→</span></a><a href="https://github.com/ghimiredhikura/color-image-enhancement" target="_blank" rel="noopener">कोड <span aria-hidden="true">↗</span></a><a href="https://doi.org/10.1109/TCE.2011.5955233" target="_blank" rel="noopener">अध्ययन<span aria-hidden="true">↗</span></a></div>
         </div>
       </article>

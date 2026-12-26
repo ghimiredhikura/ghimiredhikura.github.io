@@ -381,16 +381,16 @@
     </section>
 
     <section class="project-section" id="earlier-work" aria-labelledby="earlier-heading">
-      <h2 id="earlier-heading">Earlier systems and prototypes</h2>
+      <h2 id="earlier-heading">Camera-based systems, 2010–2018</h2>
       <article class="history-entry" id="driver-assistance" aria-labelledby="driver-assistance-title">
-        <h3 id="driver-assistance-title"><span>2017</span>Collision and lane departure warnings</h3>
+        <h3 id="driver-assistance-title"><span>2017–2018</span>Collision and lane departure warnings</h3>
         <div class="project-demo">
           <video playsinline muted preload="none" width="848" height="464" poster="assets/videos/projects/galaxy-s8.webp" aria-label="Galaxy S8+ demo showing lane boundaries and the vehicle ahead. The box turns red as the gap closes."></video>
           <a href="assets/videos/projects/galaxy-s8.mp4" aria-label="Play video · 0:14 — Galaxy S8+ demo showing lane boundaries and the vehicle ahead. The box turns red as the gap closes."><span aria-hidden="true">0:14</span></a>
         </div>
         <div>
-          <p>I trained separate vehicle detectors for day and night, tracked the vehicle ahead and ported the warning software to dashcams and Android phones. The demo shows it running on a Galaxy S8+.</p>
-          <div class="evidence"><a href="https://www.youtube.com/watch?v=oHpZK1kOYsc" target="_blank" rel="noopener">Watch on YouTube<span aria-hidden="true">↗</span></a></div>
+          <p>A single road camera supplies the vehicle and lane measurements. Haar cascades locate the vehicle ahead, and the Hough transform finds the lane markings. The PC application uses <strong>Visual Studio C++ and OpenCV</strong>. The same approach fits the processing budget of a dashcam chip and runs on the Galaxy S8+ shown here.</p>
+          <div class="evidence"><a href="case-studies/driver-assistance.html">Explore the PC replay <span aria-hidden="true">→</span></a><a href="https://www.youtube.com/watch?v=oHpZK1kOYsc" target="_blank" rel="noopener">Watch on YouTube<span aria-hidden="true">↗</span></a></div>
         </div>
       </article>
       <article class="history-entry" id="stereo-matching" aria-labelledby="stereo-matching-title">
@@ -425,7 +425,7 @@
           <a href="assets/videos/projects/vpdt/crossing-replay.mp4?v=hd20" aria-label="Play the full VPDT replay · 0:20"><span aria-hidden="true">0:20</span></a>
         </div>
         <div>
-          <p>I built VPDT in C++ and OpenCV to follow pedestrians and vehicles through a crossing. It compares their paths with the pedestrian signal and flags potential conflicts for review.</p>
+          <p>VPDT tracks pedestrians and vehicles against the crossing signal. Its <strong>Visual C++ application uses MFC and OpenCV</strong>. An operator marks the crossing and stop lines, then steps through the footage with the motion mask and object tracks side by side.</p>
           <div class="evidence"><a href="case-studies/vpdt.html">Explore the project <span aria-hidden="true">→</span></a><a href="https://github.com/ghimiredhikura/vpdt" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a><a href="https://doi.org/10.1117/12.2242877" target="_blank" rel="noopener">Study<span aria-hidden="true">↗</span></a></div>
         </div>
       </article>
@@ -435,7 +435,7 @@
             <img src="assets/images/projects/eyes.webp" width="638" height="391" alt="An embedded board and camera tracking both eyes on a small display." loading="lazy" decoding="async">
           </button>
         <div>
-          <p>I tracked each eye separately so the system could work when a driver turned and only one eye was visible. I tested the software on an embedded board and timed eye closures to tell a blink from a longer closure.</p>
+          <p>Two independent eye trackers let the embedded system keep measuring eye closure when a driver turns and only one eye is visible. Closure duration distinguishes a blink from a sustained closure.</p>
           <div class="evidence"><a href="https://arxiv.org/abs/2504.14807" target="_blank" rel="noopener">Study<span aria-hidden="true">↗</span></a></div>
         </div>
       </article>
@@ -456,7 +456,7 @@
           </div>
         </div>
         <div>
-          <p>How can we reveal the buildings around the dome without washing out its lights? During my master’s studies, I developed a method based on <strong>classical image processing without deep learning</strong>. A nonlinear equation uses local brightness to determine how much to lift each shadow.</p>
+          <p>How can the buildings around the dome emerge from shadow while its lights retain detail? This method from my master’s research uses local brightness to set a nonlinear tone curve. The <strong>C++ and OpenCV implementation</strong> lifts shadows and controls contrast in smooth areas.</p>
           <div class="evidence"><a href="case-studies/color-image-enhancement.html">Explore the project <span aria-hidden="true">→</span></a><a href="https://github.com/ghimiredhikura/color-image-enhancement" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a><a href="https://doi.org/10.1109/TCE.2011.5955233" target="_blank" rel="noopener">Study<span aria-hidden="true">↗</span></a></div>
         </div>
       </article>

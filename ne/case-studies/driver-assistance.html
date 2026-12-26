@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="मूल राजमार्ग भिडियोमा पीसीको परिणाम हेर्नुहोस्। अगाडिको दूरी, लेन र रोकिएको गाडी फेरि चल्दाको सङ्केत छुट्टाछुट्टै देखिन्छन्।">
+  <title>ठक्कर र लेन छोड्ने जोखिमको चेतावनी | दीपक घिमिरे</title>
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=7">
+  <link rel="stylesheet" href="../../assets/css/redesign.css?v=97">
+  <link rel="stylesheet" href="../../assets/css/pages.css?v=1">
+  <link rel="stylesheet" href="../../assets/css/enhancement.css?v=3">
+  <link rel="stylesheet" href="../../assets/css/vpdt.css?v=4">
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/dg.svg">
+  <link rel="canonical" href="https://ghimiredeepak.com.np/ne/case-studies/driver-assistance.html">
+  <link rel="alternate" hreflang="en" href="https://ghimiredeepak.com.np/case-studies/driver-assistance.html">
+  <link rel="alternate" hreflang="ne" href="https://ghimiredeepak.com.np/ne/case-studies/driver-assistance.html">
+  <meta property="og:url" content="https://ghimiredeepak.com.np/ne/case-studies/driver-assistance.html">
+  <meta property="og:title" content="ठक्कर र लेन छोड्ने जोखिमको चेतावनी | दीपक घिमिरे">
+  <meta property="og:description" content="मूल राजमार्ग भिडियोमा पीसीको परिणाम हेर्नुहोस्। अगाडिको दूरी, लेन र रोकिएको गाडी फेरि चल्दाको सङ्केत छुट्टाछुट्टै देखिन्छन्।">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://ghimiredeepak.com.np/assets/videos/projects/driver-assistance/highway.webp">
+  <link rel="preload" href="../../assets/fonts/noto-sans-devanagari-variable.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">सीधै पढ्न जानुहोस्</a>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="दीपक घिमिरेको गृहपृष्ठ">
+      <span class="brand-mark"><img src="../../assets/images/deepak-portrait.jpg" alt="" width="43" height="43"></span>
+      <span>डा. दीपक घिमिरे</span>
+    </a>
+    <span class="language-switch" role="group" aria-label="भाषा"><a href="../../case-studies/driver-assistance.html" lang="en" hreflang="en" aria-label="English">EN</a><span aria-hidden="true">|</span><a href="driver-assistance.html" class="active-lang" lang="ne" hreflang="ne" aria-current="page">नेपाली</a></span>
+    <button class="nav-toggle" aria-label="मेनु खोल्नुहोस्" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="मुख्य मेनु">
+      <a href="../index.html">गृहपृष्ठ</a>
+      <a class="active" aria-current="location" href="../projects.html">परियोजना</a>
+      <a href="../publications.html">प्रकाशन</a>
+      <a href="../writing.html">लेख</a>
+      <a href="../gallery.html">फोटो</a>
+      <a href="../contact.html">सम्पर्क</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="enhance-study vpdt" tabindex="-1">
+    <div class="study-nav"><a href="../projects.html#driver-assistance">← सबै परियोजना</a></div>
+    <p class="study-kicker">२०१७–२०१८ &nbsp; / &nbsp; C++ · OpenCV</p>
+    <h1>ठक्कर र लेन छोड्ने जोखिमको चेतावनी</h1>
+    <p class="study-lead">यो प्रणालीले ड्यासक्यामको चिप वा एन्ड्रोइड फोनमै क्यामेराको भिडियो प्रशोधन गर्छ। यी उपकरणको सीमित प्रशोधन क्षमतामा पनि समयमै चेतावनी दिन यसले डीप लर्निङबिना काम गर्छ। अगाडिको गाडी चिन्न हार क्यास्केड र लेनका रेखा पत्ता लगाउन हफ रूपान्तरण प्रयोग गर्छ।</p>
+    <section class="workbench">
+      <figure>
+        <h2>पीसीमा राजमार्गको पूरा भिडियो</h2>
+        <video controls playsinline preload="none" width="1920" height="1200" poster="../../assets/videos/projects/driver-assistance/highway.webp" aria-label="ठक्कर र लेन छोड्ने जोखिमको चेतावनी" src="../../assets/videos/projects/driver-assistance/highway.mp4"></video>
+        <figcaption>निलो चौकोसभित्र प्रणालीले अगाडिको गाडी खोज्छ। लेनका दुवै किनारा पहिचान हुँदा बीचको भाग हरियो देखिन्छ। करिब ६ सेकेन्डमा बायाँतिर सरेको चेतावनी आउँदा बायाँ किनारा सुन्तला रङमा देखिन्छ।</figcaption>
+      </figure>
+      <div class="pipeline"><h2>भिडियोमा देखिने तीन सङ्केत</h2>
+        <h3>FCW · अगाडिको गाडीसँगको दूरी</h3><p>गाडीको चौडाइबाट दूरी अनुमान गरिन्छ। एउटै गाडी करिब ८ मिटरभन्दा नजिक लगातार देखिँदा चेतावनी आउँछ।</p>
+        <h3>LDW · लेनबाट बाहिरिन लागेको सङ्केत</h3><p>सडकका रेखाबाट लेनको बीच निर्धारण गरिन्छ। गाडी लगातार एक छेउतिर ढल्किँदा प्रणालीले दिशा देखाउँछ।</p>
+        <h3>FVCW · अगाडिको गाडी चल्न थाल्दाको सङ्केत</h3><p>आफ्नो गाडी रोकिएको र अगाडिको गाडी केहीबेर स्थिर रहेको अवस्थामा दूरी बढेपछि सङ्केत आउँछ।</p>
+      </div>
+    </section>
+    <section class="workbench">
+      <figure><h2>Galaxy S8+ मा प्रणाली सञ्चालन</h2>
+        <video controls playsinline preload="none" width="848" height="464" poster="../../assets/videos/projects/galaxy-s8.webp" aria-label="Galaxy S8+" src="../../assets/videos/projects/galaxy-s8.mp4"></video>
+        <figcaption>सन् २०१७ को मोबाइल प्रदर्शन।</figcaption>
+      </figure>
+      <figure><h2>अगाडिको गाडी चल्न थाल्दाको सङ्केत</h2>
+        <video controls playsinline preload="none" width="1920" height="1200" poster="../../assets/videos/projects/driver-assistance/start-check.webp" aria-label="अगाडिको गाडी चल्न थाल्दाको सङ्केत" src="../../assets/videos/projects/driver-assistance/start-check.mp4"></video>
+        <figcaption>यस नियन्त्रित परीक्षणमा सडकको एउटै फ्रेमबाट अगाडिको गाडी टाढिँदै गएको दृश्य बनाइन्छ। ३.७२ सेकेन्डमा प्रणालीले गाडी चल्न थालेको सङ्केत दिन्छ।</figcaption>
+      </figure>
+    </section>
+    <section><h2>परियोजनाको पृष्ठभूमि</h2>
+      <p>पीसी संस्करणले मूल C++ नमुनाको मोडेलबाट गाडी चिन्छ र त्यही नमुनाको सूत्रबाट दूरी अनुमान गर्छ। यसले OpenCV व्याख्यानको विधिअनुसार हफ रूपान्तरणबाट लेनका दायाँ र बायाँ रेखा छुट्याउँछ। अगाडिको गाडी चल्न थाल्दाको सङ्केतका लागि यो संस्करणले नयाँ कोड प्रयोग गर्छ। राजमार्गको भिडियोमा क्यामेराले अप्रिल २०१८ को मिति देखाउँछ।</p>
+      <p>रातमा अगाडिको गाडी पहिचान गर्ने विषयमा यसअघिको अध्ययन · <a href="https://www.dbpia.co.kr/Article/NODE07217410">Forward Vehicle Detection Method at Nighttime for ADAS System (2014)</a></p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>दीपक घिमिरे — कम्प्युटर दृष्टि, साना उपकरणमै चल्ने कृत्रिम बुद्धिमत्ता, रोबोट र स्वचालित प्रणाली</p>
+    <p class="copyright">© २०२६ दीपक घिमिरे। सर्वाधिकार सुरक्षित।</p>
+  </footer>
+  <script src="../../assets/js/main.js?v=20"></script>
+</body>
+</html>

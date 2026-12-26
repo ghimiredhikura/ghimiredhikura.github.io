@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Watch the PC replay on the original highway footage and the archived Galaxy S8+ demonstration.">
+  <title>Collision and lane departure warnings | Deepak Ghimire</title>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=7">
+  <link rel="stylesheet" href="../assets/css/redesign.css?v=97">
+  <link rel="stylesheet" href="../assets/css/pages.css?v=1">
+  <link rel="stylesheet" href="../assets/css/enhancement.css?v=3">
+  <link rel="stylesheet" href="../assets/css/vpdt.css?v=4">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/dg.svg">
+  <link rel="canonical" href="https://ghimiredeepak.com.np/case-studies/driver-assistance.html">
+  <link rel="alternate" hreflang="en" href="https://ghimiredeepak.com.np/case-studies/driver-assistance.html">
+  <link rel="alternate" hreflang="ne" href="https://ghimiredeepak.com.np/ne/case-studies/driver-assistance.html">
+  <meta property="og:url" content="https://ghimiredeepak.com.np/case-studies/driver-assistance.html">
+  <meta property="og:title" content="Collision and lane departure warnings | Deepak Ghimire">
+  <meta property="og:description" content="Watch the PC replay on the original highway footage and the archived Galaxy S8+ demonstration.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://ghimiredeepak.com.np/assets/videos/projects/driver-assistance/highway.webp">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Deepak Ghimire, Ph.D. home">
+      <span class="brand-mark"><img src="../assets/images/deepak-portrait.jpg" alt="" width="43" height="43"></span>
+      <span>Deepak Ghimire, Ph.D.</span>
+    </a>
+    <span class="language-switch" role="group" aria-label="Language"><a class="active-lang" href="driver-assistance.html" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a><span aria-hidden="true">|</span><a href="../ne/case-studies/driver-assistance.html" lang="ne" hreflang="ne">नेपाली</a></span>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main menu">
+      <a href="../index.html">Home</a>
+      <a class="active" aria-current="location" href="../projects.html">Projects</a>
+      <a href="../publications.html">Publications</a>
+      <a href="../writing.html">Writing</a>
+      <a href="../gallery.html">Gallery</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="enhance-study vpdt" tabindex="-1">
+    <div class="study-nav"><a href="../projects.html#driver-assistance">← All projects</a></div>
+    <p class="study-kicker">2017–2018 &nbsp; / &nbsp; C++ · OpenCV</p>
+    <h1>Collision and lane departure warnings</h1>
+    <p class="study-lead">The system processes each camera frame on the dashcam chip or Android phone. To keep up with the camera on hardware with limited processing power, it uses classical computer vision. Haar cascades detect the vehicle ahead, and the Hough transform locates lane markings. This pipeline runs without deep learning.</p>
+    <section class="workbench">
+      <figure>
+        <h2>Highway replay on PC</h2>
+        <video controls playsinline preload="none" width="1920" height="1200" poster="../assets/videos/projects/driver-assistance/highway.webp" aria-label="Collision and lane departure warnings" src="../assets/videos/projects/driver-assistance/highway.mp4"></video>
+        <figcaption>The blue frame marks the vehicle search region. Green shading follows the detected lane. Around 00:06, the left edge turns amber as the departure warning appears.</figcaption>
+      </figure>
+      <div class="pipeline"><h2>Reading the three indicators</h2>
+        <h3>FCW · Closing on a lead vehicle</h3><p>The recovered vehicle detector estimates range from the width of a vehicle in view. A persistent estimate below 8 m raises the proximity warning.</p>
+        <h3>LDW · Drifting toward a lane edge</h3><p>Road markings establish the lane center. A sustained offset toward either edge raises a directional warning. Missing boundaries suspend it.</p>
+        <h3>FVCW · A stopped lead vehicle moves off</h3><p>Motion at the roadside helps determine whether the camera car is stationary. Once a nearby lead vehicle has held steady, an increase in its range triggers the start alert.</p>
+      </div>
+    </section>
+    <section class="workbench">
+      <figure><h2>Galaxy S8+ Deployment</h2>
+        <video controls playsinline preload="none" width="848" height="464" poster="../assets/videos/projects/galaxy-s8.webp" aria-label="Galaxy S8+" src="../assets/videos/projects/galaxy-s8.mp4"></video>
+        <figcaption>Archived handset recording, 2017.</figcaption>
+      </figure>
+      <figure><h2>Front-Vehicle Departure Signal</h2>
+        <video controls playsinline preload="none" width="1920" height="1200" poster="../assets/videos/projects/driver-assistance/start-check.webp" aria-label="Front-Vehicle Departure Signal" src="../assets/videos/projects/driver-assistance/start-check.mp4"></video>
+        <figcaption>This controlled test uses one highway frame to simulate the lead car moving away. The departure signal appears at 3.72 seconds.</figcaption>
+      </figure>
+    </section>
+    <section><h2>Project history</h2>
+      <p>The PC restoration uses the vehicle classifier and distance calibration from the archived C++ teaching sample. The lane estimator follows the OpenCV lecture’s examples for finding left and right markings with the Hough transform. The replay includes a new implementation of the lead-vehicle departure signal. The highway sample carries an April 2018 camera timestamp.</p>
+      <p>Earlier related work on nighttime vehicle detection · <a href="https://www.dbpia.co.kr/Article/NODE07217410">Forward Vehicle Detection Method at Nighttime for ADAS System (2014)</a></p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Deepak Ghimire, Ph.D. - Computer Vision, Edge AI, Robotics, and Autonomous Systems</p>
+    <p class="copyright">&copy; 2026 Deepak Ghimire. All rights reserved.</p>
+  </footer>
+  <script src="../assets/js/main.js?v=20"></script>
+</body>
+</html>
