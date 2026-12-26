@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="मैले FPGA मा वास्तविक समयमै दूरी मापन गर्न LASPI विकास गरेँ। KITTI का तीन दृश्यमा परिष्कृत C++ विधिको नतिजा हेर्नुहोस्।">
+  <title>LASPI · FPGA मा वास्तविक समयमै दूरी मापन | दीपक घिमिरे</title>
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=7">
+  <link rel="stylesheet" href="../../assets/css/redesign.css?v=97">
+  <link rel="stylesheet" href="../../assets/css/pages.css?v=1">
+  <link rel="stylesheet" href="../../assets/css/enhancement.css?v=3">
+  <link rel="stylesheet" href="../../assets/css/laspi.css?v=3">
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/dg.svg">
+  <link rel="canonical" href="https://ghimiredeepak.com.np/ne/case-studies/laspi.html">
+  <link rel="alternate" hreflang="en" href="https://ghimiredeepak.com.np/case-studies/laspi.html">
+  <link rel="alternate" hreflang="ne" href="https://ghimiredeepak.com.np/ne/case-studies/laspi.html">
+  <meta property="og:url" content="https://ghimiredeepak.com.np/ne/case-studies/laspi.html">
+  <meta property="og:title" content="LASPI · FPGA मा वास्तविक समयमै दूरी मापन | दीपक घिमिरे">
+  <meta property="og:description" content="मैले FPGA मा वास्तविक समयमै दूरी मापन गर्न LASPI विकास गरेँ। KITTI का तीन दृश्यमा परिष्कृत C++ विधिको नतिजा हेर्नुहोस्।">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://ghimiredeepak.com.np/assets/images/projects/laspi/overview.webp">
+  <link rel="preload" href="../../assets/fonts/noto-sans-devanagari-variable.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">सीधै पढ्न जानुहोस्</a>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="दीपक घिमिरेको गृहपृष्ठ">
+      <span class="brand-mark"><img src="../../assets/images/deepak-portrait.jpg" alt="" width="43" height="43"></span>
+      <span>डा. दीपक घिमिरे</span>
+    </a>
+    <span class="language-switch" role="group" aria-label="भाषा"><a href="../../case-studies/laspi.html" lang="en" hreflang="en" aria-label="English">EN</a><span aria-hidden="true">|</span><a href="laspi.html" class="active-lang" lang="ne" hreflang="ne" aria-current="page">नेपाली</a></span>
+    <button class="nav-toggle" aria-label="मेनु खोल्नुहोस्" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="मुख्य मेनु">
+      <a href="../index.html">गृहपृष्ठ</a>
+      <a class="active" aria-current="location" href="../projects.html">परियोजना</a>
+      <a href="../publications.html">प्रकाशन</a>
+      <a href="../writing.html">लेख</a>
+      <a href="../gallery.html">फोटो</a>
+      <a href="../contact.html">सम्पर्क</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="enhance-study laspi" tabindex="-1">
+    <div class="study-nav"><a href="../projects.html#stereo-matching">← सबै परियोजना</a><a class="source" href="https://github.com/ghimiredhikura/LASPI" target="_blank" rel="noopener">GitHub ↗</a></div>
+    <p class="study-kicker">२०१७ &nbsp; / &nbsp; LASPI · C++17 · OpenCV</p>
+    <h1>FPGA मा वास्तविक समयमै दूरी मापन</h1>
+    <p class="study-lead">सन् २०१७ मा मैले सवारीसाधनका लागि दूरी मापन गर्ने LASPI विधि विकास गरेँ र Xilinx Virtex-7 FPGA मा कार्यान्वयन गरेँ। १४८.५ MHz मा चल्ने मेरो चार चरणको पाइपलाइनले <strong>प्रतिसेकेन्ड १२८० × ७२० पिक्सेलका ३० जोडी तस्बिर</strong> प्रशोधन गर्‍यो।</p>
+
+    <section class="laspi-demo">
+      <h2>परिष्कृत दूरीका नक्सा</h2>
+      <p>KITTI का दृश्यमा C++ र OpenCV बाट प्राप्त नतिजा हेर्न बीचको रेखा तान्नुहोस्।</p>
+    </section>
+    <section class="stereo-explorer" aria-label="KITTI का नतिजा">
+      <figure>
+        <div class="stereo-views" data-controls hidden role="group" aria-label="तुलना">
+          <button type="button" data-view="left depth" data-labels="बायाँ क्यामेरा|अनुमानित दूरी" data-scale-type="depth" aria-pressed="true">दूरी</button>
+          <button type="button" data-view="reference depth" data-labels="KITTI को वास्तविक मान|अनुमानित दूरी" data-scale-type="depth" aria-pressed="false">वास्तविक मान</button>
+          <button type="button" data-view="left right" data-labels="बायाँ क्यामेरा|दायाँ क्यामेरा" aria-pressed="false">क्यामेरा</button>
+          <button type="button" data-view="matches" data-labels="LASPI का आधार बिन्दु" data-scale-type="depth" aria-pressed="false">आधार बिन्दु</button>
+          <button type="button" data-view="residual" data-labels="खाली ठाउँ भरेपछिको निरपेक्ष त्रुटि" data-scale-type="error" aria-pressed="false">त्रुटि</button>
+        </div>
+        <div class="stereo-image">
+          <img src="../../assets/images/projects/laspi/21-left.webp" alt="बायाँ क्यामेराबाट पार्किङका गाडी" width="1226" height="370">
+          <img src="../../assets/images/projects/laspi/21-depth.webp" alt="मिटरमा अनुमानित दूरी" width="1226" height="370">
+          <span class="stereo-handle" aria-hidden="true"></span>
+          <input data-controls hidden type="range" min="0" max="100" value="30" aria-label="तुलना गर्ने रेखा">
+        </div>
+        <div class="stereo-labels"><span>बायाँ क्यामेरा</span><span>अनुमानित दूरी</span></div>
+        <div class="stereo-scale" data-scale="depth">≤ 4 m <i></i> ≥ 60 m <small>लघुगणकीय मापन। गाढा खाली भागमा मान उपलब्ध छैन।</small></div>
+        <div class="stereo-scale" data-scale="error" hidden>0 <i></i> 10+ px <small>रातो रङले ठूलो त्रुटि देखाउँछ। गाढा खाली भागमा वास्तविक मान छैन।</small></div>
+        <p role="status" data-error="तस्बिर खुलेन। फेरि प्रयास गर्नुहोस्।"></p>
+        <figcaption aria-live="polite">
+          <div data-result="21">
+            <div class="stereo-stats">
+              <span><strong>11,578</strong> आधार बिन्दु</span>
+              <span><strong>99.93%</strong> समेटिएको भाग</span>
+              <span><strong>1.07 px</strong> औसत त्रुटि</span>
+              <span><strong>5.93%</strong> ३ पिक्सेलभन्दा बढी त्रुटि</span>
+            </div>
+            <p>नजिकको गाडी पहेँलो देखिन्छ। सडक टाढिँदै जाँदा रङ नीलो हुँदै जान्छ।</p>
+          </div>
+          <div data-result="25" hidden>
+            <div class="stereo-stats">
+              <span><strong>10,029</strong> आधार बिन्दु</span>
+              <span><strong>99.42%</strong> समेटिएको भाग</span>
+              <span><strong>0.68 px</strong> औसत त्रुटि</span>
+              <span><strong>4.30%</strong> ३ पिक्सेलभन्दा बढी त्रुटि</span>
+            </div>
+            <p>सडकको मोडसँगै दूरीअनुसार रङ बिस्तारै फेरिन्छ।</p>
+          </div>
+          <div data-result="71" hidden>
+            <div class="stereo-stats">
+              <span><strong>3,000</strong> आधार बिन्दु</span>
+              <span><strong>96.66%</strong> समेटिएको भाग</span>
+              <span><strong>7.21 px</strong> औसत त्रुटि</span>
+              <span><strong>30.84%</strong> ३ पिक्सेलभन्दा बढी त्रुटि</span>
+            </div>
+            <p>गाढा छायामा ३,००० बिन्दु मात्र भरपर्दो रूपमा मिल्छन्। सडकछेउको छायामा सबैभन्दा ठूलो त्रुटि देखिन्छ।</p>
+          </div>
+        </figcaption>
+      </figure>
+      <div class="stereo-scenes" data-controls hidden role="group" aria-label="KITTI का दृश्य">
+        <button type="button" title="KITTI 000021" data-scene="21" aria-pressed="true"><img src="../../assets/images/projects/laspi/21-thumb.webp" alt="">पार्किङका गाडी</button>
+        <button type="button" title="KITTI 000025" data-scene="25" aria-pressed="false"><img src="../../assets/images/projects/laspi/25-thumb.webp" alt="">सडकको मोड</button>
+        <button type="button" title="KITTI 000071" data-scene="71" aria-pressed="false"><img src="../../assets/images/projects/laspi/71-thumb.webp" alt="">रुखको छाया</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>प्रतिसेकेन्ड ३० फ्रेमको लक्ष्य कसरी पूरा गरेँ?</h2>
+      <div class="method">
+        <div>
+          <h3>समानान्तर मिलान</h3>
+          <p>हरेक चार पिक्सेलमा तस्बिरको तीव्रतामा आएको परिवर्तन तुलना गरेँ। FPGA ले दुवै दिशामा एकैसाथ जाँचेर भरपर्दा बिन्दु छान्यो।</p>
+        </div>
+        <div>
+          <h3>सीमित मेमोरीको उपयोग</h3>
+          <p>मैले हरेक पिक्सेल वरिपरिका चार निश्चित क्षेत्रमा एकैसाथ आधार बिन्दु खोज्ने व्यवस्था गरेँ। यसरी अन्तर अनुमान गर्न ६,४०० बाइटको बफर पर्याप्त भयो।</p>
+        </div>
+        <div>
+          <h3>सडकमा परीक्षण</h3>
+          <p>३० सेन्टिमिटरको फरकमा राखिएका दुई क्यामेराबाट गाडीको दूरी १०० मिटरसम्म र पैदलयात्रीको दूरी ६० मिटरसम्म १०% त्रुटिको सीमाभित्र मापन गरेँ।</p>
+        </div>
+      </div>
+    </section>
+    <section class="study-results">
+      <div>
+        <h2>परिष्कृत C++ विधि</h2>
+        <p>मैले LASPI का आधार बिन्दुबाट OpenCV StereoSGBM को खोजी दायरा तय गरेको छु। मिलान छुटेका वा दुई अनुमानमा ठूलो फरक भएका ठाउँमा LASPI को मान प्रयोग हुन्छ। किनारा जोगाउँदै नक्सा सुधारेर KITTI को क्यालिब्रेसनबाट दूरी मिटरमा निकालिन्छ।</p>
+      </div>
+      <div>
+        <h2>KITTI Stereo 2012 का १९४ जोडी</h2>
+        <table>
+          <thead><tr><th scope="col">समेटिएको भाग</th><th scope="col">औसत त्रुटि</th><th scope="col">&gt; 3 px</th><th scope="col">जोडी/सेकेन्ड</th></tr></thead>
+          <tbody><tr><td>99.41%</td><td>1.50 px</td><td>8.67%</td><td>14.93</td></tr></tbody>
+        </table>
+        <p>Core i9-11900K, चार थ्रेड। खाली ठाउँ भर्नुअघि समेटिएको भाग र KITTI विधिले भरेपछि पिक्सेलको अन्तरमा त्रुटि मापन गरिएको छ। पहिलो ७५ जोडीबाट विधि परिमार्जन गरिएको हो।</p>
+      </div>
+    </section>
+
+    <section class="study-links">
+      <h2>शोधपत्र र कोड</h2>
+      <p><a href="https://github.com/ghimiredhikura/LASPI" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://github.com/ghimiredhikura/LASPI/blob/main/results/benchmark.md">परीक्षणका तथ्याङ्क ↗</a></p>
+      <p><a href="https://doi.org/10.5626/JOK.2017.44.9.932" lang="en">LASPI: Hardware friendly LArge-scale stereo matching using Support Point Interpolation&nbsp;↗</a><br>
+        Sanghyun Park, Deepak Ghimire, Jung-guk Kim and Youngki Han · Journal of KIISE 44(9), 932–945, 2017</p>
+      <p>तस्बिर र वास्तविक मान · Geiger et al. · <a href="https://www.cvlibs.net/datasets/kitti/eval_stereo_flow.php?benchmark=stereo">KITTI Stereo 2012 ↗</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0 ↗</a></p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>दीपक घिमिरे — कम्प्युटर दृष्टि, साना उपकरणमै चल्ने कृत्रिम बुद्धिमत्ता, रोबोट र स्वचालित प्रणाली</p>
+    <p class="copyright">© २०२६ दीपक घिमिरे। सर्वाधिकार सुरक्षित।</p>
+  </footer>
+  <script src="../../assets/js/main.js?v=20"></script>
+  <script src="../../assets/js/laspi.js?v=2"></script>
+</body>
+</html>

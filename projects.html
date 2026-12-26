@@ -394,28 +394,28 @@
         </div>
       </article>
       <article class="history-entry" id="stereo-matching" aria-labelledby="stereo-matching-title">
-        <h3 id="stereo-matching-title"><span>2017</span>Stereo matching for embedded hardware</h3>
+        <h3 id="stereo-matching-title"><span>2017</span>Real-time stereo depth on an FPGA</h3>
         <div class="case-views">
           <div class="view-frames" aria-live="polite" aria-atomic="true">
-            <div class="view-panel"><button type="button" class="project-photo" data-full-image="assets/images/projects/stereo-left.webp" data-image-title="Left camera view of a highway in the KITTI 2012 stereo benchmark." aria-label="Enlarge — Left camera view of a highway in the KITTI 2012 stereo benchmark.">
-            <img src="assets/images/projects/stereo-left.webp" srcset="assets/images/projects/stereo-left-small.webp 480w, assets/images/projects/stereo-left.webp 1241w" sizes="(max-width: 455px) 92vw, (max-width: 620px) 420px, (max-width: 1010px) 180px, 245px" width="1241" height="376" alt="Left camera view of a highway in the KITTI 2012 stereo benchmark." loading="lazy" decoding="async">
+            <div class="view-panel"><button type="button" class="project-photo" data-full-image="assets/images/projects/laspi/21-left.webp" data-image-title="Left camera view of the street in KITTI 2012." aria-label="Enlarge — Left camera view of the street in KITTI 2012.">
+            <img src="assets/images/projects/laspi/21-left.webp" srcset="assets/images/projects/laspi/21-left-small.webp 480w, assets/images/projects/laspi/21-left.webp 1226w" sizes="(max-width: 455px) 92vw, (max-width: 620px) 420px, (max-width: 1010px) 180px, 245px" width="1226" height="370" alt="Left camera view of the street in KITTI 2012." loading="lazy" decoding="async">
           </button></div>
-            <div class="view-panel" hidden><button type="button" class="project-photo" data-full-image="assets/images/projects/stereo-right.webp" data-image-title="The same highway scene from the right camera." aria-label="Enlarge — The same highway scene from the right camera.">
-            <img src="assets/images/projects/stereo-right.webp" srcset="assets/images/projects/stereo-right-small.webp 480w, assets/images/projects/stereo-right.webp 1241w" sizes="(max-width: 455px) 92vw, (max-width: 620px) 420px, (max-width: 1010px) 180px, 245px" width="1241" height="376" alt="The same highway scene from the right camera." loading="lazy" decoding="async">
+            <div class="view-panel" hidden><button type="button" class="project-photo" data-full-image="assets/images/projects/laspi/21-right.webp" data-image-title="The same street from the right camera." aria-label="Enlarge — The same street from the right camera.">
+            <img src="assets/images/projects/laspi/21-right.webp" srcset="assets/images/projects/laspi/21-right-small.webp 480w, assets/images/projects/laspi/21-right.webp 1226w" sizes="(max-width: 455px) 92vw, (max-width: 620px) 420px, (max-width: 1010px) 180px, 245px" width="1226" height="370" alt="The same street from the right camera." loading="lazy" decoding="async">
           </button></div>
-            <div class="view-panel" hidden><button type="button" class="project-photo" data-full-image="assets/images/projects/stereo-match.webp" data-image-title="The disparity map shows the near car in lighter grey." aria-label="Enlarge — The disparity map shows the near car in lighter grey.">
-            <img src="assets/images/projects/stereo-match.webp" srcset="assets/images/projects/stereo-match-small.webp 480w, assets/images/projects/stereo-match.webp 1241w" sizes="(max-width: 455px) 92vw, (max-width: 620px) 420px, (max-width: 1010px) 180px, 245px" width="1241" height="376" alt="The disparity map shows the near car in lighter grey." loading="lazy" decoding="async">
+            <div class="view-panel" hidden><button type="button" class="project-photo" data-full-image="assets/images/projects/laspi/21-depth.webp" data-image-title="Enhanced depth map in metres. Yellow marks nearby surfaces and blue marks distant ones." aria-label="Enlarge — Enhanced depth map in metres. Yellow marks nearby surfaces and blue marks distant ones.">
+            <img src="assets/images/projects/laspi/21-depth.webp" srcset="assets/images/projects/laspi/21-depth-small.webp 480w, assets/images/projects/laspi/21-depth.webp 1226w" sizes="(max-width: 455px) 92vw, (max-width: 620px) 420px, (max-width: 1010px) 180px, 245px" width="1226" height="370" alt="Enhanced depth map in metres. Yellow marks nearby surfaces and blue marks distant ones." loading="lazy" decoding="async">
           </button></div>
           </div>
           <div class="view-switch" role="group" aria-label="Stereo matching" hidden>
             <button type="button" aria-pressed="true">Left</button>
             <button type="button" aria-pressed="false">Right</button>
-            <button type="button" aria-pressed="false">Disparity</button>
+            <button type="button" aria-pressed="false">Depth</button>
           </div>
         </div>
         <div>
-          <p>I worked on LASPI, a stereo algorithm that starts with a sparse set of reliable matches between two cameras. We interpolated between these points to estimate pixel shifts across the image, avoiding a costly triangulation step.</p>
-          <div class="evidence"><a href="https://doi.org/10.5626/JOK.2017.44.9.932" target="_blank" rel="noopener">Study<span aria-hidden="true">↗</span></a></div>
+          <p>I designed LASPI and implemented it on a Xilinx Virtex-7 FPGA to estimate distance in real time. Parallel matching and a fixed-size interpolation window enabled 30 HD stereo pairs per second. Explore my enhanced C++ and OpenCV implementation.</p>
+          <div class="evidence"><a href="case-studies/laspi.html">Explore LASPI<span aria-hidden="true">→</span></a><a href="https://github.com/ghimiredhikura/LASPI" target="_blank" rel="noopener">GitHub<span aria-hidden="true">↗</span></a><a href="https://doi.org/10.5626/JOK.2017.44.9.932" target="_blank" rel="noopener">Study<span aria-hidden="true">↗</span></a></div>
         </div>
       </article>
       <article class="history-entry" id="intersection" aria-labelledby="intersection-title">

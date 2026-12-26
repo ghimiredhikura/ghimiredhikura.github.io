@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="I designed LASPI for real-time stereo depth on an FPGA. Explore the enhanced C++ implementation on three KITTI scenes.">
+  <title>LASPI · Real-time stereo depth on an FPGA | Deepak Ghimire</title>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=7">
+  <link rel="stylesheet" href="../assets/css/redesign.css?v=97">
+  <link rel="stylesheet" href="../assets/css/pages.css?v=1">
+  <link rel="stylesheet" href="../assets/css/enhancement.css?v=3">
+  <link rel="stylesheet" href="../assets/css/laspi.css?v=3">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/dg.svg">
+  <link rel="canonical" href="https://ghimiredeepak.com.np/case-studies/laspi.html">
+  <link rel="alternate" hreflang="en" href="https://ghimiredeepak.com.np/case-studies/laspi.html">
+  <link rel="alternate" hreflang="ne" href="https://ghimiredeepak.com.np/ne/case-studies/laspi.html">
+  <meta property="og:url" content="https://ghimiredeepak.com.np/case-studies/laspi.html">
+  <meta property="og:title" content="LASPI · Real-time stereo depth on an FPGA | Deepak Ghimire">
+  <meta property="og:description" content="I designed LASPI for real-time stereo depth on an FPGA. Explore the enhanced C++ implementation on three KITTI scenes.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://ghimiredeepak.com.np/assets/images/projects/laspi/overview.webp">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Deepak Ghimire, Ph.D. home">
+      <span class="brand-mark"><img src="../assets/images/deepak-portrait.jpg" alt="" width="43" height="43"></span>
+      <span>Deepak Ghimire, Ph.D.</span>
+    </a>
+    <span class="language-switch" role="group" aria-label="Language"><a class="active-lang" href="laspi.html" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a><span aria-hidden="true">|</span><a href="../ne/case-studies/laspi.html" lang="ne" hreflang="ne">नेपाली</a></span>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main menu">
+      <a href="../index.html">Home</a>
+      <a class="active" aria-current="location" href="../projects.html">Projects</a>
+      <a href="../publications.html">Publications</a>
+      <a href="../writing.html">Writing</a>
+      <a href="../gallery.html">Gallery</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="enhance-study laspi" tabindex="-1">
+    <div class="study-nav"><a href="../projects.html#stereo-matching">← All projects</a><a class="source" href="https://github.com/ghimiredhikura/LASPI" target="_blank" rel="noopener">GitHub ↗</a></div>
+    <p class="study-kicker">2017 &nbsp; / &nbsp; LASPI · C++17 · OpenCV</p>
+    <h1>Real-time stereo depth on an FPGA</h1>
+    <p class="study-lead">In 2017, I designed LASPI and implemented it on a Xilinx Virtex-7 FPGA for vehicle distance estimation. My four-stage pipeline processed <strong>30 stereo pairs per second at 1280 × 720</strong> on a 148.5 MHz clock.</p>
+
+    <section class="laspi-demo">
+      <h2>Enhanced depth maps</h2>
+      <p>Drag the divider to explore the C++ and OpenCV results on KITTI.</p>
+    </section>
+    <section class="stereo-explorer" aria-label="KITTI stereo results">
+      <figure>
+        <div class="stereo-views" data-controls hidden role="group" aria-label="Comparison">
+          <button type="button" data-view="left depth" data-labels="Left camera|Enhanced depth" data-scale-type="depth" aria-pressed="true">Depth</button>
+          <button type="button" data-view="reference depth" data-labels="KITTI ground truth|Enhanced depth" data-scale-type="depth" aria-pressed="false">Ground truth</button>
+          <button type="button" data-view="left right" data-labels="Left camera|Right camera" aria-pressed="false">Cameras</button>
+          <button type="button" data-view="matches" data-labels="LASPI support points" data-scale-type="depth" aria-pressed="false">Support points</button>
+          <button type="button" data-view="residual" data-labels="Absolute disparity error after filling" data-scale-type="error" aria-pressed="false">Error map</button>
+        </div>
+        <div class="stereo-image">
+          <img src="../assets/images/projects/laspi/21-left.webp" alt="Parked cars from the left camera" width="1226" height="370">
+          <img src="../assets/images/projects/laspi/21-depth.webp" alt="Estimated depth in metres" width="1226" height="370">
+          <span class="stereo-handle" aria-hidden="true"></span>
+          <input data-controls hidden type="range" min="0" max="100" value="30" aria-label="Comparison divider">
+        </div>
+        <div class="stereo-labels"><span>Left camera</span><span>Enhanced depth</span></div>
+        <div class="stereo-scale" data-scale="depth">≤ 4 m <i></i> ≥ 60 m <small>Log scale. Dark gaps indicate missing values.</small></div>
+        <div class="stereo-scale" data-scale="error" hidden>0 <i></i> 10+ px <small>Red marks the largest errors. Dark gaps have no reference value.</small></div>
+        <p role="status" data-error="Image unavailable. Try again."></p>
+        <figcaption aria-live="polite">
+          <div data-result="21">
+            <div class="stereo-stats">
+              <span><strong>11,578</strong> support points</span>
+              <span><strong>99.93%</strong> coverage</span>
+              <span><strong>1.07 px</strong> mean disparity error</span>
+              <span><strong>5.93%</strong> over 3 px</span>
+            </div>
+            <p>Yellow marks the closest car. The road turns blue as it recedes.</p>
+          </div>
+          <div data-result="25" hidden>
+            <div class="stereo-stats">
+              <span><strong>10,029</strong> support points</span>
+              <span><strong>99.42%</strong> coverage</span>
+              <span><strong>0.68 px</strong> mean disparity error</span>
+              <span><strong>4.30%</strong> over 3 px</span>
+            </div>
+            <p>The colour gradient follows the road around the bend.</p>
+          </div>
+          <div data-result="71" hidden>
+            <div class="stereo-stats">
+              <span><strong>3,000</strong> support points</span>
+              <span><strong>96.66%</strong> coverage</span>
+              <span><strong>7.21 px</strong> mean disparity error</span>
+              <span><strong>30.84%</strong> over 3 px</span>
+            </div>
+            <p>Deep shadows leave only 3,000 reliable matches. The largest errors occur along the shaded roadside.</p>
+          </div>
+        </figcaption>
+      </figure>
+      <div class="stereo-scenes" data-controls hidden role="group" aria-label="KITTI scenes">
+        <button type="button" title="KITTI 000021" data-scene="21" aria-pressed="true"><img src="../assets/images/projects/laspi/21-thumb.webp" alt="">Parked cars</button>
+        <button type="button" title="KITTI 000025" data-scene="25" aria-pressed="false"><img src="../assets/images/projects/laspi/25-thumb.webp" alt="">Road curve</button>
+        <button type="button" title="KITTI 000071" data-scene="71" aria-pressed="false"><img src="../assets/images/projects/laspi/71-thumb.webp" alt="">Tree shadows</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>How I met the 30 fps target</h2>
+      <div class="method">
+        <div>
+          <h3>Match in parallel</h3>
+          <p>I compared image gradients every four pixels. The FPGA checked both directions in parallel to keep reliable matches.</p>
+        </div>
+        <div>
+          <h3>Limit memory use</h3>
+          <p>I limited the search to four fixed regions per pixel. This let me search all four in parallel with just 6,400 bytes of interpolation memory.</p>
+        </div>
+        <div>
+          <h3>Test on the road</h3>
+          <p>With cameras 30 cm apart, I measured vehicle distance up to 100 m and pedestrian distance up to 60 m within the 10% error limit.</p>
+        </div>
+      </div>
+    </section>
+    <section class="study-results">
+      <div>
+        <h2>Enhanced C++ implementation</h2>
+        <p>I use LASPI support points to guide the search in OpenCV StereoSGBM. LASPI fills gaps and resolves large disagreements. An edge-aware filter smooths the map before converting pixel shifts to metres using KITTI calibration.</p>
+      </div>
+      <div>
+        <h2>194 KITTI Stereo 2012 pairs</h2>
+        <table>
+          <thead><tr><th scope="col">Coverage</th><th scope="col">Mean error</th><th scope="col">&gt; 3 px</th><th scope="col">Pairs/s</th></tr></thead>
+          <tbody><tr><td>99.41%</td><td>1.50 px</td><td>8.67%</td><td>14.93</td></tr></tbody>
+        </table>
+        <p>Core i9-11900K, four threads. Coverage is measured before filling and disparity errors after KITTI background filling. The first 75 training pairs informed tuning.</p>
+      </div>
+    </section>
+
+    <section class="study-links">
+      <h2>Paper and code</h2>
+      <p><a href="https://github.com/ghimiredhikura/LASPI" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://github.com/ghimiredhikura/LASPI/blob/main/results/benchmark.md">Benchmark data ↗</a></p>
+      <p><a href="https://doi.org/10.5626/JOK.2017.44.9.932" lang="en">LASPI: Hardware friendly LArge-scale stereo matching using Support Point Interpolation&nbsp;↗</a><br>
+        Sanghyun Park, Deepak Ghimire, Jung-guk Kim and Youngki Han · Journal of KIISE 44(9), 932–945, 2017</p>
+      <p>Images and reference data · Geiger et al. · <a href="https://www.cvlibs.net/datasets/kitti/eval_stereo_flow.php?benchmark=stereo">KITTI Stereo 2012 ↗</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0 ↗</a></p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Deepak Ghimire, Ph.D. - Computer Vision, Edge AI, Robotics, and Autonomous Systems</p>
+    <p class="copyright">&copy; 2026 Deepak Ghimire. All rights reserved.</p>
+  </footer>
+  <script src="../assets/js/main.js?v=20"></script>
+  <script src="../assets/js/laspi.js?v=2"></script>
+</body>
+</html>

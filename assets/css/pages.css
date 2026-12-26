@@ -31,6 +31,13 @@ main, .pub-body, .pub-actions, .pub-details, .writing-entry-copy, .contact-intro
 .pub-summary-row > p:only-child { margin: 0; }
 .publication-search input { font-size: 1rem; }
 .publication-count, .other-pub-authors, .other-pub-meta { font-size: .93rem; }
+.other-pub-list .pub-with-code { display: flex; flex-direction: column; }
+.other-pub-list .pub-with-code > a:first-child { flex: 1; height: auto; border-bottom: 0; padding-bottom: 4px; }
+.other-pub-list .pub-with-code .pub-code {
+  flex-direction: row; align-items: center; gap: 7px; height: auto;
+  padding-block: 6px 10px; color: var(--river); font-weight: 650; font-size: .9rem;
+}
+.other-pub-list .pub-code:hover { text-decoration: underline; }
 .pub-visual .pub-meta, .pub-visual::after { font-size: .83rem; }
 
 
