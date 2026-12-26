@@ -66,9 +66,7 @@
   }
   picker.hidden = false;
   document.querySelector(".pipeline-hint").hidden = false;
-  const archive = document.querySelector(".study-results details");
-  const demo = archive.querySelector("video");
-  archive.addEventListener("toggle", () => { if (!archive.open) demo.pause(); });
+  const demo = document.querySelector(".desktop-view video");
   player.addEventListener("play", () => demo.pause());
   demo.addEventListener("play", () => player.pause());
 })();

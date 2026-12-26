@@ -2,7 +2,7 @@
 .vpdt .study-nav .source, .vpdt .pipeline li a { text-decoration: none; }
 .vpdt .study-nav .source:hover { background: var(--night); }
 .vpdt .workbench { grid-template-columns: 1.55fr 1fr; gap: clamp(22px, 3vw, 40px); }
-.vpdt video, .vpdt .desktop-view img {
+.vpdt video {
   width: 100%; height: auto; display: block; border-radius: 5px; background: #10252d;
 }
 .vpdt .scene-picker { scroll-margin-top: 88px; }
@@ -32,20 +32,23 @@
 .vpdt .pipeline a[aria-pressed=true] { background: #e4f3f0; box-shadow: inset 3px 0 var(--river); }
 .vpdt .pipeline strong span { margin-right: 4px; color: var(--river); font-size: .88em; }
 .vpdt .stage-detail { display: block; color: var(--muted); margin-top: 4px; font-weight: 400; font-size: .91rem; line-height: 1.45; }
-.vpdt .study-results { grid-template-columns: 1.15fr 1fr; }
-.vpdt .desktop-view { padding: 0; align-self: start; }
-.vpdt .desktop-view img { margin-bottom: 7px; }
-.vpdt .study-results summary { color: var(--river); padding: 12px 0; font-weight: 650; cursor: pointer; }
+.vpdt .study-results { grid-template-columns: 1fr 1.55fr; scroll-margin-top: 88px; }
+.vpdt .desktop-view { min-width: 0; align-self: start; }
+.vpdt .desktop-view figcaption {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  column-gap: 10px; font-size: .94rem;
+}
 .vpdt .tone-curve p { margin-bottom: 16px; }
 :lang(ne) .vpdt .stage-detail { line-height: 1.65; }
 @media (max-width: 1000px) {
+  .vpdt .study-results { grid-template-columns: 1fr; gap: 8px; }
   .vpdt .workbench { grid-template-columns: 1fr; }
   .vpdt .pipeline ol { gap: 10px; }
   .vpdt .pipeline li a { display: block; height: 100%; padding: 9px; }
   .vpdt .pipeline img { margin-bottom: 9px; }
 }
 @media (max-width: 760px) {
-  .vpdt .study-results { grid-template-columns: 1fr; gap: 8px; }
+  .vpdt .desktop-view figcaption, .vpdt .desktop-view a { font-size: .84rem; }
   .vpdt .pipeline ol { grid-template-columns: 1fr 1fr; }
   .vpdt .pipeline li a { font-size: .94rem; }
   .vpdt .stage-detail { font-size: .87rem; }

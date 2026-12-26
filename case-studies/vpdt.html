@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../assets/css/redesign.css?v=97">
   <link rel="stylesheet" href="../assets/css/pages.css?v=1">
   <link rel="stylesheet" href="../assets/css/enhancement.css?v=3">
-  <link rel="stylesheet" href="../assets/css/vpdt.css?v=1">
+  <link rel="stylesheet" href="../assets/css/vpdt.css?v=2">
   <link rel="icon" type="image/svg+xml" href="../assets/images/dg.svg">
   <link rel="canonical" href="https://ghimiredeepak.com.np/case-studies/vpdt.html">
   <link rel="alternate" hreflang="en" href="https://ghimiredeepak.com.np/case-studies/vpdt.html">
@@ -97,21 +97,18 @@
         </ol>
       </section>
     </div>
-    <section class="study-results">
+    <section class="study-results" id="replay">
       <div>
         <h2>When does VPDT flag a crossing?</h2>
         <p>In the desktop application I mark the crossing, the pedestrian signal and two virtual stop lines. After three consistent signal readings, VPDT can flag a pedestrian crossing on red or a vehicle crossing while the walk signal is green. An operator reviews the footage.</p>
-        <p>The clips above show tracking from the restored C++ application. Neither camera view includes a configured signal. The original demonstration below shows the signal and tracks together.</p>
-        <details>
-          <summary>Original signal demo</summary>
-          <video src="../assets/videos/projects/crosswalk.mp4" poster="../assets/videos/projects/crosswalk.webp" controls playsinline muted preload="none" width="774" height="410" aria-label="Original signal demo"></video>
-          <a href="https://www.youtube.com/watch?v=8ZBidKQGgJ0">Original video on YouTube ↗</a>
-        </details>
+        <p>Watch the dark car approach from the right as two pedestrians cross. The main view retains the original tracking boxes. VPDT recomputes the counts and the four panels below it, with warnings disabled during replay.</p>
+        <a href="https://www.youtube.com/watch?v=8ZBidKQGgJ0">Original video on YouTube ↗</a>
+        <a href="../assets/videos/projects/crosswalk.mp4">Camera view only · 16 s ↗</a>
       </div>
-      <a class="desktop-view" href="../assets/videos/projects/vpdt/interface.webp">
-        <img src="../assets/videos/projects/vpdt/interface.webp" loading="lazy" width="1374" height="851" alt="VPDT desktop application with region controls, tracked pedestrians, a car and four diagnostic panels">
-        Open full screenshot ↗
-      </a>
+      <figure class="desktop-view">
+        <video src="../assets/videos/projects/vpdt/crossing-replay.mp4" poster="../assets/videos/projects/vpdt/crossing-replay.webp" controls playsinline muted preload="none" width="1374" height="852" aria-label="VPDT desktop replay of the green walk signal, pedestrians and approaching traffic"></video>
+        <figcaption><strong>Full VPDT replay · 14 s</strong><a href="../assets/videos/projects/vpdt/crossing-replay.mp4">Open video ↗</a></figcaption>
+      </figure>
     </section>
     <details class="tone-curve">
       <summary>Testing the restored application</summary>
@@ -137,6 +134,6 @@
     <p class="copyright">&copy; 2026 Deepak Ghimire. All rights reserved.</p>
   </footer>
   <script src="../assets/js/main.js?v=20"></script>
-  <script src="../assets/js/vpdt.js?v=1"></script>
+  <script src="../assets/js/vpdt.js?v=2"></script>
 </body>
 </html>
