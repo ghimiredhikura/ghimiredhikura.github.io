@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="मैले FPGA मा वास्तविक समयमै दूरी मापन गर्न LASPI विकास गरेँ। KITTI का तीन दृश्यमा परिष्कृत C++ विधिको नतिजा हेर्नुहोस्।">
+  <meta name="description" content="LASPI ले Xilinx Virtex-7 FPGA मा वास्तविक समयमै सवारीसाधनको दूरी अनुमान गर्छ। KITTI का तीन दृश्यमा परिष्कृत C++ विधिबाट बनेका दूरीका नक्सा हेर्नुहोस्।">
   <title>LASPI · FPGA मा वास्तविक समयमै दूरी मापन | दीपक घिमिरे</title>
   <link rel="stylesheet" href="../../assets/css/styles.css?v=7">
   <link rel="stylesheet" href="../../assets/css/redesign.css?v=97">
@@ -16,7 +16,7 @@
   <link rel="alternate" hreflang="ne" href="https://ghimiredeepak.com.np/ne/case-studies/laspi.html">
   <meta property="og:url" content="https://ghimiredeepak.com.np/ne/case-studies/laspi.html">
   <meta property="og:title" content="LASPI · FPGA मा वास्तविक समयमै दूरी मापन | दीपक घिमिरे">
-  <meta property="og:description" content="मैले FPGA मा वास्तविक समयमै दूरी मापन गर्न LASPI विकास गरेँ। KITTI का तीन दृश्यमा परिष्कृत C++ विधिको नतिजा हेर्नुहोस्।">
+  <meta property="og:description" content="LASPI ले Xilinx Virtex-7 FPGA मा वास्तविक समयमै सवारीसाधनको दूरी अनुमान गर्छ। KITTI का तीन दृश्यमा परिष्कृत C++ विधिबाट बनेका दूरीका नक्सा हेर्नुहोस्।">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://ghimiredeepak.com.np/assets/images/projects/laspi/overview.webp">
   <link rel="preload" href="../../assets/fonts/noto-sans-devanagari-variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -44,7 +44,7 @@
     <div class="study-nav"><a href="../projects.html#stereo-matching">← सबै परियोजना</a><a class="source" href="https://github.com/ghimiredhikura/LASPI" target="_blank" rel="noopener">GitHub ↗</a></div>
     <p class="study-kicker">२०१७ &nbsp; / &nbsp; LASPI · C++17 · OpenCV</p>
     <h1>FPGA मा वास्तविक समयमै दूरी मापन</h1>
-    <p class="study-lead">सन् २०१७ मा मैले सवारीसाधनका लागि दूरी मापन गर्ने LASPI विधि विकास गरेँ र Xilinx Virtex-7 FPGA मा कार्यान्वयन गरेँ। १४८.५ MHz मा चल्ने मेरो चार चरणको पाइपलाइनले <strong>प्रतिसेकेन्ड १२८० × ७२० पिक्सेलका ३० जोडी तस्बिर</strong> प्रशोधन गर्‍यो।</p>
+    <p class="study-lead">LASPI ले दुई क्यामेराका तस्बिरबाट वास्तविक समयमै सवारीसाधनको दूरी अनुमान गर्छ। Xilinx Virtex-7 FPGA मा १४८.५ MHz को गतिमा चल्ने चार चरणको पाइपलाइनले <strong>प्रतिसेकेन्ड १२८० × ७२० पिक्सेलका ३० जोडी तस्बिर</strong> प्रशोधन गर्छ।</p>
 
     <section class="laspi-demo">
       <h2>परिष्कृत दूरीका नक्सा</h2>
@@ -115,26 +115,26 @@
     </section>
 
     <section>
-      <h2>प्रतिसेकेन्ड ३० फ्रेमको लक्ष्य कसरी पूरा गरेँ?</h2>
+      <h2>LASPI ले प्रतिसेकेन्ड ३० फ्रेम कसरी प्रशोधन गर्छ?</h2>
       <div class="method">
         <div>
           <h3>समानान्तर मिलान</h3>
-          <p>हरेक चार पिक्सेलमा तस्बिरको तीव्रतामा आएको परिवर्तन तुलना गरेँ। FPGA ले दुवै दिशामा एकैसाथ जाँचेर भरपर्दा बिन्दु छान्यो।</p>
+          <p>FPGA ले हरेक चार पिक्सेलमा तस्बिरको तीव्रतामा आएको परिवर्तन तुलना गर्छ। दुवै दिशामा एकैसाथ जाँचेर भरपर्दा बिन्दु छान्छ।</p>
         </div>
         <div>
           <h3>सीमित मेमोरीको उपयोग</h3>
-          <p>मैले हरेक पिक्सेल वरिपरिका चार निश्चित क्षेत्रमा एकैसाथ आधार बिन्दु खोज्ने व्यवस्था गरेँ। यसरी अन्तर अनुमान गर्न ६,४०० बाइटको बफर पर्याप्त भयो।</p>
+          <p>LASPI ले हरेक पिक्सेल वरिपरिका चार निश्चित क्षेत्रमा एकैसाथ आधार बिन्दु खोज्छ। यसरी पिक्सेलबीचको अन्तर अनुमान गर्न ६,४०० बाइटको बफर पर्याप्त हुन्छ।</p>
         </div>
         <div>
           <h3>सडकमा परीक्षण</h3>
-          <p>३० सेन्टिमिटरको फरकमा राखिएका दुई क्यामेराबाट गाडीको दूरी १०० मिटरसम्म र पैदलयात्रीको दूरी ६० मिटरसम्म १०% त्रुटिको सीमाभित्र मापन गरेँ।</p>
+          <p>दुई क्यामेराबीच ३० सेन्टिमिटरको दूरी राख्दा LASPI ले गाडीको दूरी १०० मिटरसम्म र पैदलयात्रीको दूरी ६० मिटरसम्म १०% त्रुटिको सीमाभित्र अनुमान गर्छ।</p>
         </div>
       </div>
     </section>
     <section class="study-results">
       <div>
         <h2>परिष्कृत C++ विधि</h2>
-        <p>मैले LASPI का आधार बिन्दुबाट OpenCV StereoSGBM को खोजी दायरा तय गरेको छु। मिलान छुटेका वा दुई अनुमानमा ठूलो फरक भएका ठाउँमा LASPI को मान प्रयोग हुन्छ। किनारा जोगाउँदै नक्सा सुधारेर KITTI को क्यालिब्रेसनबाट दूरी मिटरमा निकालिन्छ।</p>
+        <p>LASPI का आधार बिन्दुले OpenCV StereoSGBM को खोजी दायरा तय गर्छन्। मिलान छुटेका वा दुई अनुमानमा ठूलो फरक भएका ठाउँमा LASPI को मान प्रयोग हुन्छ। किनारा जोगाउँदै नक्सा सुधारेर KITTI को क्यालिब्रेसनबाट दूरी मिटरमा निकालिन्छ।</p>
       </div>
       <div>
         <h2>KITTI Stereo 2012 का १९४ जोडी</h2>
@@ -142,7 +142,7 @@
           <thead><tr><th scope="col">समेटिएको भाग</th><th scope="col">औसत त्रुटि</th><th scope="col">&gt; 3 px</th><th scope="col">जोडी/सेकेन्ड</th></tr></thead>
           <tbody><tr><td>99.41%</td><td>1.50 px</td><td>8.67%</td><td>14.93</td></tr></tbody>
         </table>
-        <p>Core i9-11900K, चार थ्रेड। खाली ठाउँ भर्नुअघि समेटिएको भाग र KITTI विधिले भरेपछि पिक्सेलको अन्तरमा त्रुटि मापन गरिएको छ। पहिलो ७५ जोडीबाट विधि परिमार्जन गरिएको हो।</p>
+        <p>Core i9-11900K, चार थ्रेड। खाली ठाउँ भर्नुअघि कति पिक्सेलमा अनुमान उपलब्ध छ भन्ने प्रतिशत देखाइएको छ। KITTI विधिले खाली ठाउँ भरेपछि पिक्सेलको अन्तरमा त्रुटि मापन हुन्छ। विधि परिमार्जन गर्न पहिलो ७५ जोडी प्रयोग हुन्छन्।</p>
       </div>
     </section>
 

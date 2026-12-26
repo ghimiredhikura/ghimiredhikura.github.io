@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="I designed LASPI for real-time stereo depth on an FPGA. Explore the enhanced C++ implementation on three KITTI scenes.">
+  <meta name="description" content="LASPI estimates vehicle distance in real time on a Xilinx Virtex-7 FPGA. Explore the enhanced C++ depth maps for three KITTI scenes.">
   <title>LASPI · Real-time stereo depth on an FPGA | Deepak Ghimire</title>
   <link rel="stylesheet" href="../assets/css/styles.css?v=7">
   <link rel="stylesheet" href="../assets/css/redesign.css?v=97">
@@ -16,7 +16,7 @@
   <link rel="alternate" hreflang="ne" href="https://ghimiredeepak.com.np/ne/case-studies/laspi.html">
   <meta property="og:url" content="https://ghimiredeepak.com.np/case-studies/laspi.html">
   <meta property="og:title" content="LASPI · Real-time stereo depth on an FPGA | Deepak Ghimire">
-  <meta property="og:description" content="I designed LASPI for real-time stereo depth on an FPGA. Explore the enhanced C++ implementation on three KITTI scenes.">
+  <meta property="og:description" content="LASPI estimates vehicle distance in real time on a Xilinx Virtex-7 FPGA. Explore the enhanced C++ depth maps for three KITTI scenes.">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://ghimiredeepak.com.np/assets/images/projects/laspi/overview.webp">
 </head>
@@ -43,7 +43,7 @@
     <div class="study-nav"><a href="../projects.html#stereo-matching">← All projects</a><a class="source" href="https://github.com/ghimiredhikura/LASPI" target="_blank" rel="noopener">GitHub ↗</a></div>
     <p class="study-kicker">2017 &nbsp; / &nbsp; LASPI · C++17 · OpenCV</p>
     <h1>Real-time stereo depth on an FPGA</h1>
-    <p class="study-lead">In 2017, I designed LASPI and implemented it on a Xilinx Virtex-7 FPGA for vehicle distance estimation. My four-stage pipeline processed <strong>30 stereo pairs per second at 1280 × 720</strong> on a 148.5 MHz clock.</p>
+    <p class="study-lead">LASPI estimates vehicle distance in real time from two camera views. Its four-stage pipeline on a Xilinx Virtex-7 FPGA runs at 148.5 MHz and processes <strong>30 stereo pairs per second at 1280 × 720</strong>.</p>
 
     <section class="laspi-demo">
       <h2>Enhanced depth maps</h2>
@@ -114,26 +114,26 @@
     </section>
 
     <section>
-      <h2>How I met the 30 fps target</h2>
+      <h2>How LASPI reaches 30 fps</h2>
       <div class="method">
         <div>
-          <h3>Match in parallel</h3>
-          <p>I compared image gradients every four pixels. The FPGA checked both directions in parallel to keep reliable matches.</p>
+          <h3>Parallel matching</h3>
+          <p>The FPGA compares image gradients every four pixels. It checks matches in both directions at once and keeps the reliable points.</p>
         </div>
         <div>
-          <h3>Limit memory use</h3>
-          <p>I limited the search to four fixed regions per pixel. This let me search all four in parallel with just 6,400 bytes of interpolation memory.</p>
+          <h3>Memory use</h3>
+          <p>LASPI searches four fixed regions around each pixel in parallel. The interpolation buffer needs just 6,400 bytes.</p>
         </div>
         <div>
-          <h3>Test on the road</h3>
-          <p>With cameras 30 cm apart, I measured vehicle distance up to 100 m and pedestrian distance up to 60 m within the 10% error limit.</p>
+          <h3>Road tests</h3>
+          <p>With cameras 30 cm apart, LASPI estimates distances within 10% of the measured value for vehicles up to 100 m away and pedestrians up to 60 m away.</p>
         </div>
       </div>
     </section>
     <section class="study-results">
       <div>
         <h2>Enhanced C++ implementation</h2>
-        <p>I use LASPI support points to guide the search in OpenCV StereoSGBM. LASPI fills gaps and resolves large disagreements. An edge-aware filter smooths the map before converting pixel shifts to metres using KITTI calibration.</p>
+        <p>LASPI support points guide the search in OpenCV StereoSGBM. LASPI fills gaps and resolves large disagreements. An edge-aware filter smooths the map before converting pixel shifts to metres using KITTI calibration.</p>
       </div>
       <div>
         <h2>194 KITTI Stereo 2012 pairs</h2>
@@ -141,7 +141,7 @@
           <thead><tr><th scope="col">Coverage</th><th scope="col">Mean error</th><th scope="col">&gt; 3 px</th><th scope="col">Pairs/s</th></tr></thead>
           <tbody><tr><td>99.41%</td><td>1.50 px</td><td>8.67%</td><td>14.93</td></tr></tbody>
         </table>
-        <p>Core i9-11900K, four threads. Coverage is measured before filling and disparity errors after KITTI background filling. The first 75 training pairs informed tuning.</p>
+        <p>Core i9-11900K, four threads. Coverage counts valid estimates before filling. Disparity errors use KITTI background filling. The first 75 training pairs serve as the tuning set.</p>
       </div>
     </section>
 
