@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../../assets/css/redesign.css?v=97">
   <link rel="stylesheet" href="../../assets/css/pages.css?v=1">
   <link rel="stylesheet" href="../../assets/css/enhancement.css?v=3">
-  <link rel="stylesheet" href="../../assets/css/laspi.css?v=3">
+  <link rel="stylesheet" href="../../assets/css/laspi.css?v=5">
   <link rel="icon" type="image/svg+xml" href="../../assets/images/dg.svg">
   <link rel="canonical" href="https://ghimiredeepak.com.np/ne/case-studies/laspi.html">
   <link rel="alternate" hreflang="en" href="https://ghimiredeepak.com.np/case-studies/laspi.html">
@@ -56,7 +56,7 @@
           <button type="button" data-view="left depth" data-labels="बायाँ क्यामेरा|अनुमानित दूरी" data-scale-type="depth" aria-pressed="true">दूरी</button>
           <button type="button" data-view="reference depth" data-labels="KITTI को वास्तविक मान|अनुमानित दूरी" data-scale-type="depth" aria-pressed="false">वास्तविक मान</button>
           <button type="button" data-view="left right" data-labels="बायाँ क्यामेरा|दायाँ क्यामेरा" aria-pressed="false">क्यामेरा</button>
-          <button type="button" data-view="matches" data-labels="LASPI का आधार बिन्दु" data-scale-type="depth" aria-pressed="false">आधार बिन्दु</button>
+          <button type="button" data-view="matches" data-labels="बायाँ तस्बिरका आधार बिन्दु" aria-pressed="false">आधार बिन्दु</button>
           <button type="button" data-view="residual" data-labels="खाली ठाउँ भरेपछिको निरपेक्ष त्रुटि" data-scale-type="error" aria-pressed="false">त्रुटि</button>
         </div>
         <div class="stereo-image">
@@ -68,6 +68,14 @@
         <div class="stereo-labels"><span>बायाँ क्यामेरा</span><span>अनुमानित दूरी</span></div>
         <div class="stereo-scale" data-scale="depth">≤ 4 m <i></i> ≥ 60 m <small>लघुगणकीय मापन। गाढा खाली भागमा मान उपलब्ध छैन।</small></div>
         <div class="stereo-scale" data-scale="error" hidden>0 <i></i> 10+ px <small>रातो रङले ठूलो त्रुटि देखाउँछ। गाढा खाली भागमा वास्तविक मान छैन।</small></div>
+        <div class="support-detail" hidden>
+          <p><span class="dot" aria-hidden="true"></span> हरेक फिरोजा रङको बिन्दु दुवै क्यामेराका तस्बिरमा भरपर्दो रूपमा मिलेको ठाउँ हो। LASPI ले यी आधार बिन्दुबाट बीचका ठाउँको दूरी अनुमान गर्छ।</p>
+          <div class="support-crops">
+            <div><span>बायाँ क्यामेरा</span><img width="768" height="528" alt="ठूलो पारिएको भागमा आधार बिन्दु र पहेँलो घेराको बिन्दु"></div>
+            <div><span>दायाँ क्यामेरा</span><img width="768" height="528" alt="उही बिन्दु टुक्रे रेखामा बायाँ सरेको छ"></div>
+          </div>
+          <p>पहेँलो बाकसभित्रको भाग ठूलो पारिएको छ। दुवै घेराले एउटै बिन्दु देखाउँछन्। दायाँ तस्बिरमा यो बिन्दु <strong></strong> बायाँ सरेको छ। यही अन्तरलाई डिस्प्यारिटी भनिन्छ।</p>
+        </div>
         <p role="status" data-error="तस्बिर खुलेन। फेरि प्रयास गर्नुहोस्।"></p>
         <figcaption aria-live="polite">
           <div data-result="21">
@@ -100,9 +108,9 @@
         </figcaption>
       </figure>
       <div class="stereo-scenes" data-controls hidden role="group" aria-label="KITTI का दृश्य">
-        <button type="button" title="KITTI 000021" data-scene="21" aria-pressed="true"><img src="../../assets/images/projects/laspi/21-thumb.webp" alt="">पार्किङका गाडी</button>
-        <button type="button" title="KITTI 000025" data-scene="25" aria-pressed="false"><img src="../../assets/images/projects/laspi/25-thumb.webp" alt="">सडकको मोड</button>
-        <button type="button" title="KITTI 000071" data-scene="71" aria-pressed="false"><img src="../../assets/images/projects/laspi/71-thumb.webp" alt="">रुखको छाया</button>
+        <button type="button" title="KITTI 000021" data-scene="21" data-shift="44" aria-pressed="true"><img src="../../assets/images/projects/laspi/21-thumb.webp" alt="">पार्किङका गाडी</button>
+        <button type="button" title="KITTI 000025" data-scene="25" data-shift="30" aria-pressed="false"><img src="../../assets/images/projects/laspi/25-thumb.webp" alt="">सडकको मोड</button>
+        <button type="button" title="KITTI 000071" data-scene="71" data-shift="25" aria-pressed="false"><img src="../../assets/images/projects/laspi/71-thumb.webp" alt="">रुखको छाया</button>
       </div>
     </section>
 
@@ -151,6 +159,6 @@
     <p class="copyright">© २०२६ दीपक घिमिरे। सर्वाधिकार सुरक्षित।</p>
   </footer>
   <script src="../../assets/js/main.js?v=20"></script>
-  <script src="../../assets/js/laspi.js?v=2"></script>
+  <script src="../../assets/js/laspi.js?v=3"></script>
 </body>
 </html>

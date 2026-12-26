@@ -7,6 +7,8 @@
   const frame = explorer.querySelector(".stereo-image");
   const labels = [...explorer.querySelectorAll(".stereo-labels span")];
   const status = explorer.querySelector("[role=status]");
+  const detail = explorer.querySelector(".support-detail");
+  const crops = [...detail.querySelectorAll("img")];
   const folder = new URL(".", images[0].src);
   let scene = scenes[0];
   let view = views[0];
@@ -19,7 +21,9 @@
   async function select(nextScene, nextView) {
     const id = ++request;
     const layers = nextView.dataset.view.split(" ");
-    const loaded = layers.map(layer => {
+    const showMatches = nextView.dataset.view === "matches";
+    const files = showMatches ? [...layers, "detail-left", "detail-right"] : layers;
+    const loaded = files.map(layer => {
       const image = new Image();
       image.src = new URL(nextScene.dataset.scene + "-" + layer + ".webp", folder);
       return image;
@@ -43,9 +47,9 @@
     }
     const names = view.dataset.labels.split("|");
     images.forEach((image, index) => {
-      image.hidden = !loaded[index];
+      image.hidden = index >= layers.length;
       labels[index].textContent = names[index] || "";
-      if (loaded[index]) {
+      if (!image.hidden) {
         image.src = loaded[index].src;
         image.alt = names[index] + " · " + scene.textContent.trim();
       }
@@ -53,6 +57,11 @@
     frame.style.aspectRatio = loaded[0].naturalWidth + "/" + loaded[0].naturalHeight;
     frame.classList.toggle("single", layers.length === 1);
     slider.disabled = layers.length === 1;
+    detail.hidden = !showMatches;
+    if (showMatches) {
+      crops.forEach((crop, index) => { crop.src = loaded[index + 1].src; });
+      detail.querySelector("strong").textContent = scene.dataset.shift + " px";
+    }
     explorer.querySelectorAll("[data-scale]").forEach(scale => {
       scale.hidden = scale.dataset.scale !== view.dataset.scaleType;
     });

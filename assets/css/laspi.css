@@ -90,6 +90,27 @@
   margin-top: 9px;
 }
 .stereo-labels { font-weight: 650; color: var(--night); }
+.support-detail { margin-top: 8px; font-size: .94rem; }
+.support-detail p { margin-bottom: 10px; }
+.support-detail strong { color: var(--night); white-space: nowrap; }
+.support-detail .dot {
+  display: inline-block;
+  width: .85em;
+  height: .85em;
+  border: 1px solid #153e47;
+  border-radius: 50%;
+  background: #50f6ec;
+  vertical-align: baseline;
+}
+.support-crops {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px;
+  max-width: 720px;
+  margin: 0 auto 8px;
+}
+.support-crops img { display: block; width: 100%; height: auto; border-radius: 5px; }
+.support-crops span { display: block; font-size: .88rem; font-weight: 650; margin-bottom: 4px; }
 .stereo-explorer figcaption p { margin-top: 5px; }
 .stereo-scale { justify-content: flex-start; font-variant-numeric: tabular-nums; }
 .stereo-scale i { height: 9px; width: clamp(80px, 18vw, 200px); border-radius: 2px; background: linear-gradient(90deg,#ffe484,#f79d49 18%,#dc5748 33%,#a93670 48%,#683697 64%,#344199 80%,#162f5e); }
