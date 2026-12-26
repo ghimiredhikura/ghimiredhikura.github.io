@@ -91,6 +91,12 @@
   .vpdt .pipeline li a { display: grid; }
 }
 .vpdt .paired-demos video { aspect-ratio: 16 / 9; object-fit: contain; }
+.vpdt #publications .workbench { margin-bottom: 0; }
+.vpdt #publications article { display: flex; flex-direction: column; gap: 10px; }
+.vpdt #publications h3 { line-height: 1.4; }
+.vpdt #publications h3 a { font-size: 1.08rem; }
+.vpdt #publications h3 + p { font-size: .9rem; }
+.vpdt #publications article p:last-child { margin-top: auto; }
 @media (min-width: 761px) {
   .vpdt .workbench.paired-demos { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0; }
   .vpdt .paired-demos > figure { display: grid; grid-row: span 3; grid-template-rows: subgrid; }

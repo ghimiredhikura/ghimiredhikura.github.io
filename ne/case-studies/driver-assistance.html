@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../../assets/css/redesign.css?v=97">
   <link rel="stylesheet" href="../../assets/css/pages.css?v=1">
   <link rel="stylesheet" href="../../assets/css/enhancement.css?v=3">
-  <link rel="stylesheet" href="../../assets/css/vpdt.css?v=5">
+  <link rel="stylesheet" href="../../assets/css/vpdt.css?v=6">
   <link rel="icon" type="image/svg+xml" href="../../assets/images/dg.svg">
   <link rel="canonical" href="https://ghimiredeepak.com.np/ne/case-studies/driver-assistance.html">
   <link rel="alternate" hreflang="en" href="https://ghimiredeepak.com.np/case-studies/driver-assistance.html">
@@ -67,13 +67,22 @@
         <figcaption>यस नियन्त्रित परीक्षणमा २.५० सेकेन्डमा अगाडिको गाडी टाढिन थाल्छ। ३.७२ सेकेन्डमा गाडीवरिपरि पहेँलो घेरा देखिन्छ र पर्दामा अगाडिको गाडी चल्न थालेको सन्देश आउँछ।</figcaption>
       </figure>
     </section>
-    <section><h2>प्राविधिक प्रतिवेदन</h2>
-      <p>दिनको उज्यालोमा खिचिएका चारवटा सडक भिडियोका २,९५८ फ्रेममा प्रणालीको परीक्षण गरिएको छ। रास्पबेरी पाई ३ मोडेल बी+ मा चलाइएको सुधारिएको संस्करणले चारवटा सडक भिडियोमा प्रति सेकेन्ड १४.० देखि २४.० फ्रेम प्रशोधन गर्छ। यसमा भिडियो डिकोड गर्ने र तीनै प्रकारका चेतावनी जाँच्ने समय समावेश छ। राजमार्गको भिडियोमा अगाडिको गाडी नजिकिएको चेतावनी सन्दर्भ संस्करणमा जस्तै चारै पटक देखिन्छ।</p>
-      <p><a href="../../assets/docs/monocular-driver-warnings.pdf">प्राविधिक प्रतिवेदन पढ्नुहोस् (पीडीएफ, अङ्ग्रेजी)</a> · <a href="https://github.com/ghimiredhikura/monocular-driver-warnings">GitHub</a></p>
-    </section>
-    <section><h2>परियोजनाको पृष्ठभूमि</h2>
-      <p>पीसी संस्करणले मूल C++ नमुनाको मोडेलबाट गाडी चिन्छ र त्यही नमुनाको सूत्रबाट दूरी अनुमान गर्छ। यसले OpenCV व्याख्यानको विधिअनुसार हफ रूपान्तरणबाट लेनका दायाँ र बायाँ रेखा छुट्याउँछ। अगाडिको गाडी चल्न थाल्दाको सङ्केतका लागि यो संस्करणले नयाँ कोड प्रयोग गर्छ। राजमार्गको भिडियोमा क्यामेराले अप्रिल २०१८ को मिति देखाउँछ।</p>
-      <p>रातमा अगाडिको गाडी पहिचान गर्ने विषयमा यसअघिको अध्ययन · <a href="https://www.dbpia.co.kr/Article/NODE07217410">Forward Vehicle Detection Method at Nighttime for ADAS System (2014)</a></p>
+    <section class="processing" id="publications">
+      <h2>सम्बन्धित शोधपत्रहरू</h2>
+      <div class="workbench paired-demos">
+        <article>
+          <h3><a href="../../assets/docs/monocular-driver-warnings.pdf">Monocular Driver Warnings on Embedded Hardware</a></h3>
+          <p>दीपक घिमिरे · arXiv · पेस गरिएको · DOI आउन बाँकी</p>
+          <p>एउटै क्यामेराबाट अगाडिको गाडी नजिकिँदा, आफ्नो गाडी लेनको छेउतिर जाँदा र रोकिएको अगाडिको गाडी चल्न थाल्दा चालकलाई सङ्केत दिइन्छ। दिनको उज्यालोमा खिचिएका चारवटा भिडियोमा रास्पबेरी पाई ३बी+ ले भिडियो डिकोड गर्न लाग्ने समयसहित प्रतिसेकेन्ड १४.० देखि २४.० फ्रेम प्रशोधन गर्छ। राजमार्गको भिडियोमा मूल संस्करणले चेतावनी दिएका चारै पटक सुधारिएको संस्करणले पनि चेतावनी दिन्छ।</p>
+          <p><a href="../../assets/docs/monocular-driver-warnings.pdf">पीडीएफ</a> · <a href="https://github.com/ghimiredhikura/monocular-driver-warnings">GitHub</a></p>
+        </article>
+        <article>
+          <h3><a href="https://www.dbpia.co.kr/Article/NODE07217410">Forward Vehicle Detection Method at Nighttime for ADAS System</a></h3>
+          <p>S. H. Jeong, D. Ghimire, S. H. Park, J. H. Choi र J. K. Shin · Korea Academy Industrial Cooperation Society, Fall Conference, २०१४</p>
+          <p>यो अध्ययनमा राति अगाडिको गाडी चिन्न त्यसका पछाडिका बत्तीहरू प्रयोग गरिन्छ। यहाँ देखाइएको दिउँसोको प्रणालीले गाडीको बनावट र लेनका रेखाका आधारमा अगाडिको गाडी छुट्याउँछ।</p>
+          <p><a href="https://www.dbpia.co.kr/Article/NODE07217410">प्रकाशकको पृष्ठ</a></p>
+        </article>
+      </div>
     </section>
   </main>
   <footer class="site-footer">

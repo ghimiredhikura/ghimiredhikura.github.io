@@ -397,6 +397,8 @@ const thumbnailSrc = (imagePath) => {
 
 const nepaliVenue = (venue) => nepaliDigits(venue)
   .replace("Accepted for publication", "प्रकाशनका लागि स्वीकृत")
+  .replace("Submitted", "पेस गरिएको")
+  .replace("DOI pending", "DOI आउन बाँकी")
   .replace("Published online", "अनलाइन प्रकाशित")
   .replace("Open Access", "निःशुल्क पढ्न मिल्छ")
   .replace(/\bJournal(?=\s*\/|$)/, "जर्नल")

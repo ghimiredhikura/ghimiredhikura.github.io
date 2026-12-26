@@ -1,6 +1,8 @@
 // Paper titles and expanded abstracts stay in their original publication language.
 // These short Nepali summaries are keyed by title so English list reordering is safe.
 window.PUBLICATION_TITLES_NE = {
+  "Monocular Driver Warnings on Embedded Hardware": "साना उपकरणमा एउटै क्यामेराबाट चालकलाई चेतावनी दिने प्रणाली",
+  "Forward Vehicle Detection Method at Nighttime for ADAS System": "राति अगाडिको गाडी पहिचान गर्ने विधि",
   "Mind the Evidence: LLM-Aligned Visual Token Compression for VLMs": "भाषा मोडेललाई चाहिने दृश्य जानकारी जोगाएर तस्बिर र भिडियोका टोकन घटाउने LAVIC विधि",
   "Detail–Context Adaptive Structured Pruning Under Spatial Dependence for Multitemporal Landslide Segmentation": "फरक समयका भूउपग्रह तस्बिरबाट पहिरोको क्षेत्र छुट्याउने मोडेललाई छरितो बनाउने DCAP विधि",
   "CDAI and DAS28-CRP agreement in rheumatoid arthritis: a tertiary-care cross-sectional study with exploratory machine learning": "रुमेटोइड बाथको सक्रियता मापनमा CDAI र DAS28-CRP बीचको मेल र मेसिन लर्निङको प्रारम्भिक अध्ययन",
@@ -44,6 +46,8 @@ window.PUBLICATION_TITLES_NE = {
 };
 
 window.PUBLICATION_SUMMARIES_NE = {
+  "Monocular Driver Warnings on Embedded Hardware": "एउटै क्यामेराबाट गाडीको दूरी, लेनबाट बाहिरिने सम्भावना र रोकिएको अगाडिको गाडी चल्न थालेको अवस्था पहिचान गरिन्छ। रास्पबेरी पाई ३बी+ ले चारवटा सडक भिडियो डिकोड र प्रशोधन गर्दा प्रतिसेकेन्ड १४.० देखि २४.० फ्रेम चलाउँछ।",
+  "Forward Vehicle Detection Method at Nighttime for ADAS System": "राति अगाडिको गाडी पहिचान गर्न यस अध्ययनमा त्यसका पछाडिका बत्तीहरू प्रयोग गरिन्छ।",
   "Mind the Evidence: LLM-Aligned Visual Token Compression for VLMs": "एउटै तस्बिरबारे फरक प्रश्न सोध्दा फरक कुरामा ध्यान दिनुपर्छ। हामीले बनाएको LAVIC ले प्रश्नको जवाफ दिन चाहिने जानकारी जोगाउँछ र बाँकीलाई छोटकरीमा समेट्छ। यसरी एआईले हेर्नुपर्ने जानकारीका साना एकाइ (टोकन) घट्छन्। तस्बिर र भिडियोमा जाँच्दा एआईलाई फेरि तालिम नदिई पनि अरू विधिसरह नतिजा आयो।",
   "Detail–Context Adaptive Structured Pruning Under Spatial Dependence for Multitemporal Landslide Segmentation": "पहिरो जानुअघि र पछिका स्याटेलाइटबाट खिचेका तस्बिर दाँजेर पहिरो गएको ठाउँ छुट्याउन सकिन्छ। DCAP विधिले यो काममा कम उपयोग हुने भागहरू एआई मोडेलबाट हटाउँछ। फरक ठाउँका तस्बिर लिएर जाँच्दा हामीले प्रयोग गरेको मोडेलमा कम्प्युटरले गर्नुपर्ने गणना करिब ७०% र प्यारामिटरको संख्या करिब ८९% घट्यो।",
   "CDAI and DAS28-CRP agreement in rheumatoid arthritis: a tertiary-care cross-sectional study with exploratory machine learning": "नेपालका १३९ जना बिरामीमा रुमेटोइड बाथ कति सक्रिय छ भनेर जाँच्ने दुई तरिका (CDAI र DAS28-CRP) दाँज्यौँ। ल्याब जाँच सजिलै गर्न नसकिने ठाउँमा यो तुलना उपयोगी हुन सक्छ। मेसिन लर्निङबाट पनि अनुमान लगाएर हेर्‍यौँ। यो सुरुवाती प्रयास भएकाले अरू बिरामीको तथ्यांकमा पनि जाँच्न बाँकी छ।",

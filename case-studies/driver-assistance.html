@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../assets/css/redesign.css?v=97">
   <link rel="stylesheet" href="../assets/css/pages.css?v=1">
   <link rel="stylesheet" href="../assets/css/enhancement.css?v=3">
-  <link rel="stylesheet" href="../assets/css/vpdt.css?v=5">
+  <link rel="stylesheet" href="../assets/css/vpdt.css?v=6">
   <link rel="icon" type="image/svg+xml" href="../assets/images/dg.svg">
   <link rel="canonical" href="https://ghimiredeepak.com.np/case-studies/driver-assistance.html">
   <link rel="alternate" hreflang="en" href="https://ghimiredeepak.com.np/case-studies/driver-assistance.html">
@@ -66,13 +66,22 @@
         <figcaption>In this controlled test, the lead car begins to recede at 2.50 seconds. At 3.72 seconds, an amber outline highlights the car and a banner reads “Lead vehicle moving off.”</figcaption>
       </figure>
     </section>
-    <section><h2>Technical report</h2>
-      <p>Four daylight road videos show how the system handles changes in lane markings and traffic. The optimized Raspberry Pi 3 Model B+ processes 14.0–24.0 frames/s across four road videos, including decoding and all three warning functions. On the highway clip, it reproduces all four reference proximity-warning intervals.</p>
-      <p><a href="../assets/docs/monocular-driver-warnings.pdf">Read the technical report (PDF, English)</a> · <a href="https://github.com/ghimiredhikura/monocular-driver-warnings">GitHub</a></p>
-    </section>
-    <section><h2>Project history</h2>
-      <p>The PC restoration uses the vehicle classifier and distance calibration from the archived C++ teaching sample. The lane estimator follows the OpenCV lecture’s examples for finding left and right markings with the Hough transform. The replay includes a new implementation of the lead-vehicle departure signal. The highway sample carries an April 2018 camera timestamp.</p>
-      <p>Earlier related work on nighttime vehicle detection · <a href="https://www.dbpia.co.kr/Article/NODE07217410">Forward Vehicle Detection Method at Nighttime for ADAS System (2014)</a></p>
+    <section class="processing" id="publications">
+      <h2>Related publications</h2>
+      <div class="workbench paired-demos">
+        <article>
+          <h3><a href="../assets/docs/monocular-driver-warnings.pdf">Monocular Driver Warnings on Embedded Hardware</a></h3>
+          <p>Deepak Ghimire · arXiv · Submitted · DOI pending</p>
+          <p>One camera detects a nearby vehicle, a drift towards a lane edge and the departure of a stopped vehicle ahead. Across four daylight road videos, the optimized Raspberry Pi 3B+ processes 14.0–24.0 frames per second, including decoding. It preserves all four proximity-warning intervals on the highway clip.</p>
+          <p><a href="../assets/docs/monocular-driver-warnings.pdf">PDF</a> · <a href="https://github.com/ghimiredhikura/monocular-driver-warnings">GitHub</a></p>
+        </article>
+        <article>
+          <h3><a href="https://www.dbpia.co.kr/Article/NODE07217410">Forward Vehicle Detection Method at Nighttime for ADAS System</a></h3>
+          <p>S. H. Jeong, D. Ghimire, S. H. Park, J. H. Choi and J. K. Shin · Korea Academy Industrial Cooperation Society, Fall Conference, 2014</p>
+          <p>The earlier study uses rear lights to detect vehicles at night. The daytime system shown here uses the vehicle’s appearance and the surrounding lane markings to select the vehicle ahead.</p>
+          <p><a href="https://www.dbpia.co.kr/Article/NODE07217410">Publisher record</a></p>
+        </article>
+      </div>
     </section>
   </main>
   <footer class="site-footer">

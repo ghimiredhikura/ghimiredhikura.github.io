@@ -39,6 +39,28 @@ window.PUBLICATIONS = [
     "detailsHtml": "<dl><div><dt>Venue</dt><dd>The Fifteenth International Conference on Learning Representations (ICLR 2027). Accepted for publication.</dd></div><div><dt>Authors</dt><dd class=\"author-list\">Dayoung Kil, <strong>Deepak Ghimire</strong>, Seong-heum Kim, Jaesik Park, Yu-Wing Tai</dd></div><div><dt>Method</dt><dd>LAVIC scores visual tokens by the differences that survive projection into the language model's representation, combines information using query-dependent groups, and varies the number of tokens processed across layers. The approach reduces inference costs while preserving much of the original model's performance at high compression levels.</dd></div></dl>"
   },
   {
+    "topic": "vision",
+    "type": "preprint",
+    "venue": "arXiv · cs.CV · Submitted 2026 · DOI pending",
+    "title": "Monocular Driver Warnings on Embedded Hardware",
+    "summary": "A single road camera supports proximity, lane departure and lead-vehicle departure warnings. The optimized Raspberry Pi 3B+ implementation processes 14.0–24.0 frames per second across four daylight videos, including decoding.",
+    "image": "",
+    "icon": "driver",
+    "links": [
+      {
+        "label": "PDF",
+        "url": "https://ghimiredeepak.com.np/assets/docs/monocular-driver-warnings.pdf",
+        "type": "pdf"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/ghimiredhikura/monocular-driver-warnings",
+        "type": "github"
+      }
+    ],
+    "detailsHtml": "<dl><div><dt>Authors</dt><dd>Deepak Ghimire</dd></div><div><dt>Publication</dt><dd>arXiv, Computer Vision and Pattern Recognition (cs.CV). Submitted under CC BY 4.0.</dd></div></dl>"
+  },
+  {
     "topic": "edge-ai",
     "type": "journal",
     "venue": "Mathematics, 2026 · MDPI Journal",
@@ -743,6 +765,23 @@ window.PUBLICATIONS = [
       }
     ],
     "detailsHtml": "<dl>\n  <div>\n    <dt>Venue</dt>\n    <dd>2015 Tenth International Conference on Digital Information Management (ICDIM), pp. 142-147. DOI: <a href=\"https://doi.org/10.1109/ICDIM.2015.7381857\" target=\"_blank\" rel=\"noopener\">10.1109/ICDIM.2015.7381857</a>.</dd>\n  </div>\n  <div>\n    <dt>Authors</dt>\n    <dd class=\"author-list\"><strong>Deepak Ghimire<sup>1</sup></strong>, Sunghwan Jeong<sup>1</sup>, Sunhong Yoon<sup>1</sup>, Juhwan Choi<sup>1</sup>, Joonwhoan Lee<sup>2</sup></dd>\n  </div>\n  <div>\n    <dt>Affiliations</dt>\n    <dd><ol class=\"affiliation-list\"><li>IT Application Research Center, Korea Electronics Technology Institute, Jeonju-si, Jeollabuk-do 561-844, Republic of Korea</li><li>Division of Computer Engineering, Chonbuk National University, Jeonju-si, Jeollabuk-do 561-756, Republic of Korea</li></ol></dd>\n  </div>\n  <div>\n    <dt>Abstract</dt>\n    <dd>The paper proposes a single-frame facial-expression recognition method that combines region-specific appearance descriptors with geometric facial features. Rather than extracting appearance features from a generic grid, the method divides the face into domain-specific local regions and extracts both appearance and shape cues from corresponding regions. The study compares these region-specific features with holistic grid-based representation and validates the approach on the CK+ and MUG facial-expression datasets using support vector machine classification.</dd>\n  </div>\n  <div>\n    <dt>Keywords</dt>\n    <dd>Facial expression recognition; region-specific appearance features; geometric features; support vector machines; CK+; MUG.</dd>\n  </div>\n</dl>"
+  },
+  {
+    "topic": "vision",
+    "type": "conference",
+    "venue": "Korea Academy Industrial Cooperation Society, Fall Conference 2014 · Conference",
+    "title": "Forward Vehicle Detection Method at Nighttime for ADAS System",
+    "summary": "The study uses rear lights to detect vehicles ahead at night. It examines the low-light detection problem for driver assistance.",
+    "image": "",
+    "icon": "driver",
+    "links": [
+      {
+        "label": "Paper",
+        "url": "https://www.dbpia.co.kr/Article/NODE07217410",
+        "type": "paper"
+      }
+    ],
+    "detailsHtml": "<dl><div><dt>Authors</dt><dd>S. H. Jeong, Deepak Ghimire, S. H. Park, J. H. Choi, J. K. Shin</dd></div><div><dt>Publication</dt><dd>Korea Academy Industrial Cooperation Society, Fall Conference, 2014, pp. 517–518.</dd></div></dl>"
   },
   {
     "topic": "vision",
