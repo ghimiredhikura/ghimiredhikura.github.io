@@ -376,6 +376,11 @@ window.PUBLICATIONS = [
         "label": "arXiv",
         "url": "https://arxiv.org/abs/2504.18112",
         "type": "arxiv"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/ghimiredhikura/RT-RoadBEV",
+        "type": "github"
       }
     ],
     "detailsHtml": "<dl>\n                <div>\n                  <dt>Venue</dt>\n                  <dd>2025 Intelligent Information and Control Conference (IICC 2025), Jeonju, Korea.</dd>\n                </div>\n                <div>\n                  <dt>Authors</dt>\n                  <dd class=\"author-list\"><strong>Deepak Ghimire</strong>, Byoungjun Kim, Donghoon Kim, SungHwan Jeong</dd>\n                </div>\n                <div>\n                  <dt>Affiliation</dt>\n                  <dd>All authors: IT Application Research Center, Korea Electronics Technology Institute, Republic of Korea.</dd>\n                </div>\n                <div>\n                  <dt>Abstract</dt>\n                  <dd>Road surface reconstruction plays a crucial role in autonomous driving, providing essential information for safe and smooth navigation. This paper enhances the RoadBEV framework for real-time inference on edge devices by optimizing both efficiency and accuracy. To achieve this, we proposed to apply Isomorphic Global Structured Pruning to the stereo feature extraction backbone, reducing network complexity while maintaining performance. Additionally, the head network is redesigned with an optimized hourglass structure, dynamic attention heads, reduced feature channels, mixed precision inference, and efficient probability volume computation. Our approach improves inference speed while achieving lower reconstruction error, making it well-suited for real-time road surface reconstruction in autonomous driving.</dd>\n                </div>\n              </dl>"
