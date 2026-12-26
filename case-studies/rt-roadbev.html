@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Two forward-facing cameras estimate the height of the road 2.16 to 7.08 metres ahead. RT-RoadBEV combines their views on a 3 cm grid. The compact model keeps the same field of view and grid spacing.">
+  <title>Measuring the shape of the road · RT-RoadBEV | Deepak Ghimire</title>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=7">
+  <link rel="stylesheet" href="../assets/css/redesign.css?v=97">
+  <link rel="stylesheet" href="../assets/css/pages.css?v=1">
+  <link rel="stylesheet" href="../assets/css/enhancement.css?v=3">
+  <link rel="stylesheet" href="../assets/css/roadbev.css?v=2">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/dg.svg">
+  <link rel="canonical" href="https://ghimiredeepak.com.np/case-studies/rt-roadbev.html">
+  <link rel="alternate" hreflang="en" href="https://ghimiredeepak.com.np/case-studies/rt-roadbev.html">
+  <link rel="alternate" hreflang="ne" href="https://ghimiredeepak.com.np/ne/case-studies/rt-roadbev.html">
+  <meta property="og:url" content="https://ghimiredeepak.com.np/case-studies/rt-roadbev.html">
+  <meta property="og:title" content="Measuring the shape of the road · RT-RoadBEV | Deepak Ghimire">
+  <meta property="og:description" content="Two forward-facing cameras estimate the height of the road 2.16 to 7.08 metres ahead. RT-RoadBEV combines their views on a 3 cm grid. The compact model keeps the same field of view and grid spacing.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://ghimiredeepak.com.np/assets/images/projects/roadbev/20230408023811.400.webp">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Deepak Ghimire, Ph.D. home">
+      <span class="brand-mark"><img src="../assets/images/deepak-portrait.jpg" alt="" width="43" height="43"></span>
+      <span>Deepak Ghimire, Ph.D.</span>
+    </a>
+    <span class="language-switch" role="group" aria-label="Language"><a class="active-lang" href="rt-roadbev.html" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a><span aria-hidden="true">|</span><a href="../ne/case-studies/rt-roadbev.html" lang="ne" hreflang="ne">नेपाली</a></span>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main menu">
+      <a href="../index.html">Home</a>
+      <a class="active" aria-current="location" href="../projects.html">Projects</a>
+      <a href="../publications.html">Publications</a>
+      <a href="../writing.html">Writing</a>
+      <a href="../gallery.html">Gallery</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="enhance-study road-study" tabindex="-1">
+    <div class="study-nav"><a href="../projects.html#road-surface">← All projects</a></div>
+    <p class="study-kicker">2025 · RT-RoadBEV · Stereo vision · KETI</p><h1>Measuring the shape of the road</h1><p class="study-lead">Two forward-facing cameras estimate the height of the road 2.16 to 7.08 metres ahead. RT-RoadBEV combines their views on a 3 cm grid. The compact model keeps the same field of view and grid spacing.</p>
+    <section data-road-viewer data-base="../assets/images/projects/roadbev/">
+      <h2>Reconstructing the road surface</h2>
+      <div class="road-pick" role="group" aria-label="Choose a road scene" data-controls hidden><button data-scene type="button" aria-pressed="true">Broken pavement</button><button data-scene type="button" aria-pressed="false">Raised pavement edge</button></div>
+      <div class="road-pair">
+        <figure><figcaption>Left camera</figcaption>
+          <div class="road-photo"><img src="../assets/images/projects/roadbev/20230408023811.400.webp" width="720" height="396" alt="Broken pavement"><svg aria-hidden="true" viewBox="0 0 960 528"><polygon class="road-area"/><polyline class="road-line"/></svg></div>
+          <small>RSRD · <span data-frame>20230408023811.400</span></small>
+        </figure>
+        <figure><figcaption>Road elevation</figcaption>
+          <div class="road-render"><img data-render src="../assets/images/projects/roadbev/20230408023811.400-surface.webp" width="840" height="502" alt="Predicted road elevation, oblique view"></div>
+          <div class="road-modes" role="group" aria-label="Choose surface view" data-controls hidden><button data-mode="surface" type="button" aria-pressed="true">Prediction</button><button data-mode="lidar" type="button" aria-pressed="false">LiDAR</button><button data-mode="error" type="button" aria-pressed="false">Error</button></div>
+          <div class="road-key" data-scale><span data-scale-min></span><i></i><span data-scale-max></span></div>
+          <small data-render-note aria-live="polite">Vertical scale exaggerated 6×.</small>
+        </figure>
+      </div>
+      <div class="road-profile" data-controls hidden>
+        <div><h3>Height along the yellow line</h3>
+          <p>Move the line left or right to compare stereo height estimates with LiDAR along the same strip of road.</p>
+          <div class="road-range"><label for="road-track">Lateral offset</label><output for="road-track"></output>
+          <input id="road-track" type="range" min="0" max="10" value="5" step="1"></div>
+        </div>
+        <div><div class="road-legend"><span>Prediction</span><span>LiDAR samples</span></div>
+          <p class="road-axis">Height above reference plane (cm)</p>
+          <svg class="road-chart" viewBox="0 0 432 191" role="img" aria-label="Estimated and measured height along the selected line"></svg>
+          <p class="road-axis">Distance ahead (m)</p></div>
+      </div>
+      <noscript><p>Enable JavaScript to switch scenes and explore the measurements.</p></noscript>
+    </section>
+    <section><h2>From two views to a height map</h2><p>The network matches stereo features at calibrated locations in a 3D road volume. For each ground cell, it estimates a probability distribution over 80 heights and returns the weighted mean. Structured pruning removes feature channels. Retraining uses measured heights and the original network’s predictions. A fused GPU operation samples both images directly into the road volume.</p></section>
+    <section><h2>Accuracy at 61.5% pruning</h2><div class="road-table"><table><caption>Mean absolute height error in centimetres. Lower is better.</caption><thead><tr><th scope="col">Model</th><th scope="col">Parameters</th><th scope="col">Paper · 371 pairs</th><th scope="col">Additional · 296 pairs</th></tr></thead><tbody><tr><th scope="row">Original RT-RoadBEV</th><td>6.67M</td><td>0.4969</td><td>0.5465</td></tr><tr><th scope="row">Compact baseline</th><td>2.57M</td><td>0.5028</td><td>0.6078</td></tr><tr><th scope="row">Fine-tuned filters · featured</th><td>2.57M</td><td>0.5027</td><td>0.6075</td></tr><tr><th scope="row">Fine-tuned + normalization</th><td>2.57M</td><td>0.5440</td><td>0.6876</td></tr><tr><th scope="row">FastRSR-stereo (published)</th><td>—</td><td>0.495</td><td>—</td></tr></tbody></table></div><p>The viewer uses the filter-only checkpoint (2,566,466 parameters, 61.5% pruned). It takes 37.1 ms per stereo pair on an RTX 4080 in FP16 (GPU inference only). Filter tuning makes a small gain on both sets. Adding normalization gives the best validation score, then increases error on both tests.</p><p>The 296 additional timestamps use reference heights rebuilt from raw LiDAR. Some driving sessions recur across splits. FastRSR reports a score on the 371-pair split only. <a href="https://arxiv.org/abs/2504.09535">FastRSR ↗</a></p></section>
+    <section class="study-links"><h2>Paper and dataset</h2><p><a href="https://arxiv.org/abs/2504.18112" lang="en">Study on Real-Time Road Surface Reconstruction Using Stereo Vision ↗</a> · 2025</p><p><a href="https://thu-rsxd.com/rsrd/">Road Surface Reconstruction Dataset ↗</a></p></section>
+  </main>
+  <footer class="site-footer">
+    <p>Deepak Ghimire, Ph.D. - Computer Vision, Edge AI, Robotics, and Autonomous Systems</p>
+    <p class="copyright">&copy; 2026 Deepak Ghimire. All rights reserved.</p>
+  </footer>
+  <script src="../assets/js/main.js?v=20"></script>
+  <script src="../assets/images/projects/roadbev/profiles.js?v=2"></script>
+  <script src="../assets/images/projects/roadbev/surfaces.js?v=2"></script>
+  <script src="../assets/js/roadbev.js?v=2"></script>
+</body>
+</html>

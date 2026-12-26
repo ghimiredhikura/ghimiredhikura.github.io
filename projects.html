@@ -326,10 +326,10 @@
             <button type="button" aria-pressed="false">Pothole</button>
           </div>
         </div>
-          <p>I helped build a system that reconstructs the road surface from a pair of cameras. Compare the camera view above with the estimated height below. A bump forms a ridge and a pothole forms a dip.</p>
+          <p>Two cameras recover the road surface on a 3 cm grid. Compare the compact network’s 3D reconstruction with LiDAR, inspect local errors and trace the height of the road ahead.</p>
           <div>
             <details class="project-notes"><summary>Where we saved time</summary><p>We found that predicting the height map took almost as much computation as extracting features. Redesigning that part of the network cut its inference time from 70 to 35 ms on an RTX 4080. The complete system ran at about 11 frames per second on the RSRD benchmark.</p></details>
-            <div class="evidence"><a href="https://arxiv.org/abs/2504.18112" target="_blank" rel="noopener">Study<span aria-hidden="true">↗</span></a></div>
+            <div class="evidence"><a href="case-studies/rt-roadbev.html">Project details <span aria-hidden="true">→</span></a><a href="https://arxiv.org/abs/2504.18112" target="_blank" rel="noopener">Study<span aria-hidden="true">↗</span></a></div>
           </div>
         </article>
       </div>
