@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../assets/css/redesign.css?v=97">
   <link rel="stylesheet" href="../assets/css/pages.css?v=1">
   <link rel="stylesheet" href="../assets/css/enhancement.css?v=3">
-  <link rel="stylesheet" href="../assets/css/vpdt.css?v=4">
+  <link rel="stylesheet" href="../assets/css/vpdt.css?v=5">
   <link rel="icon" type="image/svg+xml" href="../assets/images/dg.svg">
   <link rel="canonical" href="https://ghimiredeepak.com.np/case-studies/driver-assistance.html">
   <link rel="alternate" hreflang="en" href="https://ghimiredeepak.com.np/case-studies/driver-assistance.html">
@@ -56,15 +56,19 @@
         <h3>FVCW · A stopped lead vehicle moves off</h3><p>Motion at the roadside helps determine whether the camera car is stationary. Once a nearby lead vehicle has held steady, an increase in its range triggers the start alert.</p>
       </div>
     </section>
-    <section class="workbench">
+    <section class="workbench paired-demos">
       <figure><h2>Galaxy S8+ Deployment</h2>
         <video controls playsinline preload="none" width="848" height="464" poster="../assets/videos/projects/galaxy-s8.webp" aria-label="Galaxy S8+" src="../assets/videos/projects/galaxy-s8.mp4"></video>
         <figcaption>Archived handset recording, 2017.</figcaption>
       </figure>
       <figure><h2>Front-Vehicle Departure Signal</h2>
-        <video controls playsinline preload="none" width="1920" height="1200" poster="../assets/videos/projects/driver-assistance/start-check.webp" aria-label="Front-Vehicle Departure Signal" src="../assets/videos/projects/driver-assistance/start-check.mp4"></video>
-        <figcaption>This controlled test uses one highway frame to simulate the lead car moving away. The departure signal appears at 3.72 seconds.</figcaption>
+        <video controls playsinline preload="none" width="1920" height="1200" poster="../assets/videos/projects/driver-assistance/start-check.webp" aria-label="Front-Vehicle Departure Signal" src="../assets/videos/projects/driver-assistance/start-check.mp4?v=2"></video>
+        <figcaption>In this controlled test, the lead car begins to recede at 2.50 seconds. At 3.72 seconds, an amber outline highlights the car and a banner reads “Lead vehicle moving off.”</figcaption>
       </figure>
+    </section>
+    <section><h2>Technical report</h2>
+      <p>Four daylight road videos show how the system handles changes in lane markings and traffic. The report includes intermediate images, lane-position errors and processing times across 2,958 frames.</p>
+      <p><a href="../assets/docs/monocular-driver-warnings.pdf">Read the technical report (PDF, English)</a></p>
     </section>
     <section><h2>Project history</h2>
       <p>The PC restoration uses the vehicle classifier and distance calibration from the archived C++ teaching sample. The lane estimator follows the OpenCV lecture’s examples for finding left and right markings with the Hough transform. The replay includes a new implementation of the lead-vehicle departure signal. The highway sample carries an April 2018 camera timestamp.</p>
