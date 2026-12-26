@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="See how Deepak Ghimire’s C++ and OpenCV system tracks people and vehicles. Explore day and night video, motion masks and the original intersection demo.">
+  <title>Tracking pedestrians at intersections | Deepak Ghimire</title>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=7">
+  <link rel="stylesheet" href="../assets/css/redesign.css?v=97">
+  <link rel="stylesheet" href="../assets/css/pages.css?v=1">
+  <link rel="stylesheet" href="../assets/css/enhancement.css?v=3">
+  <link rel="stylesheet" href="../assets/css/vpdt.css?v=1">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/dg.svg">
+  <link rel="canonical" href="https://ghimiredeepak.com.np/case-studies/vpdt.html">
+  <link rel="alternate" hreflang="en" href="https://ghimiredeepak.com.np/case-studies/vpdt.html">
+  <link rel="alternate" hreflang="ne" href="https://ghimiredeepak.com.np/ne/case-studies/vpdt.html">
+  <meta property="og:url" content="https://ghimiredeepak.com.np/case-studies/vpdt.html">
+  <meta property="og:title" content="Tracking pedestrians at intersections | Deepak Ghimire">
+  <meta property="og:description" content="See how Deepak Ghimire’s C++ and OpenCV system tracks people and vehicles. Explore day and night video, motion masks and the original intersection demo.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://ghimiredeepak.com.np/assets/videos/projects/vpdt/day-view.webp">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Deepak Ghimire, Ph.D. home">
+      <span class="brand-mark"><img src="../assets/images/deepak-portrait.jpg" alt="" width="43" height="43"></span>
+      <span>Deepak Ghimire, Ph.D.</span>
+    </a>
+    <span class="language-switch" role="group" aria-label="Language"><a class="active-lang" href="vpdt.html" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a><span aria-hidden="true">|</span><a href="../ne/case-studies/vpdt.html" lang="ne" hreflang="ne">नेपाली</a></span>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main menu">
+      <a href="../index.html">Home</a>
+      <a class="active" aria-current="location" href="../projects.html">Projects</a>
+      <a href="../publications.html">Publications</a>
+      <a href="../writing.html">Writing</a>
+      <a href="../gallery.html">Gallery</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="enhance-study vpdt" tabindex="-1">
+    <div class="study-nav">
+      <a href="../projects.html#intersection">← All projects</a>
+      <a class="source" href="https://github.com/ghimiredhikura/vpdt">Code on GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+    <p class="study-kicker">2013–2016 &nbsp; / &nbsp; Computer vision &nbsp; / &nbsp; C++ · OpenCV · MFC</p>
+    <h1>Tracking pedestrians at intersections</h1>
+    <p class="study-lead">How does a camera distinguish a pedestrian from a moving shadow? I built <strong>VPDT (Vehicle and Pedestrian Detection and Tracking)</strong> to follow people and vehicles across a junction and compare their paths with the pedestrian signal.</p>
+    <div class="workbench">
+      <section aria-label="Select camera footage">
+        <div class="scene-picker" role="group" aria-label="Select camera footage" hidden>
+          <button type="button" data-scene="day" data-note="Watch the pair at the far end of the crossing. When their silhouettes touch, VPDT can give them a single box." aria-pressed="true"><img width="56" height="36" src="../assets/videos/projects/vpdt/day-view.webp" alt="">Day crossing</button>
+          <button type="button" data-scene="night" data-note="Follow the pedestrian along the curb. The night preset limits tracking to the sidewalk, where the lighting changes sharply." aria-pressed="false"><img width="56" height="36" src="../assets/videos/projects/vpdt/night-view.webp" alt="">Night sidewalk</button>
+        </div>
+        <figure class="scene">
+          <video id="result" aria-label="Day crossing · Track people and vehicles" src="../assets/videos/projects/vpdt/day-view.mp4" poster="../assets/videos/projects/vpdt/day-view.webp" width="960" height="540" controls playsinline muted preload="none"></video>
+          <figcaption>
+            <div class="video-info" aria-live="polite">
+              <strong id="stage-name">Track people and vehicles</strong>
+              <span id="legend"><span>P · Pedestrian</span><span>V · Vehicle</span></span>
+            </div>
+            <p id="observation">Watch the pair at the far end of the crossing. When their silhouettes touch, VPDT can give them a single box.</p>
+            <a id="video-link" href="../assets/videos/projects/vpdt/day-view.mp4">Open video ↗</a>
+            <noscript><a href="../assets/videos/projects/vpdt/night-view.mp4">Night footage ↗</a></noscript>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="pipeline">
+        <h2>Processing pipeline</h2>
+        <p class="pipeline-hint" hidden>Choose a stage to see its video at the same moment.</p>
+        <ol>
+          <li>
+            <a href="../assets/videos/projects/vpdt/day-background.mp4" data-stage="background" aria-controls="result">
+              <img src="../assets/videos/projects/vpdt/day-background.webp" alt="" width="160" height="90">
+              <span><strong><span aria-hidden="true">01</span> Learn the background</strong><span class="stage-detail">A two-component Gaussian model learns the usual colors at each pixel as the scene changes.</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="../assets/videos/projects/vpdt/day-foreground.mp4" data-stage="foreground" aria-controls="result">
+              <img src="../assets/videos/projects/vpdt/day-foreground.webp" alt="" width="160" height="90">
+              <span><strong><span aria-hidden="true">02</span> Find motion</strong><span class="stage-detail">Green and white mark changes from the background. Local edges and texture help identify shadows.</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="../assets/videos/projects/vpdt/day-mask.mp4" data-stage="mask" aria-controls="result">
+              <img src="../assets/videos/projects/vpdt/day-mask.webp" alt="" width="160" height="90">
+              <span><strong><span aria-hidden="true">03</span> Refine the mask</strong><span class="stage-detail">Filtering removes small specks and fills gaps. The white regions become candidates for tracking.</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="../assets/videos/projects/vpdt/day-view.mp4" data-stage="view" aria-controls="result">
+              <img src="../assets/videos/projects/vpdt/day-view.webp" alt="" width="160" height="90">
+              <span><strong><span aria-hidden="true">04</span> Track people and vehicles</strong><span class="stage-detail">Overlap and predicted motion link boxes across frames. Shape, direction and position help classify each track.</span></span>
+            </a>
+          </li>
+        </ol>
+      </section>
+    </div>
+    <section class="study-results">
+      <div>
+        <h2>When does VPDT flag a crossing?</h2>
+        <p>In the desktop application I mark the crossing, the pedestrian signal and two virtual stop lines. After three consistent signal readings, VPDT can flag a pedestrian crossing on red or a vehicle crossing while the walk signal is green. An operator reviews the footage.</p>
+        <p>The clips above show tracking from the restored C++ application. Neither camera view includes a configured signal. The original demonstration below shows the signal and tracks together.</p>
+        <details>
+          <summary>Original signal demo</summary>
+          <video src="../assets/videos/projects/crosswalk.mp4" poster="../assets/videos/projects/crosswalk.webp" controls playsinline muted preload="none" width="774" height="410" aria-label="Original signal demo"></video>
+          <a href="https://www.youtube.com/watch?v=8ZBidKQGgJ0">Original video on YouTube ↗</a>
+        </details>
+      </div>
+      <a class="desktop-view" href="../assets/videos/projects/vpdt/interface.webp">
+        <img src="../assets/videos/projects/vpdt/interface.webp" loading="lazy" width="1374" height="851" alt="VPDT desktop application with region controls, tracked pedestrians, a car and four diagnostic panels">
+        Open full screenshot ↗
+      </a>
+    </section>
+    <details class="tone-curve">
+      <summary>Testing the restored application</summary>
+      <p>I replayed 25 camera clips and two recordings of the original interface in Visual Studio 2022’s Release build. At 12 samples per second, the system processed <strong>38,157 samples</strong>. These checks covered playback and processing. I used synthetic crossings to test the warning logic.</p>
+      <p>In a separate 32-frame test, the background update averaged <strong>1.23 ms</strong> per sample, down from 10.72 ms in the original implementation. That timing covers only the background model.</p>
+    </details>
+    <section class="study-links">
+      <h2>Related paper</h2>
+      <ul>
+        <li>
+          <span>IWPR · SPIE 2016</span>
+          <a href="https://doi.org/10.1117/12.2242877" target="_blank" rel="noopener">Object Tracking via Background Subtraction for Monitoring Illegal Activity in Crossroad&nbsp;<span aria-hidden="true">↗</span></a>
+        </li>
+      </ul>
+      <div class="study-actions">
+        <a href="../projects.html#intersection">← Projects</a>
+        <a href="https://github.com/ghimiredhikura/vpdt#quick-start">Quick start ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Deepak Ghimire, Ph.D. - Computer Vision, Edge AI, Robotics, and Autonomous Systems</p>
+    <p class="copyright">&copy; 2026 Deepak Ghimire. All rights reserved.</p>
+  </footer>
+  <script src="../assets/js/main.js?v=20"></script>
+  <script src="../assets/js/vpdt.js?v=1"></script>
+</body>
+</html>

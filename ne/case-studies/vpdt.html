@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="दीपक घिमिरेले C++ र OpenCV मा बनाएको VPDT ले चोकमा पैदलयात्री र गाडीको बाटो कसरी पछ्याउँछ? दिन र रातका भिडियोमा प्रशोधनका चरणहरू हेर्नुहोस्।">
+  <title>चोकमा पैदलयात्रीको आवतजावत | दीपक घिमिरे</title>
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=7">
+  <link rel="stylesheet" href="../../assets/css/redesign.css?v=97">
+  <link rel="stylesheet" href="../../assets/css/pages.css?v=1">
+  <link rel="stylesheet" href="../../assets/css/enhancement.css?v=3">
+  <link rel="stylesheet" href="../../assets/css/vpdt.css?v=1">
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/dg.svg">
+  <link rel="canonical" href="https://ghimiredeepak.com.np/ne/case-studies/vpdt.html">
+  <link rel="alternate" hreflang="en" href="https://ghimiredeepak.com.np/case-studies/vpdt.html">
+  <link rel="alternate" hreflang="ne" href="https://ghimiredeepak.com.np/ne/case-studies/vpdt.html">
+  <meta property="og:url" content="https://ghimiredeepak.com.np/ne/case-studies/vpdt.html">
+  <meta property="og:title" content="चोकमा पैदलयात्रीको आवतजावत | दीपक घिमिरे">
+  <meta property="og:description" content="दीपक घिमिरेले C++ र OpenCV मा बनाएको VPDT ले चोकमा पैदलयात्री र गाडीको बाटो कसरी पछ्याउँछ? दिन र रातका भिडियोमा प्रशोधनका चरणहरू हेर्नुहोस्।">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://ghimiredeepak.com.np/assets/videos/projects/vpdt/day-view.webp">
+  <link rel="preload" href="../../assets/fonts/noto-sans-devanagari-variable.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">सीधै पढ्न जानुहोस्</a>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="दीपक घिमिरेको गृहपृष्ठ">
+      <span class="brand-mark"><img src="../../assets/images/deepak-portrait.jpg" alt="" width="43" height="43"></span>
+      <span>डा. दीपक घिमिरे</span>
+    </a>
+    <span class="language-switch" role="group" aria-label="भाषा"><a href="../../case-studies/vpdt.html" lang="en" hreflang="en" aria-label="English">EN</a><span aria-hidden="true">|</span><a href="vpdt.html" class="active-lang" lang="ne" hreflang="ne" aria-current="page">नेपाली</a></span>
+    <button class="nav-toggle" aria-label="मेनु खोल्नुहोस्" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="मुख्य मेनु">
+      <a href="../index.html">गृहपृष्ठ</a>
+      <a class="active" aria-current="location" href="../projects.html">परियोजना</a>
+      <a href="../publications.html">प्रकाशन</a>
+      <a href="../writing.html">लेख</a>
+      <a href="../gallery.html">फोटो</a>
+      <a href="../contact.html">सम्पर्क</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="enhance-study vpdt" tabindex="-1">
+    <div class="study-nav">
+      <a href="../projects.html#intersection">← सबै परियोजना</a>
+      <a class="source" href="https://github.com/ghimiredhikura/vpdt">GitHub मा कोड <span aria-hidden="true">↗</span></a>
+    </div>
+    <p class="study-kicker">२०१३–२०१६ &nbsp; / &nbsp; कम्प्युटर दृष्टि &nbsp; / &nbsp; C++ · OpenCV · MFC</p>
+    <h1>चोकमा पैदलयात्रीको आवतजावत</h1>
+    <p class="study-lead">क्यामेराले हिँडिरहेको मान्छे र सँगै सर्ने छायाँ कसरी छुट्याउँछ? चोकमा पैदलयात्री र गाडीको बाटो पछ्याएर उनीहरूको चाललाई पैदलयात्रीको ट्राफिक बत्तीसँग दाँज्न मैले <strong>VPDT (Vehicle and Pedestrian Detection and Tracking)</strong> बनाएँ।</p>
+    <div class="workbench">
+      <section aria-label="भिडियो छान्नुहोस्">
+        <div class="scene-picker" role="group" aria-label="भिडियो छान्नुहोस्" hidden>
+          <button type="button" data-scene="day" data-note="जेब्राक्रसिङको पल्लो छेउमा सँगै हिँडेका दुई जनालाई हेर्नुहोस्। आकृति जोडिँदा कहिलेकाहीँ दुवैलाई एउटै चौकोसले घेर्छ।" aria-pressed="true"><img width="56" height="36" src="../../assets/videos/projects/vpdt/day-view.webp" alt="">दिनको जेब्राक्रसिङ</button>
+          <button type="button" data-scene="night" data-note="सडकको छेउमा हिँडिरहेको व्यक्तिलाई हेर्नुहोस्। रातको यो दृश्यमा उज्यालो र अँध्यारो मिसिएको फुटपाथमा मात्रै पैदलयात्रीको बाटो पछ्याइन्छ।" aria-pressed="false"><img width="56" height="36" src="../../assets/videos/projects/vpdt/night-view.webp" alt="">रातको फुटपाथ</button>
+        </div>
+        <figure class="scene">
+          <video id="result" aria-label="दिनको जेब्राक्रसिङ · बाटो पछ्याउने" src="../../assets/videos/projects/vpdt/day-view.mp4" poster="../../assets/videos/projects/vpdt/day-view.webp" width="960" height="540" controls playsinline muted preload="none"></video>
+          <figcaption>
+            <div class="video-info" aria-live="polite">
+              <strong id="stage-name">बाटो पछ्याउने</strong>
+              <span id="legend"><span>P · पैदलयात्री</span><span>V · गाडी</span></span>
+            </div>
+            <p id="observation">जेब्राक्रसिङको पल्लो छेउमा सँगै हिँडेका दुई जनालाई हेर्नुहोस्। आकृति जोडिँदा कहिलेकाहीँ दुवैलाई एउटै चौकोसले घेर्छ।</p>
+            <a id="video-link" href="../../assets/videos/projects/vpdt/day-view.mp4">भिडियो खोल्नुहोस् ↗</a>
+            <noscript><a href="../../assets/videos/projects/vpdt/night-view.mp4">रातको भिडियो ↗</a></noscript>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="pipeline">
+        <h2>भिडियो प्रशोधनका चरणहरू</h2>
+        <p class="pipeline-hint" hidden>अर्को चरण छान्दा भिडियो उही समयबाट देखिन्छ।</p>
+        <ol>
+          <li>
+            <a href="../../assets/videos/projects/vpdt/day-background.mp4" data-stage="background" aria-controls="result">
+              <img src="../../assets/videos/projects/vpdt/day-background.webp" alt="" width="160" height="90">
+              <span><strong><span aria-hidden="true">०१</span> पृष्ठभूमि सिक्ने</strong><span class="stage-detail">प्रत्येक पिक्सेलमा प्रायः देखिने रङ सिक्न प्रणालीले दुईवटा गाउसियन वितरण प्रयोग गर्छ।</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="../../assets/videos/projects/vpdt/day-foreground.mp4" data-stage="foreground" aria-controls="result">
+              <img src="../../assets/videos/projects/vpdt/day-foreground.webp" alt="" width="160" height="90">
+              <span><strong><span aria-hidden="true">०२</span> चाल पत्ता लगाउने</strong><span class="stage-detail">पृष्ठभूमिभन्दा फरक भाग हरियो र सेतो देखिन्छन्। वरिपरिका किनारा र बनावट दाँजेर छायाँ छुट्याइन्छ।</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="../../assets/videos/projects/vpdt/day-mask.mp4" data-stage="mask" aria-controls="result">
+              <img src="../../assets/videos/projects/vpdt/day-mask.webp" alt="" width="160" height="90">
+              <span><strong><span aria-hidden="true">०३</span> आकृति प्रस्ट पार्ने</strong><span class="stage-detail">साना थोप्ला हटाएर बीचका खाली ठाउँ भरिन्छन्। त्यसपछि सेता भागहरूको चाल जाँचिन्छ।</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="../../assets/videos/projects/vpdt/day-view.mp4" data-stage="view" aria-controls="result">
+              <img src="../../assets/videos/projects/vpdt/day-view.webp" alt="" width="160" height="90">
+              <span><strong><span aria-hidden="true">०४</span> बाटो पछ्याउने</strong><span class="stage-detail">अघिल्लो स्थान र गतिको आधारमा अर्को फ्रेममा उही वस्तु खोजिन्छ। आकार, दिशा र स्थानबाट पैदलयात्री र गाडी छुट्याइन्छ।</span></span>
+            </a>
+          </li>
+        </ol>
+      </section>
+    </div>
+    <section class="study-results">
+      <div>
+        <h2>कुन घटना फेरि हेर्ने?</h2>
+        <p>डेस्कटप एपमा म जेब्राक्रसिङ, पैदलयात्रीको बत्ती र रोकिनुपर्ने दुई रेखा तोक्छु। लगातार तीन पटक एउटै सङ्केत देखिएपछि रातो बत्तीमा पैदलयात्रीले वा पैदलयात्रीका लागि हरियो बलेका बेला गाडीले रेखा काटेमा VPDT ले घटना छुट्याउँछ। त्यसपछि सञ्चालकले भिडियो हेरेर जाँच गर्छन्।</p>
+        <p>माथिका दुवै भिडियोमा परिमार्जित C++ एपले पैदलयात्री र गाडीको बाटो पछ्याएको देखिन्छ। यी दृश्यमा बत्तीको क्षेत्र तोकिएको छैन। तलको मूल भिडियोमा बत्ती र आवतजावत सँगै हेर्न सकिन्छ।</p>
+        <details>
+          <summary>ट्राफिक बत्तीसहितको मूल भिडियो</summary>
+          <video src="../../assets/videos/projects/crosswalk.mp4" poster="../../assets/videos/projects/crosswalk.webp" controls playsinline muted preload="none" width="774" height="410" aria-label="ट्राफिक बत्तीसहितको मूल भिडियो"></video>
+          <a href="https://www.youtube.com/watch?v=8ZBidKQGgJ0">YouTube मा मूल भिडियो ↗</a>
+        </details>
+      </div>
+      <a class="desktop-view" href="../../assets/videos/projects/vpdt/interface.webp">
+        <img src="../../assets/videos/projects/vpdt/interface.webp" loading="lazy" width="1374" height="851" alt="VPDT एपमा क्षेत्र तोक्ने विकल्प, पैदलयात्री र गाडीको बाटो तथा प्रशोधनका चार दृश्य">
+        पूरा तस्बिर हेर्नुहोस् ↗
+      </a>
+    </section>
+    <details class="tone-curve">
+      <summary>परिमार्जित एपको परीक्षण</summary>
+      <p>Visual Studio २०२२ मा तयार पारेको एपमा मैले क्यामेराका २५ भिडियो र पुरानो एपका दुई रेकर्डिङ चलाएँ। प्रतिसेकेन्ड १२ वटाका दरले एपले <strong>३८,१५७ फ्रेम</strong> प्रशोधन गर्‍यो। चेतावनी सही अवस्थामा आउँछ कि आउँदैन भनेर छुट्टै कृत्रिम दृश्य बनाएर जाँचेँ।</p>
+      <p>३२ फ्रेमको छुट्टै परीक्षणमा पृष्ठभूमि अद्यावधिक गर्न लाग्ने औसत समय प्रतिफ्रेम १०.७२ मिलिसेकेन्डबाट घटेर <strong>१.२३ मिलिसेकेन्ड</strong> भयो। यो समय पृष्ठभूमि अद्यावधिक गर्ने चरणको मात्र हो।</p>
+    </details>
+    <section class="study-links">
+      <h2>सम्बन्धित शोधपत्र</h2>
+      <ul>
+        <li>
+          <span>IWPR · SPIE 2016</span>
+          <a href="https://doi.org/10.1117/12.2242877" target="_blank" rel="noopener">Object Tracking via Background Subtraction for Monitoring Illegal Activity in Crossroad&nbsp;<span aria-hidden="true">↗</span></a>
+        </li>
+      </ul>
+      <div class="study-actions">
+        <a href="../projects.html#intersection">← परियोजना</a>
+        <a href="https://github.com/ghimiredhikura/vpdt#quick-start">कोड चलाउनुहोस् ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>दीपक घिमिरे — कम्प्युटर दृष्टि, साना उपकरणमै चल्ने कृत्रिम बुद्धिमत्ता, रोबोट र स्वचालित प्रणाली</p>
+    <p class="copyright">© २०२६ दीपक घिमिरे। सर्वाधिकार सुरक्षित।</p>
+  </footer>
+  <script src="../../assets/js/main.js?v=20"></script>
+  <script src="../../assets/js/vpdt.js?v=1"></script>
+</body>
+</html>

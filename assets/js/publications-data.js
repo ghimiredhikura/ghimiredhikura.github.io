@@ -620,6 +620,11 @@ window.PUBLICATIONS = [
         "label": "Paper",
         "url": "https://doi.org/10.1117/12.2242877",
         "type": "paper"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/ghimiredhikura/vpdt",
+        "type": "github"
       }
     ],
     "detailsHtml": "<dl>\n  <div>\n    <dt>Venue</dt>\n    <dd>First International Workshop on Pattern Recognition, SPIE Proceedings 10011, 1001103. Published 11 July 2016. DOI: <a href=\"https://doi.org/10.1117/12.2242877\" target=\"_blank\" rel=\"noopener\">10.1117/12.2242877</a>.</dd>\n  </div>\n  <div>\n    <dt>Authors</dt>\n    <dd class=\"author-list\"><strong>Deepak Ghimire<sup>1</sup></strong>, Sunghwan Jeong<sup>1</sup>, Sang Hyun Park<sup>1</sup>, Joonwhoan Lee<sup>2</sup></dd>\n  </div>\n  <div>\n    <dt>Affiliations</dt>\n    <dd><ol class=\"affiliation-list\"><li>Center for Automobile Research, Korea Electronics Technology Institute, Jeonju-si, Jeollabuk-do 54853, Republic of Korea</li><li>Department of Computer Engineering, Chonbuk National University, Jeonju-si, Jeollabuk-do 561-756, Republic of Korea</li></ol></dd>\n  </div>\n  <div>\n    <dt>Abstract</dt>\n    <dd>This work develops a vision-based traffic-surveillance system for detecting pedestrians, vehicles, and illegal movements around zebra crossings. The system first identifies pedestrian traffic-light status and monitors vehicle-pedestrian movement, then applies background subtraction for object detection and tracking. Shadow removal, blob segmentation, and trajectory analysis are used to improve detection and classification. Experiments on video sequences captured under daytime, nighttime, sunny, and rainy conditions show that the approach can support efficient accident-prevention monitoring at crossings.</dd>\n  </div>\n  <div>\n    <dt>Keywords</dt>\n    <dd>Zebra crossing; background subtraction; object tracking; shadow detection; traffic surveillance.</dd>\n  </div>\n</dl>"
