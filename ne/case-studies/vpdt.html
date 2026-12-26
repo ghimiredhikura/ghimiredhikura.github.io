@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../../assets/css/redesign.css?v=97">
   <link rel="stylesheet" href="../../assets/css/pages.css?v=1">
   <link rel="stylesheet" href="../../assets/css/enhancement.css?v=3">
-  <link rel="stylesheet" href="../../assets/css/vpdt.css?v=3">
+  <link rel="stylesheet" href="../../assets/css/vpdt.css?v=4">
   <link rel="icon" type="image/svg+xml" href="../../assets/images/dg.svg">
   <link rel="canonical" href="https://ghimiredeepak.com.np/ne/case-studies/vpdt.html">
   <link rel="alternate" hreflang="en" href="https://ghimiredeepak.com.np/case-studies/vpdt.html">
@@ -47,69 +47,84 @@
     </div>
     <p class="study-kicker">२०१३–२०१६ &nbsp; / &nbsp; कम्प्युटर दृष्टि &nbsp; / &nbsp; C++ · OpenCV · MFC</p>
     <h1>चोकमा पैदलयात्रीको आवतजावत</h1>
-    <p class="study-lead">क्यामेराले हिँडिरहेको मान्छे र सँगै सर्ने छायाँ कसरी छुट्याउँछ? चोकमा पैदलयात्री र गाडीको बाटो पछ्याएर उनीहरूको चाललाई पैदलयात्रीको ट्राफिक बत्तीसँग दाँज्न मैले <strong>VPDT (Vehicle and Pedestrian Detection and Tracking)</strong> बनाएँ।</p>
-    <div class="workbench">
-      <section aria-label="भिडियो छान्नुहोस्">
-        <div class="scene-picker" role="group" aria-label="भिडियो छान्नुहोस्" hidden>
-          <button type="button" data-scene="day" data-note="जेब्राक्रसिङको पल्लो छेउमा सँगै हिँडेका दुई जनालाई हेर्नुहोस्। आकृति जोडिँदा कहिलेकाहीँ दुवैलाई एउटै चौकोसले घेर्छ।" aria-pressed="true"><img width="56" height="36" src="../../assets/videos/projects/vpdt/day-view.webp" alt="">दिनको जेब्राक्रसिङ</button>
-          <button type="button" data-scene="night" data-note="सडकको छेउमा हिँडिरहेको व्यक्तिलाई हेर्नुहोस्। रातको यो दृश्यमा उज्यालो र अँध्यारो मिसिएको फुटपाथमा मात्रै पैदलयात्रीको बाटो पछ्याइन्छ।" aria-pressed="false"><img width="56" height="36" src="../../assets/videos/projects/vpdt/night-view.webp" alt="">रातको फुटपाथ</button>
-        </div>
-        <figure class="scene">
-          <video id="result" aria-label="दिनको जेब्राक्रसिङ · बाटो पछ्याउने" src="../../assets/videos/projects/vpdt/day-view.mp4" poster="../../assets/videos/projects/vpdt/day-view.webp" width="960" height="540" controls playsinline muted preload="none"></video>
-          <figcaption>
-            <div class="video-info" aria-live="polite">
-              <strong id="stage-name">बाटो पछ्याउने</strong>
-              <span id="legend"><span>P · पैदलयात्री</span><span>V · गाडी</span></span>
-            </div>
-            <p id="observation">जेब्राक्रसिङको पल्लो छेउमा सँगै हिँडेका दुई जनालाई हेर्नुहोस्। आकृति जोडिँदा कहिलेकाहीँ दुवैलाई एउटै चौकोसले घेर्छ।</p>
-            <a id="video-link" href="../../assets/videos/projects/vpdt/day-view.mp4">भिडियो खोल्नुहोस् ↗</a>
-            <noscript><a href="../../assets/videos/projects/vpdt/night-view.mp4">रातको भिडियो ↗</a></noscript>
-          </figcaption>
-        </figure>
-      </section>
-      <section class="pipeline">
-        <h2>भिडियो प्रशोधनका चरणहरू</h2>
-        <p class="pipeline-hint" hidden>अर्को चरण छान्दा भिडियो उही समयबाट देखिन्छ।</p>
-        <ol>
-          <li>
-            <a href="../../assets/videos/projects/vpdt/day-background.mp4" data-stage="background" aria-controls="result">
-              <img src="../../assets/videos/projects/vpdt/day-background.webp" alt="" width="160" height="90">
-              <span><strong><span aria-hidden="true">०१</span> पृष्ठभूमि सिक्ने</strong><span class="stage-detail">प्रत्येक पिक्सेलमा प्रायः देखिने रङ सिक्न प्रणालीले दुईवटा गाउसियन वितरण प्रयोग गर्छ।</span></span>
-            </a>
-          </li>
-          <li>
-            <a href="../../assets/videos/projects/vpdt/day-foreground.mp4" data-stage="foreground" aria-controls="result">
-              <img src="../../assets/videos/projects/vpdt/day-foreground.webp" alt="" width="160" height="90">
-              <span><strong><span aria-hidden="true">०२</span> चाल पत्ता लगाउने</strong><span class="stage-detail">पृष्ठभूमिभन्दा फरक भाग हरियो र सेतो देखिन्छन्। वरिपरिका किनारा र बनावट दाँजेर छायाँ छुट्याइन्छ।</span></span>
-            </a>
-          </li>
-          <li>
-            <a href="../../assets/videos/projects/vpdt/day-mask.mp4" data-stage="mask" aria-controls="result">
-              <img src="../../assets/videos/projects/vpdt/day-mask.webp" alt="" width="160" height="90">
-              <span><strong><span aria-hidden="true">०३</span> आकृति प्रस्ट पार्ने</strong><span class="stage-detail">साना थोप्ला हटाएर बीचका खाली ठाउँ भरिन्छन्। त्यसपछि सेता भागहरूको चाल जाँचिन्छ।</span></span>
-            </a>
-          </li>
-          <li>
-            <a href="../../assets/videos/projects/vpdt/day-view.mp4" data-stage="view" aria-controls="result">
-              <img src="../../assets/videos/projects/vpdt/day-view.webp" alt="" width="160" height="90">
-              <span><strong><span aria-hidden="true">०४</span> बाटो पछ्याउने</strong><span class="stage-detail">अघिल्लो स्थान र गतिको आधारमा अर्को फ्रेममा उही वस्तु खोजिन्छ। आकार, दिशा र स्थानबाट पैदलयात्री र गाडी छुट्याइन्छ।</span></span>
-            </a>
-          </li>
-        </ol>
-      </section>
-    </div>
-    <section class="study-results" id="replay">
-      <div>
-        <h2>कुन घटना फेरि हेर्ने?</h2>
-        <p>लगातार तीन पटक एउटै सङ्केत देखिएपछि रातो बत्तीमा पैदलयात्रीले वा पैदलयात्रीका लागि हरियो बलेका बेला गाडीले तोकिएको रेखा काटेमा VPDT ले घटना छुट्याउँछ। सञ्चालकले हरेक घटना जाँच्छन्।</p>
-        <p>दायाँबाट आउँदै गरेको कालो गाडी हेर्नुहोस्। एपले मूल भिडियोका चौकोस फेरि कोर्छ। हरियोले पैदलयात्री, पहेँलोले गाडी र नीलोले वर्गीकरण हुन बाँकी क्षेत्र जनाउँछ। यो भिडियोमा चेतावनी बन्द छ। VPDT ले फेरि गणना गर्छ र तलका चार दृश्य तयार पार्छ।</p>
-        <a href="https://www.youtube.com/watch?v=8ZBidKQGgJ0">YouTube मा मूल भिडियो ↗</a>
-        <a href="../../assets/videos/projects/crosswalk.mp4">क्यामेराको दृश्य मात्र · १६ सेकेन्ड ↗</a>
-      </div>
+    <p class="study-lead">चोकमा पैदलयात्री र गाडीको बाटो पछ्याएर उनीहरूको चाललाई पैदलयात्रीको ट्राफिक बत्तीसँग दाँज्न मैले <strong>VPDT (Vehicle and Pedestrian Detection and Tracking)</strong> बनाएँ।</p>
+    <section class="study-results" id="replay" aria-labelledby="replay-heading">
+      <h2 id="replay-heading">कुन घटना फेरि हेर्ने?</h2>
       <figure class="desktop-view">
-        <video src="../../assets/videos/projects/vpdt/crossing-replay.mp4?v=hd20" poster="../../assets/videos/projects/vpdt/crossing-replay.webp?v=hd20" controls playsinline muted preload="none" width="1920" height="1080" aria-label="VPDT एपमा हरियो बत्ती, बाटो काट्दै गरेका पैदलयात्री र नजिक आउँदै गरेको गाडी"></video>
+        <div class="replay-picker" role="group" aria-label="VPDT को पूरा भिडियो छान्नुहोस्">
+          <a href="../../assets/videos/projects/vpdt/crossing-replay.mp4?v=hd20" data-poster="../../assets/videos/projects/vpdt/crossing-replay.webp?v=hd20" data-label="दिनमा बाटो काट्दै गरेका दुई पैदलयात्री र नजिक आउँदै गरेको गाडी" aria-controls="desktop-replay">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>दिन
+          </a>
+          <a href="../../assets/videos/projects/vpdt/night-replay.mp4" data-poster="../../assets/videos/projects/vpdt/night-replay.webp" data-label="रातमा बाटो काट्दै गरेका पैदलयात्री र दायाँबाट आउँदै गरेको गाडी" aria-controls="desktop-replay">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14a9 9 0 0 1-10.5-11A9.2 9.2 0 1 0 20.5 14Z"/></svg>रात
+          </a>
+        </div>
+        <video id="desktop-replay" src="../../assets/videos/projects/vpdt/crossing-replay.mp4?v=hd20" poster="../../assets/videos/projects/vpdt/crossing-replay.webp?v=hd20" controls playsinline muted preload="none" width="1920" height="1080" aria-label="VPDT एपमा हरियो बत्ती, बाटो काट्दै गरेका पैदलयात्री र नजिक आउँदै गरेको गाडी"></video>
         <figcaption><strong>VPDT को पूरा दृश्य · २० सेकेन्ड</strong><a href="../../assets/videos/projects/vpdt/crossing-replay.mp4?v=hd20">भिडियो खोल्नुहोस् ↗</a></figcaption>
       </figure>
+      <div class="replay-notes">
+        <p>लगातार तीन पटक एउटै सङ्केत देखिएपछि रातो बत्तीमा पैदलयात्रीले वा पैदलयात्रीका लागि हरियो बलेका बेला गाडीले तोकिएको रेखा काटेमा VPDT ले घटना छुट्याउँछ। सञ्चालकले हरेक घटना जाँच्छन्।</p>
+        <p>एपले मूल भिडियोका चौकोस फेरि कोर्छ। यी दृश्यमा चेतावनी बन्द छ। VPDT ले गाडी र पैदलयात्री फेरि गन्छ र तलका चार दृश्य तयार पार्छ।</p>
+        <ul class="replay-key">
+          <li>पैदलयात्री</li>
+          <li>गाडी</li>
+          <li>वर्गीकरण हुन बाँकी</li>
+        </ul>
+        <a href="https://www.youtube.com/watch?v=8ZBidKQGgJ0">YouTube मा मूल भिडियो ↗</a>
+        <a href="../../assets/videos/projects/crosswalk.mp4">दिनको क्यामेरा दृश्य · १६ सेकेन्ड ↗</a>
+      </div>
+    </section>
+    <section class="processing" aria-labelledby="processing-heading">
+      <h2 id="processing-heading">भिडियो प्रशोधनका चरणहरू</h2>
+      <p class="pipeline-hint" hidden>अर्को चरण छान्दा भिडियो उही समयबाट देखिन्छ।</p>
+      <div class="workbench">
+        <section aria-label="भिडियो छान्नुहोस्">
+          <div class="scene-picker" role="group" aria-label="भिडियो छान्नुहोस्" hidden>
+            <button type="button" data-scene="day" data-note="जेब्राक्रसिङको पल्लो छेउमा सँगै हिँडेका दुई जनालाई हेर्नुहोस्। आकृति जोडिँदा कहिलेकाहीँ दुवैलाई एउटै चौकोसले घेर्छ।" aria-pressed="true"><img width="56" height="36" src="../../assets/videos/projects/vpdt/day-view.webp" alt="">दिनको जेब्राक्रसिङ</button>
+            <button type="button" data-scene="night" data-note="सडकको छेउमा हिँडिरहेको व्यक्तिलाई हेर्नुहोस्। रातको यो दृश्यमा उज्यालो र अँध्यारो मिसिएको फुटपाथमा मात्रै पैदलयात्रीको बाटो पछ्याइन्छ।" aria-pressed="false"><img width="56" height="36" src="../../assets/videos/projects/vpdt/night-view.webp" alt="">रातको फुटपाथ</button>
+          </div>
+          <figure class="scene">
+            <video id="result" aria-label="दिनको जेब्राक्रसिङ · बाटो पछ्याउने" src="../../assets/videos/projects/vpdt/day-view.mp4" poster="../../assets/videos/projects/vpdt/day-view.webp" width="960" height="540" controls playsinline muted preload="none"></video>
+            <figcaption>
+              <div class="video-info" aria-live="polite">
+                <strong id="stage-name">बाटो पछ्याउने</strong>
+                <span id="legend"><span>P · पैदलयात्री</span><span>V · गाडी</span></span>
+              </div>
+              <p id="observation">जेब्राक्रसिङको पल्लो छेउमा सँगै हिँडेका दुई जनालाई हेर्नुहोस्। आकृति जोडिँदा कहिलेकाहीँ दुवैलाई एउटै चौकोसले घेर्छ।</p>
+              <a id="video-link" href="../../assets/videos/projects/vpdt/day-view.mp4">भिडियो खोल्नुहोस् ↗</a>
+              <noscript><a href="../../assets/videos/projects/vpdt/night-view.mp4">रातको भिडियो ↗</a></noscript>
+            </figcaption>
+          </figure>
+        </section>
+        <div class="pipeline">
+          <ol>
+            <li>
+              <a href="../../assets/videos/projects/vpdt/day-background.mp4" data-stage="background" aria-controls="result">
+                <img src="../../assets/videos/projects/vpdt/day-background.webp" alt="" width="160" height="90">
+                <span><strong><span aria-hidden="true">०१</span> पृष्ठभूमि सिक्ने</strong><span class="stage-detail">प्रत्येक पिक्सेलमा प्रायः देखिने रङ सिक्न प्रणालीले दुईवटा गाउसियन वितरण प्रयोग गर्छ।</span></span>
+              </a>
+            </li>
+            <li>
+              <a href="../../assets/videos/projects/vpdt/day-foreground.mp4" data-stage="foreground" aria-controls="result">
+                <img src="../../assets/videos/projects/vpdt/day-foreground.webp" alt="" width="160" height="90">
+                <span><strong><span aria-hidden="true">०२</span> चाल पत्ता लगाउने</strong><span class="stage-detail">पृष्ठभूमिभन्दा फरक भाग हरियो र सेतो देखिन्छन्। वरिपरिका किनारा र बनावट दाँजेर छायाँ छुट्याइन्छ।</span></span>
+              </a>
+            </li>
+            <li>
+              <a href="../../assets/videos/projects/vpdt/day-mask.mp4" data-stage="mask" aria-controls="result">
+                <img src="../../assets/videos/projects/vpdt/day-mask.webp" alt="" width="160" height="90">
+                <span><strong><span aria-hidden="true">०३</span> आकृति प्रस्ट पार्ने</strong><span class="stage-detail">साना थोप्ला हटाएर बीचका खाली ठाउँ भरिन्छन्। त्यसपछि सेता भागहरूको चाल जाँचिन्छ।</span></span>
+              </a>
+            </li>
+            <li>
+              <a href="../../assets/videos/projects/vpdt/day-view.mp4" data-stage="view" aria-controls="result">
+                <img src="../../assets/videos/projects/vpdt/day-view.webp" alt="" width="160" height="90">
+                <span><strong><span aria-hidden="true">०४</span> बाटो पछ्याउने</strong><span class="stage-detail">अघिल्लो स्थान र गतिको आधारमा अर्को फ्रेममा उही वस्तु खोजिन्छ। आकार, दिशा र स्थानबाट पैदलयात्री र गाडी छुट्याइन्छ।</span></span>
+              </a>
+            </li>
+          </ol>
+        </div>
+      </div>
     </section>
     <details class="tone-curve">
       <summary>परिमार्जित एपको परीक्षण</summary>
@@ -135,6 +150,6 @@
     <p class="copyright">© २०२६ दीपक घिमिरे। सर्वाधिकार सुरक्षित।</p>
   </footer>
   <script src="../../assets/js/main.js?v=20"></script>
-  <script src="../../assets/js/vpdt.js?v=2"></script>
+  <script src="../../assets/js/vpdt.js?v=3"></script>
 </body>
 </html>

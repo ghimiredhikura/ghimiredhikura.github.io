@@ -67,6 +67,30 @@
   picker.hidden = false;
   document.querySelector(".pipeline-hint").hidden = false;
   const demo = document.querySelector(".desktop-view video");
+  const openReplay = document.querySelector(".desktop-view figcaption a");
+  const replays = document.querySelectorAll(".replay-picker a");
+  for (const choice of replays) {
+    choice.setAttribute("role", "button");
+    choice.setAttribute("aria-pressed", String(choice.href === demo.src));
+    choice.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (demo.src === choice.href) return;
+      const playing = !demo.paused && !demo.ended;
+      demo.pause();
+      demo.poster = choice.dataset.poster;
+      demo.src = openReplay.href = choice.href;
+      demo.setAttribute("aria-label", choice.dataset.label);
+      for (const item of replays) item.setAttribute("aria-pressed", String(item === choice));
+      if (playing) demo.play().catch(() => {});
+    });
+    choice.addEventListener("keydown", event => {
+      if (event.key === " ") {
+        event.preventDefault();
+        choice.click();
+      }
+    });
+  }
   player.addEventListener("play", () => demo.pause());
   demo.addEventListener("play", () => player.pause());
 })();

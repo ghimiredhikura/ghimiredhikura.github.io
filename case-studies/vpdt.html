@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../assets/css/redesign.css?v=97">
   <link rel="stylesheet" href="../assets/css/pages.css?v=1">
   <link rel="stylesheet" href="../assets/css/enhancement.css?v=3">
-  <link rel="stylesheet" href="../assets/css/vpdt.css?v=3">
+  <link rel="stylesheet" href="../assets/css/vpdt.css?v=4">
   <link rel="icon" type="image/svg+xml" href="../assets/images/dg.svg">
   <link rel="canonical" href="https://ghimiredeepak.com.np/case-studies/vpdt.html">
   <link rel="alternate" hreflang="en" href="https://ghimiredeepak.com.np/case-studies/vpdt.html">
@@ -46,69 +46,84 @@
     </div>
     <p class="study-kicker">2013–2016 &nbsp; / &nbsp; Computer vision &nbsp; / &nbsp; C++ · OpenCV · MFC</p>
     <h1>Tracking pedestrians at intersections</h1>
-    <p class="study-lead">How does a camera distinguish a pedestrian from a moving shadow? I built <strong>VPDT (Vehicle and Pedestrian Detection and Tracking)</strong> to follow people and vehicles across a junction and compare their paths with the pedestrian signal.</p>
-    <div class="workbench">
-      <section aria-label="Select camera footage">
-        <div class="scene-picker" role="group" aria-label="Select camera footage" hidden>
-          <button type="button" data-scene="day" data-note="Watch the pair at the far end of the crossing. When their silhouettes touch, VPDT can give them a single box." aria-pressed="true"><img width="56" height="36" src="../assets/videos/projects/vpdt/day-view.webp" alt="">Day crossing</button>
-          <button type="button" data-scene="night" data-note="Follow the pedestrian along the curb. The night preset limits tracking to the sidewalk, where the lighting changes sharply." aria-pressed="false"><img width="56" height="36" src="../assets/videos/projects/vpdt/night-view.webp" alt="">Night sidewalk</button>
-        </div>
-        <figure class="scene">
-          <video id="result" aria-label="Day crossing · Track people and vehicles" src="../assets/videos/projects/vpdt/day-view.mp4" poster="../assets/videos/projects/vpdt/day-view.webp" width="960" height="540" controls playsinline muted preload="none"></video>
-          <figcaption>
-            <div class="video-info" aria-live="polite">
-              <strong id="stage-name">Track people and vehicles</strong>
-              <span id="legend"><span>P · Pedestrian</span><span>V · Vehicle</span></span>
-            </div>
-            <p id="observation">Watch the pair at the far end of the crossing. When their silhouettes touch, VPDT can give them a single box.</p>
-            <a id="video-link" href="../assets/videos/projects/vpdt/day-view.mp4">Open video ↗</a>
-            <noscript><a href="../assets/videos/projects/vpdt/night-view.mp4">Night footage ↗</a></noscript>
-          </figcaption>
-        </figure>
-      </section>
-      <section class="pipeline">
-        <h2>Processing pipeline</h2>
-        <p class="pipeline-hint" hidden>Choose a stage to see its video at the same moment.</p>
-        <ol>
-          <li>
-            <a href="../assets/videos/projects/vpdt/day-background.mp4" data-stage="background" aria-controls="result">
-              <img src="../assets/videos/projects/vpdt/day-background.webp" alt="" width="160" height="90">
-              <span><strong><span aria-hidden="true">01</span> Learn the background</strong><span class="stage-detail">A two-component Gaussian model learns the usual colors at each pixel as the scene changes.</span></span>
-            </a>
-          </li>
-          <li>
-            <a href="../assets/videos/projects/vpdt/day-foreground.mp4" data-stage="foreground" aria-controls="result">
-              <img src="../assets/videos/projects/vpdt/day-foreground.webp" alt="" width="160" height="90">
-              <span><strong><span aria-hidden="true">02</span> Find motion</strong><span class="stage-detail">Green and white mark changes from the background. Local edges and texture help identify shadows.</span></span>
-            </a>
-          </li>
-          <li>
-            <a href="../assets/videos/projects/vpdt/day-mask.mp4" data-stage="mask" aria-controls="result">
-              <img src="../assets/videos/projects/vpdt/day-mask.webp" alt="" width="160" height="90">
-              <span><strong><span aria-hidden="true">03</span> Refine the mask</strong><span class="stage-detail">Filtering removes small specks and fills gaps. The white regions become candidates for tracking.</span></span>
-            </a>
-          </li>
-          <li>
-            <a href="../assets/videos/projects/vpdt/day-view.mp4" data-stage="view" aria-controls="result">
-              <img src="../assets/videos/projects/vpdt/day-view.webp" alt="" width="160" height="90">
-              <span><strong><span aria-hidden="true">04</span> Track people and vehicles</strong><span class="stage-detail">Overlap and predicted motion link boxes across frames. Shape, direction and position help classify each track.</span></span>
-            </a>
-          </li>
-        </ol>
-      </section>
-    </div>
-    <section class="study-results" id="replay">
-      <div>
-        <h2>When does VPDT flag a crossing?</h2>
-        <p>After three matching signal readings, VPDT flags pedestrians crossing a virtual stop line on red or vehicles crossing while the walk signal is green. An operator reviews each event.</p>
-        <p>Watch the dark car approach from the right. The viewer redraws the recorded boxes in green for pedestrians, amber for vehicles and blue for unclassified regions. VPDT recomputes the counts and four panels with alerts off.</p>
-        <a href="https://www.youtube.com/watch?v=8ZBidKQGgJ0">Original video on YouTube ↗</a>
-        <a href="../assets/videos/projects/crosswalk.mp4">Camera view only · 16 s ↗</a>
-      </div>
+    <p class="study-lead">I built <strong>VPDT (Vehicle and Pedestrian Detection and Tracking)</strong> to track people and vehicles at intersections and compare their movements with the pedestrian signal.</p>
+    <section class="study-results" id="replay" aria-labelledby="replay-heading">
+      <h2 id="replay-heading">When does VPDT flag a crossing?</h2>
       <figure class="desktop-view">
-        <video src="../assets/videos/projects/vpdt/crossing-replay.mp4?v=hd20" poster="../assets/videos/projects/vpdt/crossing-replay.webp?v=hd20" controls playsinline muted preload="none" width="1920" height="1080" aria-label="VPDT desktop replay of the green walk signal, pedestrians and approaching traffic"></video>
+        <div class="replay-picker" role="group" aria-label="Choose a full VPDT replay">
+          <a href="../assets/videos/projects/vpdt/crossing-replay.mp4?v=hd20" data-poster="../assets/videos/projects/vpdt/crossing-replay.webp?v=hd20" data-label="Daytime crossing with two pedestrians and an approaching car" aria-controls="desktop-replay">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Day
+          </a>
+          <a href="../assets/videos/projects/vpdt/night-replay.mp4" data-poster="../assets/videos/projects/vpdt/night-replay.webp" data-label="Night crossing with a pedestrian and a car approaching from the right" aria-controls="desktop-replay">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14a9 9 0 0 1-10.5-11A9.2 9.2 0 1 0 20.5 14Z"/></svg>Night
+          </a>
+        </div>
+        <video id="desktop-replay" src="../assets/videos/projects/vpdt/crossing-replay.mp4?v=hd20" poster="../assets/videos/projects/vpdt/crossing-replay.webp?v=hd20" controls playsinline muted preload="none" width="1920" height="1080" aria-label="VPDT desktop replay of the green walk signal, pedestrians and approaching traffic"></video>
         <figcaption><strong>Full VPDT replay · 20 s</strong><a href="../assets/videos/projects/vpdt/crossing-replay.mp4?v=hd20">Open video ↗</a></figcaption>
       </figure>
+      <div class="replay-notes">
+        <p>After three matching signal readings, VPDT flags pedestrians crossing a virtual stop line on red or vehicles crossing while the walk signal is green. An operator reviews each event.</p>
+        <p>The viewer redraws boxes from the original recordings. VPDT recomputes the counts and four diagnostic panels with alerts off.</p>
+        <ul class="replay-key">
+          <li>Pedestrian</li>
+          <li>Vehicle</li>
+          <li>Unclassified</li>
+        </ul>
+        <a href="https://www.youtube.com/watch?v=8ZBidKQGgJ0">Original video on YouTube ↗</a>
+        <a href="../assets/videos/projects/crosswalk.mp4">Daytime camera view · 16 s ↗</a>
+      </div>
+    </section>
+    <section class="processing" aria-labelledby="processing-heading">
+      <h2 id="processing-heading">Processing pipeline</h2>
+      <p class="pipeline-hint" hidden>Choose a stage to see its video at the same moment.</p>
+      <div class="workbench">
+        <section aria-label="Select camera footage">
+          <div class="scene-picker" role="group" aria-label="Select camera footage" hidden>
+            <button type="button" data-scene="day" data-note="Watch the pair at the far end of the crossing. When their silhouettes touch, VPDT can give them a single box." aria-pressed="true"><img width="56" height="36" src="../assets/videos/projects/vpdt/day-view.webp" alt="">Day crossing</button>
+            <button type="button" data-scene="night" data-note="Follow the pedestrian along the curb. The night preset limits tracking to the sidewalk, where the lighting changes sharply." aria-pressed="false"><img width="56" height="36" src="../assets/videos/projects/vpdt/night-view.webp" alt="">Night sidewalk</button>
+          </div>
+          <figure class="scene">
+            <video id="result" aria-label="Day crossing · Track people and vehicles" src="../assets/videos/projects/vpdt/day-view.mp4" poster="../assets/videos/projects/vpdt/day-view.webp" width="960" height="540" controls playsinline muted preload="none"></video>
+            <figcaption>
+              <div class="video-info" aria-live="polite">
+                <strong id="stage-name">Track people and vehicles</strong>
+                <span id="legend"><span>P · Pedestrian</span><span>V · Vehicle</span></span>
+              </div>
+              <p id="observation">Watch the pair at the far end of the crossing. When their silhouettes touch, VPDT can give them a single box.</p>
+              <a id="video-link" href="../assets/videos/projects/vpdt/day-view.mp4">Open video ↗</a>
+              <noscript><a href="../assets/videos/projects/vpdt/night-view.mp4">Night footage ↗</a></noscript>
+            </figcaption>
+          </figure>
+        </section>
+        <div class="pipeline">
+          <ol>
+            <li>
+              <a href="../assets/videos/projects/vpdt/day-background.mp4" data-stage="background" aria-controls="result">
+                <img src="../assets/videos/projects/vpdt/day-background.webp" alt="" width="160" height="90">
+                <span><strong><span aria-hidden="true">01</span> Learn the background</strong><span class="stage-detail">A two-component Gaussian model learns the usual colors at each pixel as the scene changes.</span></span>
+              </a>
+            </li>
+            <li>
+              <a href="../assets/videos/projects/vpdt/day-foreground.mp4" data-stage="foreground" aria-controls="result">
+                <img src="../assets/videos/projects/vpdt/day-foreground.webp" alt="" width="160" height="90">
+                <span><strong><span aria-hidden="true">02</span> Find motion</strong><span class="stage-detail">Green and white mark changes from the background. Local edges and texture help identify shadows.</span></span>
+              </a>
+            </li>
+            <li>
+              <a href="../assets/videos/projects/vpdt/day-mask.mp4" data-stage="mask" aria-controls="result">
+                <img src="../assets/videos/projects/vpdt/day-mask.webp" alt="" width="160" height="90">
+                <span><strong><span aria-hidden="true">03</span> Refine the mask</strong><span class="stage-detail">Filtering removes small specks and fills gaps. The white regions become candidates for tracking.</span></span>
+              </a>
+            </li>
+            <li>
+              <a href="../assets/videos/projects/vpdt/day-view.mp4" data-stage="view" aria-controls="result">
+                <img src="../assets/videos/projects/vpdt/day-view.webp" alt="" width="160" height="90">
+                <span><strong><span aria-hidden="true">04</span> Track people and vehicles</strong><span class="stage-detail">Overlap and predicted motion link boxes across frames. Shape, direction and position help classify each track.</span></span>
+              </a>
+            </li>
+          </ol>
+        </div>
+      </div>
     </section>
     <details class="tone-curve">
       <summary>Testing the restored application</summary>
@@ -134,6 +149,6 @@
     <p class="copyright">&copy; 2026 Deepak Ghimire. All rights reserved.</p>
   </footer>
   <script src="../assets/js/main.js?v=20"></script>
-  <script src="../assets/js/vpdt.js?v=2"></script>
+  <script src="../assets/js/vpdt.js?v=3"></script>
 </body>
 </html>
