@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../assets/css/redesign.css?v=97">
   <link rel="stylesheet" href="../assets/css/pages.css?v=1">
   <link rel="stylesheet" href="../assets/css/enhancement.css?v=3">
-  <link rel="stylesheet" href="../assets/css/roadbev.css?v=2">
+  <link rel="stylesheet" href="../assets/css/roadbev.css?v=4">
   <link rel="icon" type="image/svg+xml" href="../assets/images/dg.svg">
   <link rel="canonical" href="https://ghimiredeepak.com.np/case-studies/rt-roadbev.html">
   <link rel="alternate" hreflang="en" href="https://ghimiredeepak.com.np/case-studies/rt-roadbev.html">
@@ -45,28 +45,41 @@
     <section data-road-viewer data-base="../assets/images/projects/roadbev/">
       <h2>Reconstructing the road surface</h2>
       <div class="road-pick" role="group" aria-label="Choose a road scene" data-controls hidden><button data-scene type="button" aria-pressed="true">Broken pavement</button><button data-scene type="button" aria-pressed="false">Raised pavement edge</button></div>
-      <div class="road-pair">
-        <figure><figcaption>Left camera</figcaption>
+      <div class="road-inspector">
+        <figure class="road-camera">
+          <figcaption>Left camera <small>RSRD · <span data-frame>20230408023811.400</span></small></figcaption>
           <div class="road-photo"><img src="../assets/images/projects/roadbev/20230408023811.400.webp" width="720" height="396" alt="Broken pavement"><svg aria-hidden="true" viewBox="0 0 960 528"><polygon class="road-area"/><polyline class="road-line"/></svg></div>
-          <small>RSRD · <span data-frame>20230408023811.400</span></small>
+          <div class="road-range" data-controls hidden>
+            <label for="road-track">Lateral offset</label>
+            <output for="road-track"></output>
+            <input id="road-track" type="range" min="0" max="10" value="5" step="1" aria-describedby="road-track-help" aria-controls="road-profile-chart road-strip-summary">
+            <p id="road-track-help">Drag the yellow line on the road or use the slider to compare stereo and LiDAR heights.</p>
+          </div>
         </figure>
-        <figure><figcaption>Road elevation</figcaption>
+        <div class="road-profile" data-controls hidden>
+          <div class="road-profile-heading">
+            <h3>Height along the yellow line</h3>
+            <div class="road-legend"><span>Stereo estimate</span><span>LiDAR samples</span></div>
+          </div>
+          <p class="road-axis">Height above reference plane (cm)</p>
+          <svg id="road-profile-chart" class="road-chart" viewBox="0 0 432 151" role="img" aria-label="Estimated and measured height along the selected line"></svg>
+          <p class="road-axis">Distance ahead (m)</p>
+        </div>
+        <div class="road-summary" id="road-strip-summary" data-controls hidden>
+          <h3>Selected strip measurements</h3>
+          <dl>
+            <div><dt>Predicted height range</dt><dd data-strip-heights></dd></div>
+            <div><dt>Positions with LiDAR</dt><dd data-strip-count></dd></div>
+            <div><dt>Mean absolute error</dt><dd data-strip-error></dd></div>
+          </dl>
+          <p>Error is averaged over positions where both stereo and LiDAR give a height.</p>
+        </div>
+        <figure class="road-elevation"><figcaption>Road elevation</figcaption>
           <div class="road-render"><img data-render src="../assets/images/projects/roadbev/20230408023811.400-surface.webp" width="840" height="502" alt="Predicted road elevation, oblique view"></div>
           <div class="road-modes" role="group" aria-label="Choose surface view" data-controls hidden><button data-mode="surface" type="button" aria-pressed="true">Prediction</button><button data-mode="lidar" type="button" aria-pressed="false">LiDAR</button><button data-mode="error" type="button" aria-pressed="false">Error</button></div>
           <div class="road-key" data-scale><span data-scale-min></span><i></i><span data-scale-max></span></div>
           <small data-render-note aria-live="polite">Vertical scale exaggerated 6×.</small>
         </figure>
-      </div>
-      <div class="road-profile" data-controls hidden>
-        <div><h3>Height along the yellow line</h3>
-          <p>Move the line left or right to compare stereo height estimates with LiDAR along the same strip of road.</p>
-          <div class="road-range"><label for="road-track">Lateral offset</label><output for="road-track"></output>
-          <input id="road-track" type="range" min="0" max="10" value="5" step="1"></div>
-        </div>
-        <div><div class="road-legend"><span>Prediction</span><span>LiDAR samples</span></div>
-          <p class="road-axis">Height above reference plane (cm)</p>
-          <svg class="road-chart" viewBox="0 0 432 191" role="img" aria-label="Estimated and measured height along the selected line"></svg>
-          <p class="road-axis">Distance ahead (m)</p></div>
       </div>
       <noscript><p>Enable JavaScript to switch scenes and explore the measurements.</p></noscript>
     </section>
@@ -81,6 +94,6 @@
   <script src="../assets/js/main.js?v=20"></script>
   <script src="../assets/images/projects/roadbev/profiles.js?v=2"></script>
   <script src="../assets/images/projects/roadbev/surfaces.js?v=2"></script>
-  <script src="../assets/js/roadbev.js?v=2"></script>
+  <script src="../assets/js/roadbev.js?v=4"></script>
 </body>
 </html>

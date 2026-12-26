@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../../assets/css/redesign.css?v=97">
   <link rel="stylesheet" href="../../assets/css/pages.css?v=1">
   <link rel="stylesheet" href="../../assets/css/enhancement.css?v=3">
-  <link rel="stylesheet" href="../../assets/css/roadbev.css?v=2">
+  <link rel="stylesheet" href="../../assets/css/roadbev.css?v=4">
   <link rel="icon" type="image/svg+xml" href="../../assets/images/dg.svg">
   <link rel="canonical" href="https://ghimiredeepak.com.np/ne/case-studies/rt-roadbev.html">
   <link rel="alternate" hreflang="en" href="https://ghimiredeepak.com.np/case-studies/rt-roadbev.html">
@@ -46,28 +46,41 @@
     <section data-road-viewer data-base="../../assets/images/projects/roadbev/">
       <h2>सडकको सतह पुनर्निर्माण</h2>
       <div class="road-pick" role="group" aria-label="सडकको दृश्य छान्नुहोस्" data-controls hidden><button data-scene type="button" aria-pressed="true">चर्किएको सडक</button><button data-scene type="button" aria-pressed="false">उठेको किनार</button></div>
-      <div class="road-pair">
-        <figure><figcaption>बायाँ क्यामेरा</figcaption>
+      <div class="road-inspector">
+        <figure class="road-camera">
+          <figcaption>बायाँ क्यामेरा <small>RSRD · <span data-frame>20230408023811.400</span></small></figcaption>
           <div class="road-photo"><img src="../../assets/images/projects/roadbev/20230408023811.400.webp" width="720" height="396" alt="चर्किएको सडक"><svg aria-hidden="true" viewBox="0 0 960 528"><polygon class="road-area"/><polyline class="road-line"/></svg></div>
-          <small>RSRD · <span data-frame>20230408023811.400</span></small>
+          <div class="road-range" data-controls hidden>
+            <label for="road-track">केन्द्रबाट दायाँ–बायाँ दूरी</label>
+            <output for="road-track"></output>
+            <input id="road-track" type="range" min="0" max="10" value="5" step="1" aria-describedby="road-track-help" aria-controls="road-profile-chart road-strip-summary">
+            <p id="road-track-help">स्टेरियो अनुमान र लाइडारको मापन दाँज्न तस्बिरको पहेँलो रेखा तान्नुहोस् वा स्लाइडर चलाउनुहोस्।</p>
+          </div>
         </figure>
-        <figure><figcaption>सडकको उचाइ</figcaption>
+        <div class="road-profile" data-controls hidden>
+          <div class="road-profile-heading">
+            <h3>पहेँलो रेखामा सडकको उचाइ</h3>
+            <div class="road-legend"><span>स्टेरियो अनुमान</span><span>लाइडार मापन</span></div>
+          </div>
+          <p class="road-axis">आधार सतहबाट उचाइ (सेमि)</p>
+          <svg id="road-profile-chart" class="road-chart" viewBox="0 0 432 151" role="img" aria-label="छानिएको रेखामा अनुमानित र मापन गरिएको उचाइ"></svg>
+          <p class="road-axis">अगाडिको दूरी (मि)</p>
+        </div>
+        <div class="road-summary" id="road-strip-summary" data-controls hidden>
+          <h3>छानिएको रेखाको मापन</h3>
+          <dl>
+            <div><dt>अनुमानित उचाइको दायरा</dt><dd data-strip-heights></dd></div>
+            <div><dt>लाइडार मापन भएका बिन्दु</dt><dd data-strip-count></dd></div>
+            <div><dt>औसत निरपेक्ष त्रुटि</dt><dd data-strip-error></dd></div>
+          </dl>
+          <p>स्टेरियो र लाइडार दुवैबाट उचाइ उपलब्ध भएका बिन्दुमा मात्र औसत त्रुटि निकालिन्छ।</p>
+        </div>
+        <figure class="road-elevation"><figcaption>सडकको उचाइ</figcaption>
           <div class="road-render"><img data-render src="../../assets/images/projects/roadbev/20230408023811.400-surface.webp" width="840" height="502" alt="सडकको अनुमानित उचाइको त्रिआयामिक दृश्य"></div>
           <div class="road-modes" role="group" aria-label="सतह हेर्ने तरिका छान्नुहोस्" data-controls hidden><button data-mode="surface" type="button" aria-pressed="true">अनुमान</button><button data-mode="lidar" type="button" aria-pressed="false">LiDAR</button><button data-mode="error" type="button" aria-pressed="false">त्रुटि</button></div>
           <div class="road-key" data-scale><span data-scale-min></span><i></i><span data-scale-max></span></div>
           <small data-render-note aria-live="polite">उचाइको मापन ६ गुणा ठूलो देखाइएको छ।</small>
         </figure>
-      </div>
-      <div class="road-profile" data-controls hidden>
-        <div><h3>पहेँलो रेखामा सडकको उचाइ</h3>
-          <p>सडकको एउटै भागमा स्टेरियो अनुमान र लाइडारको मापन तुलना गर्न रेखा दायाँ वा बायाँ सार्नुहोस्।</p>
-          <div class="road-range"><label for="road-track">केन्द्रबाट दायाँ–बायाँ दूरी</label><output for="road-track"></output>
-          <input id="road-track" type="range" min="0" max="10" value="5" step="1"></div>
-        </div>
-        <div><div class="road-legend"><span>अनुमान</span><span>लाइडार मापन</span></div>
-          <p class="road-axis">आधार सतहबाट उचाइ (सेमि)</p>
-          <svg class="road-chart" viewBox="0 0 432 191" role="img" aria-label="छानिएको रेखामा अनुमानित र मापन गरिएको उचाइ"></svg>
-          <p class="road-axis">अगाडिको दूरी (मि)</p></div>
       </div>
       <noscript><p>दृश्य फेर्न र मापन हेर्न जाभास्क्रिप्ट चलाउनुहोस्।</p></noscript>
     </section>
@@ -82,6 +95,6 @@
   <script src="../../assets/js/main.js?v=20"></script>
   <script src="../../assets/images/projects/roadbev/profiles.js?v=2"></script>
   <script src="../../assets/images/projects/roadbev/surfaces.js?v=2"></script>
-  <script src="../../assets/js/roadbev.js?v=2"></script>
+  <script src="../../assets/js/roadbev.js?v=4"></script>
 </body>
 </html>
