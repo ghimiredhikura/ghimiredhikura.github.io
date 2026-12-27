@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A field-engineering case study using measured LiDAR point clouds, terrain maps, and cross-sections of raised banks from three paddy-field surveys.">
+  <title>Finding the edges of a rice field | Deepak Ghimire, Ph.D.</title>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=7">
+  <link rel="stylesheet" href="../assets/css/redesign.css?v=97">
+  <link rel="stylesheet" href="../assets/css/pages.css?v=1">
+  <link rel="stylesheet" href="../assets/css/enhancement.css?v=3">
+  <link rel="stylesheet" href="../assets/css/paddy-lidar.css?v=2">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/dg.svg">
+  <link rel="canonical" href="https://ghimiredeepak.com.np/case-studies/paddy-field-lidar.html">
+  <link rel="alternate" hreflang="en" href="https://ghimiredeepak.com.np/case-studies/paddy-field-lidar.html">
+  <link rel="alternate" hreflang="ne" href="https://ghimiredeepak.com.np/ne/case-studies/paddy-field-lidar.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ghimiredeepak.com.np/case-studies/paddy-field-lidar.html">
+  <meta property="og:title" content="Finding the edges of a rice field">
+  <meta property="og:description" content="A field-engineering case study using measured LiDAR point clouds, terrain maps, and cross-sections of raised banks from three paddy-field surveys.">
+  <meta property="og:image" content="https://ghimiredeepak.com.np/assets/images/projects/paddy-lidar/fieldwork.webp">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Deepak Ghimire, Ph.D. home">
+      <span class="brand-mark"><img src="../assets/images/deepak-portrait.jpg" alt="" width="43" height="43"></span>
+      <span>Deepak Ghimire, Ph.D.</span>
+    </a>
+    <span class="language-switch" role="group" aria-label="Language"><a class="active-lang" href="paddy-field-lidar.html" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a><span aria-hidden="true">|</span><a href="../ne/case-studies/paddy-field-lidar.html" lang="ne" hreflang="ne">नेपाली</a></span>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main menu">
+      <a href="../index.html">Home</a>
+      <a class="active" aria-current="location" href="../projects.html">Projects</a>
+      <a href="../publications.html">Publications</a>
+      <a href="../writing.html">Writing</a>
+      <a href="../gallery.html">Gallery</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </header>
+  <main id="main-content" class="enhance-study paddy-study" tabindex="-1">
+    <div class="study-nav"><a href="../projects.html#field-lidar">← All projects</a></div>
+    <p class="study-kicker">2025 · Agricultural robotics · KETI</p>
+    <h1>Finding the edges of a rice field</h1>
+    <div class="paddy-intro">
+      <p class="study-lead">A tractor needs to know where a workable field ends and a raised bank begins. I use LiDAR surveys from the KETI tractor trials to turn uneven terrain into a 3D map and measure how the ground rises at the edge.</p>
+      <figure>
+        <img src="../assets/images/projects/paddy-lidar/fieldwork.webp" width="936" height="242" alt="Two photographs from the KETI tractor field trials showing the tractor in a rutted paddy with patches of snow and raised ground at its boundary.">
+        <figcaption>KETI tractor field trials. The viewer uses separate LiDAR recordings.</figcaption>
+      </figure>
+    </div>
+
+    <section class="paddy-section" aria-labelledby="paddy-inspect" data-paddy data-source="../assets/data/paddy-lidar/" data-images="../assets/images/projects/paddy-lidar/">
+      <div class="paddy-heading">
+        <h2 id="paddy-inspect">Detected paddy edge</h2>
+        <div class="paddy-choices" role="group" aria-label="Choose a survey" data-surveys hidden>
+          <button type="button" data-scene="field" aria-pressed="true">Survey A</button>
+          <button type="button" data-scene="long" aria-pressed="false">Survey B</button>
+          <button type="button" data-scene="short" aria-pressed="false">Survey C</button>
+        </div>
+      </div>
+      <span class="paddy-status" role="status" data-status></span>
+      <div class="paddy-viewer">
+        <figure class="paddy-map-panel">
+          <figcaption><strong>Elevation map</strong><span data-dimensions></span></figcaption>
+          <div class="paddy-map" data-map>
+            <img src="../assets/images/projects/paddy-lidar/field-edge.webp" width="803" height="410" alt="An orange line traces the detected paddy edge along one side of the Survey A elevation map." data-map-image>
+            <svg class="paddy-map-edge" data-map-edge aria-hidden="true" hidden><path/><path/></svg>
+            <span class="paddy-marker" data-line hidden aria-hidden="true"></span>
+            <span class="paddy-map-bank" data-map-bank hidden aria-hidden="true"></span>
+          </div>
+          <p class="paddy-edge-key" data-static-edge><span aria-hidden="true"></span>Detected bank · Survey A</p>
+          <p class="paddy-edge-key" data-edge-info hidden><span aria-hidden="true"></span>Detected bank · <strong data-edge-result></strong></p>
+          <div class="paddy-key"><span>Relative height</span><span>−1.5 m</span><i aria-hidden="true"></i><span>+2.1 m</span><span class="paddy-no-data">No nearby returns</span></div>
+          <div class="paddy-control" data-slice-controls hidden>
+            <label for="paddy-cut">Distance along the field</label><output for="paddy-cut" data-distance></output>
+            <input type="range" id="paddy-cut" min="1" max="79" value="40" aria-controls="paddy-profile" aria-describedby="paddy-map-help">
+            <p id="paddy-map-help">Drag the line across the map or use the slider. The chart shows the ground along that line.</p>
+          </div>
+        </figure>
+        <figure class="paddy-cloud-panel">
+          <figcaption><strong>3D point cloud</strong><span data-count></span></figcaption>
+          <div class="paddy-cloud" data-cloud>
+            <img src="../assets/images/projects/paddy-lidar/field-cloud.webp" width="1000" height="530" alt="An oblique view of measured LiDAR points, colored by relative height. A raised bank surrounds the low field." data-cloud-image>
+            <canvas width="1000" height="530" role="img" aria-label="An oblique view of measured LiDAR points, colored by relative height. A raised bank surrounds the low field." aria-describedby="paddy-cloud-help" hidden></canvas>
+          </div>
+          <div class="paddy-control paddy-rotate" data-rotation-controls hidden>
+            <label for="paddy-yaw">Rotate</label><button type="button" data-reset>Reset view</button>
+            <input type="range" id="paddy-yaw" min="-180" max="180" value="17" aria-describedby="paddy-cloud-help">
+          </div>
+          <p class="paddy-help" id="paddy-cloud-help" data-rotation-help hidden>Drag or use the slider to rotate. The orange line traces the detected bank. Pale points mark the selected strip. Heights are exaggerated 3×.</p>
+        </figure>
+        <figure class="paddy-profile" id="paddy-profile" data-profile hidden>
+          <figcaption><strong>Height across the field</strong></figcaption>
+          <svg viewBox="0 0 520 213" role="img" aria-label="Relative height across the selected strip" aria-describedby="paddy-chart-help" data-height-label="Relative height (m)" data-across-label="Distance across (m)"></svg>
+          <div class="paddy-plot-key"><span>Terrain estimate</span><span>Measured cells</span></div>
+          <p class="paddy-help" id="paddy-chart-help">The teal line estimates ground height. Dots mark measured cells. The dashed line marks the bank rise, when found. Gaps indicate too few LiDAR returns.</p>
+        </figure>
+        <div class="paddy-result">
+          <h3>Reading the bank</h3>
+          <p>The orange line joins supported detections on the selected side of the field. Move the cut to see where it crosses that line and how steeply the ground rises.</p>
+          <p class="paddy-bank" data-bank hidden></p>
+        </div>
+      </div>
+      <noscript><p class="paddy-help">The elevation map and fieldwork photographs are available with JavaScript turned off. Enable JavaScript to rotate the cloud and move the cross-section.</p></noscript>
+    </section>
+
+    <section class="paddy-section paddy-field" aria-labelledby="paddy-fieldwork">
+      <div><h2 id="paddy-fieldwork">Field survey and 3D processing</h2><p>The tractor trials take the sensors off the bench and into rough paddies. Ruts, uneven soil, and sparse returns make it important to align the survey and distinguish measured terrain from gaps. My work covers point-cloud alignment, ground extraction, and cross-section analysis.</p></div>
+      <figure>
+        <img src="../assets/images/projects/paddy-lidar/tractor-sensors.webp" width="1260" height="524" alt="Photos from the tractor trials. The center view labels LiDAR, IMU, GPS, radar and cameras on the instrumented tractor." loading="lazy" decoding="async">
+        <figcaption>The instrumented tractor from the field-trial report. This terrain analysis uses the LiDAR point clouds.</figcaption>
+      </figure>
+    </section>
+
+    <section class="paddy-section" aria-labelledby="paddy-pipeline">
+      <h2 id="paddy-pipeline">From measured points to a field profile</h2>
+      <ol class="paddy-steps">
+        <li><h3>Align the survey</h3><p>SLAM registers successive scans as the tractor moves. Rotate the combined point cloud to align it with the field, then crop away distant returns.</p></li>
+        <li><h3>Extract the ground</h3><p>Divide the crop into 10 cm cells and keep the lowest return in each occupied cell. This reduces the effect of taller vegetation and objects above the ground.</p></li>
+        <li><h3>Preserve gaps</h3><p>Fill only within 55 cm of an observed cell and smooth locally. Keep gaps farther from the measurements visible.</p></li>
+        <li><h3>Trace the bank</h3><p>Find the steepest supported rise on each cut near the expected bank. Join runs of nearby detections into the orange edge, leaving breaks where the detections stop or jump sideways.</p></li>
+      </ol>
+    </section>
+
+    <section class="paddy-section paddy-validation" aria-labelledby="paddy-check">
+      <div><h2 id="paddy-check">Checking the terrain surface</h2><p>I removed groups of measured cells in 40 cm blocks, rebuilt each surface, then compared the estimated heights with the held-out LiDAR values.</p><p>In a separate check, the bank rule finds a rise in all 45 cuts through the middle fifth of the three surveys. It searches near the expected bank for a rise of at least 40 cm over roughly 1.4 m and requires a nearby measured cell.</p><p>These checks measure interpolation and whether the rise persists across cuts. Measuring absolute bank-position error would require surveyed bank positions.</p></div>
+      <table>
+        <caption class="paddy-status">Checking the terrain surface</caption>
+        <thead><tr><th scope="col" aria-label="Survey"></th><th scope="col">Original points</th><th scope="col" title="Share of 10 cm cells with a measured return before filling">Cells with LiDAR</th><th scope="col">Mean height error</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Survey A</th><td>1.62M</td><td>44.4%</td><td>3.4 cm</td></tr>
+          <tr><th scope="row">Survey B</th><td>9.36M</td><td>85.2%</td><td>3.6 cm</td></tr>
+          <tr><th scope="row">Survey C</th><td>9.57M</td><td>82.4%</td><td>2.7 cm</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Deepak Ghimire, Ph.D. - Computer Vision, Edge AI, Robotics, and Autonomous Systems</p>
+    <p class="copyright">© 2026 Deepak Ghimire. All rights reserved.</p>
+  </footer>
+  <script src="../assets/js/main.js?v=22"></script>
+  <script src="../assets/js/paddy-lidar.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="तीनवटा वास्तविक LiDAR सर्वेक्षणबाट धानखेतको त्रिआयामिक नक्सा, सतहको उचाइ र आलीको ढलान कसरी निकालिन्छ भन्ने परियोजना।">
+  <title>धानखेतको आली पत्ता लगाउने | डा. दीपक घिमिरे</title>
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=7">
+  <link rel="stylesheet" href="../../assets/css/redesign.css?v=97">
+  <link rel="stylesheet" href="../../assets/css/pages.css?v=1">
+  <link rel="stylesheet" href="../../assets/css/enhancement.css?v=3">
+  <link rel="stylesheet" href="../../assets/css/paddy-lidar.css?v=2">
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/dg.svg">
+  <link rel="canonical" href="https://ghimiredeepak.com.np/ne/case-studies/paddy-field-lidar.html">
+  <link rel="alternate" hreflang="en" href="https://ghimiredeepak.com.np/case-studies/paddy-field-lidar.html">
+  <link rel="alternate" hreflang="ne" href="https://ghimiredeepak.com.np/ne/case-studies/paddy-field-lidar.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ghimiredeepak.com.np/ne/case-studies/paddy-field-lidar.html">
+  <meta property="og:title" content="धानखेतको आली पत्ता लगाउने">
+  <meta property="og:description" content="तीनवटा वास्तविक LiDAR सर्वेक्षणबाट धानखेतको त्रिआयामिक नक्सा, सतहको उचाइ र आलीको ढलान कसरी निकालिन्छ भन्ने परियोजना।">
+  <meta property="og:image" content="https://ghimiredeepak.com.np/assets/images/projects/paddy-lidar/fieldwork.webp">
+  <link rel="preload" href="../../assets/fonts/noto-sans-devanagari-variable.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">सीधै पढ्न जानुहोस्</a>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="दीपक घिमिरेको गृहपृष्ठ">
+      <span class="brand-mark"><img src="../../assets/images/deepak-portrait.jpg" alt="" width="43" height="43"></span>
+      <span>डा. दीपक घिमिरे</span>
+    </a>
+    <span class="language-switch" role="group" aria-label="भाषा"><a href="../../case-studies/paddy-field-lidar.html" lang="en" hreflang="en" aria-label="English">EN</a><span aria-hidden="true">|</span><a class="active-lang" href="paddy-field-lidar.html" lang="ne" hreflang="ne" aria-current="page">नेपाली</a></span>
+    <button class="nav-toggle" aria-label="मेनु खोल्नुहोस्" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="मुख्य मेनु">
+      <a href="../index.html">गृहपृष्ठ</a>
+      <a class="active" aria-current="location" href="../projects.html">परियोजना</a>
+      <a href="../publications.html">प्रकाशन</a>
+      <a href="../writing.html">लेख</a>
+      <a href="../gallery.html">फोटो</a>
+      <a href="../contact.html">सम्पर्क</a>
+    </nav>
+  </header>
+  <main id="main-content" class="enhance-study paddy-study" tabindex="-1">
+    <div class="study-nav"><a href="../projects.html#field-lidar">← सबै परियोजना</a></div>
+    <p class="study-kicker">२०२५ · कृषि रोबोटिक्स · KETI</p>
+    <h1>धानखेतको आली पत्ता लगाउने</h1>
+    <div class="paddy-intro">
+      <p class="study-lead">ट्र्याक्टरले जोत्न मिल्ने जमिन कहाँ सकिन्छ र आली कहाँ सुरु हुन्छ भन्ने छुट्याउनुपर्छ। KETI को ट्र्याक्टर परीक्षणमा सङ्कलन गरिएका LiDAR बिन्दुबाट म खेतको त्रिआयामिक नक्सा बनाउँछु र किनारमा जमिन कसरी उचालिन्छ भन्ने मापन गर्छु।</p>
+      <figure>
+        <img src="../../assets/images/projects/paddy-lidar/fieldwork.webp" width="936" height="242" alt="KETI को मैदानी परीक्षणका दुई तस्बिरमा पाङ्ग्राका डोब र हिउँका टुक्रा भएको धानखेतमा ट्र्याक्टर देखिन्छ।">
+        <figcaption>KETI को ट्र्याक्टर परीक्षण। नक्साका लागि छुट्टै LiDAR रेकर्डिङ प्रयोग गरिएको छ।</figcaption>
+      </figure>
+    </div>
+
+    <section class="paddy-section" aria-labelledby="paddy-inspect" data-paddy data-source="../../assets/data/paddy-lidar/" data-images="../../assets/images/projects/paddy-lidar/">
+      <div class="paddy-heading">
+        <h2 id="paddy-inspect">पत्ता लागेको धानखेतको आली</h2>
+        <div class="paddy-choices" role="group" aria-label="सर्वेक्षण छान्नुहोस्" data-surveys hidden>
+          <button type="button" data-scene="field" aria-pressed="true">सर्वेक्षण क</button>
+          <button type="button" data-scene="long" aria-pressed="false">सर्वेक्षण ख</button>
+          <button type="button" data-scene="short" aria-pressed="false">सर्वेक्षण ग</button>
+        </div>
+      </div>
+      <span class="paddy-status" role="status" data-status></span>
+      <div class="paddy-viewer">
+        <figure class="paddy-map-panel">
+          <figcaption><strong>उचाइ नक्सा</strong><span data-dimensions></span></figcaption>
+          <div class="paddy-map" data-map>
+            <img src="../../assets/images/projects/paddy-lidar/field-edge.webp" width="803" height="410" alt="सर्वेक्षण कको उचाइ नक्सामा सुन्तला रेखाले खेतको एकातिर पत्ता लागेको आली देखाउँछ।" data-map-image>
+            <svg class="paddy-map-edge" data-map-edge aria-hidden="true" hidden><path/><path/></svg>
+            <span class="paddy-marker" data-line hidden aria-hidden="true"></span>
+            <span class="paddy-map-bank" data-map-bank hidden aria-hidden="true"></span>
+          </div>
+          <p class="paddy-edge-key" data-static-edge><span aria-hidden="true"></span>पत्ता लागेको आली · सर्वेक्षण क</p>
+          <p class="paddy-edge-key" data-edge-info hidden><span aria-hidden="true"></span>पत्ता लागेको आली · <strong data-edge-result></strong></p>
+          <div class="paddy-key"><span>सापेक्ष उचाइ</span><span>−१.५ मि.</span><i aria-hidden="true"></i><span>+२.१ मि.</span><span class="paddy-no-data">नजिकै मापन छैन</span></div>
+          <div class="paddy-control" data-slice-controls hidden>
+            <label for="paddy-cut">खेतको लम्बाइतर्फ दूरी</label><output for="paddy-cut" data-distance></output>
+            <input type="range" id="paddy-cut" min="1" max="79" value="40" aria-controls="paddy-profile" aria-describedby="paddy-map-help">
+            <p id="paddy-map-help">नक्साको रेखा दायाँ वा बायाँ सार्नुहोस्, वा तलको स्लाइडर चलाउनुहोस्। ग्राफमा त्यही रेखामुनिको जमिन देखिन्छ।</p>
+          </div>
+        </figure>
+        <figure class="paddy-cloud-panel">
+          <figcaption><strong>त्रिआयामिक बिन्दु समूह</strong><span data-count></span></figcaption>
+          <div class="paddy-cloud" data-cloud>
+            <img src="../../assets/images/projects/paddy-lidar/field-cloud.webp" width="1000" height="530" alt="तिरछो दृश्यमा होचो खेत र त्यसलाई घेर्ने अग्ला आली। LiDAR बिन्दुको रङ सापेक्ष उचाइअनुसार बदलिन्छ।" data-cloud-image>
+            <canvas width="1000" height="530" role="img" aria-label="तिरछो दृश्यमा होचो खेत र त्यसलाई घेर्ने अग्ला आली। LiDAR बिन्दुको रङ सापेक्ष उचाइअनुसार बदलिन्छ।" aria-describedby="paddy-cloud-help" hidden></canvas>
+          </div>
+          <div class="paddy-control paddy-rotate" data-rotation-controls hidden>
+            <label for="paddy-yaw">दृश्य घुमाउनुहोस्</label><button type="button" data-reset>सुरुको दृश्य</button>
+            <input type="range" id="paddy-yaw" min="-180" max="180" value="17" aria-describedby="paddy-cloud-help">
+          </div>
+          <p class="paddy-help" id="paddy-cloud-help" data-rotation-help hidden>दृश्य तानेर वा स्लाइडर चलाएर घुमाउनुहोस्। सुन्तला रेखाले पत्ता लागेको आली र हलुका बिन्दुले छानिएको भाग देखाउँछन्। उचाइ तीन गुणा बढाएर देखाइएको छ।</p>
+        </figure>
+        <figure class="paddy-profile" id="paddy-profile" data-profile hidden>
+          <figcaption><strong>खेतको चौडाइतर्फ उचाइ</strong></figcaption>
+          <svg viewBox="0 0 520 213" role="img" aria-label="छानिएको रेखामा खेतको चौडाइतर्फ सापेक्ष उचाइ" aria-describedby="paddy-chart-help" data-height-label="सापेक्ष उचाइ (मि.)" data-across-label="चौडाइतर्फ दूरी (मि.)"></svg>
+          <div class="paddy-plot-key"><span>सतहको अनुमान</span><span>मापन भएका कोष</span></div>
+          <p class="paddy-help" id="paddy-chart-help">नीलहरियो रेखाले अनुमानित उचाइ र थोप्लाले मापन भएका कोष देखाउँछन्। आली भेटिएमा टुक्रे ठाडो रेखाले त्यसको उकालो देखाउँछ। मापन कम भएका ठाउँमा उचाइको रेखा टुट्छ।</p>
+        </figure>
+        <div class="paddy-result">
+          <h3>आलीको ढलान बुझ्ने</h3>
+          <p>सुन्तला रेखाले खेतको छानिएको किनारमा मापनबाट भेटिएका उकालाहरू जोड्छ। काटरेखा सार्दा त्यसले आलीलाई कहाँ काट्छ र त्यहाँ जमिन कति उचालिन्छ भन्ने देखिन्छ।</p>
+          <p class="paddy-bank" data-bank hidden></p>
+        </div>
+      </div>
+      <noscript><p class="paddy-help">JavaScript बन्द हुँदा पनि उचाइ नक्सा र खेतका तस्बिर हेर्न मिल्छ। त्रिआयामिक दृश्य घुमाउन र काटरेखा सार्न JavaScript खोल्नुहोस्।</p></noscript>
+    </section>
+
+    <section class="paddy-section paddy-field" aria-labelledby="paddy-fieldwork">
+      <div><h2 id="paddy-fieldwork">मैदानी सर्वेक्षण र त्रिआयामिक प्रशोधन</h2><p>ट्र्याक्टर परीक्षणले सेन्सरलाई प्रयोगशालाबाट उबडखाबड धानखेतमा पुर्‍याउँछ। पाङ्ग्राका डोब, असमान सतह र कतै कम मापन भएकाले बिन्दुहरू मिलाउन र मापन भएका भागलाई खाली ठाउँबाट छुट्याउनुपर्छ। मेरो काममा बिन्दु समूहको दिशा मिलाउने, जमिनको सतह निकाल्ने र काटरेखा विश्लेषण गर्ने पर्छन्।</p></div>
+      <figure>
+        <img src="../../assets/images/projects/paddy-lidar/tractor-sensors.webp" width="1260" height="524" alt="मैदानी परीक्षणका तस्बिर। बीचको तस्बिरमा ट्र्याक्टरमा जडित LiDAR, IMU, GPS, रडार र क्यामेरा देखाइएका छन्।" loading="lazy" decoding="async">
+        <figcaption>परीक्षण प्रतिवेदनमा देखाइएको सेन्सरसहितको ट्र्याक्टर। यस विश्लेषणमा LiDAR का बिन्दु प्रयोग हुन्छन्।</figcaption>
+      </figure>
+    </section>
+
+    <section class="paddy-section" aria-labelledby="paddy-pipeline">
+      <h2 id="paddy-pipeline">मापन गरिएका बिन्दुबाट खेतको काटरेखासम्म</h2>
+      <ol class="paddy-steps">
+        <li><h3>सर्वेक्षणको दिशा मिलाउने</h3><p>ट्र्याक्टर चल्दा SLAM ले एकपछि अर्को स्क्यान मिलाउँछ। जोडिएका बिन्दुलाई खेतको दिशाअनुसार घुमाएर टाढाका बिन्दु हटाइन्छन्।</p></li>
+        <li><h3>जमिनको सतह छुट्याउने</h3><p>खेतलाई १० सेन्टिमिटरका वर्गमा बाँडिन्छ। बिन्दु भएका हरेक वर्गको सबैभन्दा होचो मापन राख्दा बोटबिरुवा र अग्ला वस्तुको असर घट्छ।</p></li>
+        <li><h3>खाली भाग देखाउने</h3><p>मापन भएको कोषबाट ५५ सेन्टिमिटरभित्र मात्र उचाइ अनुमान गरिन्छ र सतहलाई हल्का सम्याइन्छ। त्यसभन्दा टाढाका खाली ठाउँ खुलै देखाइन्छन्।</p></li>
+        <li><h3>आलीको रेखा बनाउने</h3><p>आली हुने भागमा हरेक काटरेखाको सबैभन्दा ठाडो उकालो खोजिन्छ। नजिकका उकालाहरू सुन्तला रेखाले जोडिन्छन्। उकालो हराएमा वा एकाएक छेउ सरेमा रेखा टुट्छ।</p></li>
+      </ol>
+    </section>
+
+    <section class="paddy-section paddy-validation" aria-labelledby="paddy-check">
+      <div><h2 id="paddy-check">सतहको अनुमान जाँच्ने</h2><p>मापन भएका केही कोषलाई ४० सेन्टिमिटरका समूहमा हटाएँ। फेरि सतह बनाएर अनुमानित उचाइलाई हटाइएका LiDAR मापनसँग तुलना गरेँ।</p><p>अर्को जाँचमा, तीनवटै सर्वेक्षणको बीचको पाँचौँ भागका ४५ वटै काटरेखामा आलीतर्फको उकालो भेटियो। विधिले आली हुने भागमा करिब १.४ मिटरभित्र कम्तीमा ४० सेन्टिमिटर उचाइ बढेको र नजिकै प्रत्यक्ष मापन भएको खोज्छ।</p><p>यी जाँचले खाली भागको उचाइ अनुमान र फरक काटरेखामा उकालो दोहोरिएको देखाउँछन्। आलीको स्थान कति सही छ भनेर नाप्न छुट्टै भूसर्वेक्षण चाहिन्छ।</p></div>
+      <table>
+        <caption class="paddy-status">सतहको अनुमान जाँच्ने</caption>
+        <thead><tr><th scope="col" aria-label="सर्वेक्षण"></th><th scope="col">मूल बिन्दु</th><th scope="col" title="खाली ठाउँ भर्नुअघि मापन भएका १० सेन्टिमिटरका कोषको प्रतिशत">LiDAR मापन भएका कोष</th><th scope="col">औसत उचाइ त्रुटि</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">सर्वेक्षण क</th><td>१.६२ मिलियन</td><td>४४.४%</td><td>३.४ सेमि.</td></tr>
+          <tr><th scope="row">सर्वेक्षण ख</th><td>९.३६ मिलियन</td><td>८५.२%</td><td>३.६ सेमि.</td></tr>
+          <tr><th scope="row">सर्वेक्षण ग</th><td>९.५७ मिलियन</td><td>८२.४%</td><td>२.७ सेमि.</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>डा. दीपक घिमिरे · कम्प्युटर भिजन, एज एआई, रोबोटिक्स र स्वचालित प्रणाली</p>
+    <p class="copyright">© २०२६ दीपक घिमिरे। सर्वाधिकार सुरक्षित।</p>
+  </footer>
+  <script src="../../assets/js/main.js?v=22"></script>
+  <script src="../../assets/js/paddy-lidar.js?v=2"></script>
+</body>
+</html>
