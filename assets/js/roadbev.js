@@ -10,11 +10,17 @@
   const photo = viewer.querySelector('.road-photo img');
   const photoLine = viewer.querySelector('.road-line');
   const photoPanel = photo.closest('.road-photo');
+  const nearStrip = photoPanel.querySelector('.road-lidar-strip');
+  const pointMarks = pixels => pixels.map(([x,y]) => `M${x},${y}v0.1`).join('');
   const chart = viewer.querySelector('.road-chart');
   const cameraLabel = viewer.querySelector('[data-frame]');
   const stripHeights = viewer.querySelector('[data-strip-heights]');
   const stripCount = viewer.querySelector('[data-strip-count]');
   const stripError = viewer.querySelector('[data-strip-error]');
+  const profileStart = 1;
+  const stereoStart = 2.16;
+  const stereoEnd = 7.08;
+  const cellSize = 0.03;
   const ns = 'http://www.w3.org/2000/svg';
   const create = (tag, attrs, content = '') => {
     const elem = document.createElementNS(ns,tag);
@@ -33,18 +39,17 @@
     viewer.querySelectorAll('[data-mode]').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
     });
-    render.src = viewer.dataset.base + frame.stamp + '-' + mode + (error ? '.png' : '.webp');
+    render.src = viewer.dataset.base + frame.stamp + '-' + mode + (error ? '.png' : '.webp') + '?v=2';
     const label = viewer.querySelector('[data-mode="'+mode+'"]').textContent;
     render.alt = photo.alt + ' · ' + label;
-    render.parentElement.classList.toggle('road-residual',error);
     scale.classList.toggle('road-error-key',error);
     const unit = ne ? ' सेमि' : ' cm';
     viewer.querySelector('[data-scale-min]').textContent = format(error ? 0 : -6,0) + unit;
     viewer.querySelector('[data-scale-max]').textContent = format(error ? 2 : 16,0) + '+' + unit;
     const notes = {
-      surface: ne ? 'उचाइ ६ गुणा ठूलो देखाइएको छ।' : 'Vertical relief exaggerated 6×.',
-      lidar: ne ? 'सोही कोण र मापनमा लाइडारले मापन गरेका कोषहरू।' : 'LiDAR-measured cells, at the same angle and scale.',
-      error: ne ? 'बायाँबाट दायाँ दूरी २.१६–७.०८ मि। खरानी रङमा मापन उपलब्ध छैन।' : 'Near to far, left to right (2.16–7.08 m). Grey cells have no reference.'
+      surface: ne ? 'बायाँका थोप्लाले लाइडारको मापन देखाउँछन्। स्टेरियो सतह २.१६ मिटरबाट सुरु हुन्छ। उचाइ ६ गुणा ठूलो देखाइएको छ।' : 'Dots on the left show LiDAR heights. The stereo surface starts at 2.16 m. Vertical relief is exaggerated 6×.',
+      lidar: ne ? '१ देखि ७.०८ मिटरसम्मका लाइडार मापन। टुटेको रेखाले स्टेरियो ग्रिडको सुरु देखाउँछ।' : 'Measured LiDAR heights from 1 to 7.08 m. The dashed line marks the start of the stereo grid.',
+      error: ne ? 'बायाँका थोप्लाले लाइडार मापन भएका स्थान देखाउँछन्। त्रुटिको रङ २.१६ मिटरबाट सुरु हुन्छ। खरानी रङका कोषमा मापन छैन।' : 'Dots on the left mark LiDAR coverage. Error colours start at 2.16 m. Grey cells have no reference.'
     };
     const mean = ne ? 'औसत निरपेक्ष त्रुटि ' : 'Frame MAE ';
     viewer.querySelector('[data-render-note]').textContent = notes[mode] + ' ' + mean + format(result.mae,2) + unit + (ne ? '।' : '.');
@@ -77,10 +82,11 @@
     range.setAttribute('aria-valuetext',offset);
     viewer.querySelector('output').textContent = offset;
     photoLine.setAttribute('points',track.pixels.map(p => p.join(',')).join(' '));
+    nearStrip.setAttribute('d',pointMarks(track.nearPixels));
     cameraLabel.textContent = frame.stamp;
     showStripMeasurements(track);
     chart.replaceChildren();
-    const heights = frame.tracks.flatMap(t => [...t.pred, ...t.lidar.filter(Number.isFinite)]);
+    const heights = frame.tracks.flatMap(t => [...t.pred, ...t.lidar.filter(Number.isFinite), ...t.nearLidar.map(point => point[1])]);
     const bottom = Math.floor(Math.min(...heights)/5)*5;
     const top = Math.max(bottom+5, Math.ceil(Math.max(...heights)/5)*5);
     const width = chart.clientWidth;
@@ -88,15 +94,22 @@
     chart.setAttribute('viewBox', `0 0 ${width} ${height}`);
     const left = 28;
     const right = width - 20;
-    const x = i => left + (right-left)*i/(track.pred.length-1);
+    const x = distance => left + (right-left)*(distance-profileStart)/(stereoEnd-profileStart);
+    const cellX = i => x(stereoStart + (i+0.5)*cellSize);
     const y = h => 9 + (height-34)*(top-h)/(top-bottom);
+    create('rect',{x:left,y:y(top),width:x(stereoStart)-left,height:y(bottom)-y(top),fill:'#f5eadb'});
     for (let h=bottom; h<=top; h+=5) {
       create('line',{x1:left,y1:y(h),x2:right,y2:y(h),stroke:'#d9e3e3'});
       create('text',{x:left-7,y:y(h)+4,'text-anchor':'end'},format(h,0));
     }
-    for (const i of [0,61,128,163]) create('text',{x:x(i),y:height-5,'text-anchor':'middle'},format(2.175+0.03*i,1));
-    create('polyline',{points:track.pred.map((h,i)=>x(i)+','+y(h)).join(' '),fill:'none',stroke:'#08736c','stroke-width':2.6});
-    track.lidar.forEach((h,i) => { if (h!==null) create('circle',{cx:x(i),cy:y(h),r:1.9,fill:'#b14c1f'}); });
+    create('line',{x1:x(stereoStart),x2:x(stereoStart),y1:y(top),y2:y(bottom)+3,stroke:'#846847','stroke-dasharray':'4 3'});
+    for (const distance of [profileStart,stereoStart,4,6,stereoEnd]) {
+      create('text',{x:x(distance),y:height-5,'text-anchor':'middle'},format(distance,Number.isInteger(distance) ? 0 : 2));
+    }
+    create('polyline',{points:track.pred.map((h,i)=>cellX(i)+','+y(h)).join(' '),fill:'none',stroke:'#08736c','stroke-width':2.6});
+    const lidarDot = (cx,h) => create('circle',{cx,cy:y(h),r:1.9,fill:'#b14c1f'});
+    track.nearLidar.forEach(([distance,h]) => lidarDot(x(distance),h));
+    track.lidar.forEach((h,i) => { if (h!==null) lidarDot(cellX(i),h); });
   }
   function selectTrackAt(event) {
     // All strips are projected into the camera SVG's coordinate system.
@@ -105,7 +118,7 @@
     let closest = 0;
     let best = Infinity;
     data[scene].tracks.forEach((track, index) => {
-      for (const [x,y] of track.pixels) {
+      for (const [x,y] of [...track.pixels, ...track.nearPixels]) {
         const distance = (point.x-x)**2 + (point.y-y)**2;
         if (distance < best) {
           best = distance;
@@ -149,6 +162,14 @@
     photo.src=viewer.dataset.base+data[i].stamp+'.webp';
     photo.alt=btn.textContent.trim();
     viewer.querySelector('.road-area').setAttribute('points',data[i].outline.map(p=>p.join(',')).join(' '));
+    const boundary = data[i].nearBoundary;
+    const vertices = points => points.map(p=>p.join(',')).join(' ');
+    photoPanel.querySelector('.road-near-area').setAttribute('points',vertices([...boundary,...data[i].nearEdge]));
+    photoPanel.querySelector('.road-near-boundary').setAttribute('points',vertices(boundary));
+    photoPanel.querySelector('.road-lidar-points').setAttribute('d',pointMarks(data[i].nearPixels));
+    const marker = photoPanel.querySelector('.road-depth-marker');
+    marker.setAttribute('x',boundary[0][0]+6);
+    marker.setAttribute('y',boundary[0][1]-10);
     showSurface();
     draw();
   }
@@ -158,7 +179,7 @@
     showSurface();
   }));
   range.addEventListener('input',draw);
-  viewer.querySelectorAll('[data-controls]').forEach(el=>el.hidden=false);
+  viewer.querySelectorAll('[data-controls]').forEach(el=>el.removeAttribute('hidden'));
   select(0);
   new ResizeObserver(draw).observe(chart);
 })();
