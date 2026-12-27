@@ -8,7 +8,8 @@
   <link rel="stylesheet" href="assets/css/styles.css?v=7">
   <link rel="stylesheet" href="assets/css/redesign.css?v=97">
   <link rel="stylesheet" href="assets/css/pages.css?v=1">
-  <link rel="stylesheet" href="assets/css/projects.css?v=10">
+  <link rel="stylesheet" href="assets/css/projects.css?v=11">
+  <link rel="stylesheet" href="assets/css/research-feature.css?v=2">
   <link rel="icon" type="image/svg+xml" href="assets/images/dg.svg">
   <link rel="canonical" href="https://ghimiredeepak.com.np/projects.html">
   <link rel="alternate" hreflang="en" href="https://ghimiredeepak.com.np/projects.html">
@@ -43,6 +44,7 @@
       <h1>Selected projects</h1>
       <p class="project-scope">These case studies highlight my main contributions, including my role in larger team projects.</p>
       <nav aria-label="Project sections">
+        <a href="#ocspruner">Model compression</a>
         <a href="#systems">Fire &amp; smoke</a>
         <a href="#kimchi">Factory &amp; field</a>
         <a href="#perception">LiDAR &amp; 3D</a>
@@ -52,6 +54,23 @@
       </nav>
       <nav id="project-list" aria-label="Project directory" hidden></nav>
     </div>
+
+    <article class="research-feature" id="ocspruner" aria-labelledby="ocs-title">
+      <div>
+        <p class="case-meta">Featured research · Soongsil University and KETI <span>2022–2027</span></p>
+        <h2 id="ocs-title">When can we shrink a neural network?</h2>
+        <p class="research-feature-summary">From choosing which filters to remove to deciding when a network is ready to prune, this work follows smaller models through to deployment. OCSPruner runs ResNet-50 inference <strong>1.93× faster</strong> on Jetson Xavier NX, with ImageNet top-1 accuracy changing from 76.29% to 75.49%. Road reconstruction and landslide mapping test what happens when small spatial errors matter.</p>
+        <p class="research-feature-latest"><strong>ICLR 2027</strong> <a href="case-studies/structured-pruning.html#lavic-demo">Explore LAVIC’s visual-token benchmarks <span aria-hidden="true">→</span></a></p>
+        <a class="research-feature-action" href="case-studies/structured-pruning.html">Project details <span aria-hidden="true">→</span></a>
+      </div>
+      <figure>
+        <div class="research-feature-pair">
+          <img src="assets/images/projects/pruning/geo-reference.webp" width="225" height="225" alt="Reference landslide scars in yellow" loading="lazy" decoding="async">
+          <img src="assets/images/projects/pruning/geo-25.webp" width="225" height="225" alt="Predicted landslide scars in magenta" loading="lazy" decoding="async">
+        </div>
+        <figcaption>GeoBASP · Reference and prediction in the Koshi Basin</figcaption>
+      </figure>
+    </article>
 
     <section id="systems" aria-label="Vision systems">
       <article class="feature-study" id="fire-smoke" aria-labelledby="fire-title">
@@ -358,25 +377,6 @@
           <div>
             <details class="project-notes"><summary>How I tested the boards</summary><p>For the 36 tests, I varied the frame rates for tracking and segmentation on Jetson Nano and AGX Orin. Each test lasted two minutes. I measured tracking quality with HOTA, segmentation quality with mean IoU and peak memory use with the workers’ combined resident set size (RSS).</p><p>The six-frame-per-second comparison used two separate 60-second runs on Jetson Nano. The tracker finished 714 of 720 frames on time alone and 611 of 720 alongside segmentation. Segmentation finished all 720 on time.</p><p>In earlier work at BeEmotion.ai (2018–2022), I benchmarked nine inference engines on Raspberry Pi and Jetson Nano.</p></details>
             <div class="evidence"><a href="https://github.com/ghimiredhikura/arm-vision-limits" target="_blank" rel="noopener">Data and scripts<span aria-hidden="true">↗</span></a><a href="https://github.com/ghimiredhikura/arm-edge-runtime-selection" target="_blank" rel="noopener">Runtime comparison<span aria-hidden="true">↗</span></a></div>
-          </div>
-        </article>
-        <article id="ocspruner" aria-labelledby="ocs-title">
-          <p class="case-meta">OCSPruner<span>2023–2026</span></p>
-          <h3 id="ocs-title">When can we shrink a neural network?</h3>
-          <p>Building on my research at Soongsil University, I co-developed OCSPruner. It checks which channels to keep during training. Once the selection stabilizes, it removes the rest and continues training the smaller network.</p>
-          <figure class="edge-result">
-            <button type="button" class="project-photo" data-full-image="assets/images/projects/channel-pruning.svg?v=2" data-image-title="Each plane represents a channel. Once the selection stabilizes, OCSPruner removes the dashed planes and trains the remaining channels. Channel counts are illustrative." aria-label="Enlarge the channel pruning diagram">
-              <img src="assets/images/projects/channel-pruning.svg?v=2" width="360" height="216" loading="lazy" alt="Example of pruning a layer. Dashed planes mark channels to remove. The remaining channels form a smaller layer.">
-            </button>
-            <div class="latency-plot">
-              <div><span>Original</span><i></i><b>256.9 ms</b></div>
-              <div><span>Pruned</span><i></i><b>133.1 ms</b></div>
-            </div>
-            <figcaption>Pruning ResNet‑50 gave a <strong>1.93× speedup</strong> on Jetson Xavier NX. Each bar shows the mean time for 16 images over 200 runs.</figcaption>
-          </figure>
-          <div>
-            <details class="project-notes"><summary>How did accuracy change?</summary><p>This version required 57% fewer floating-point operations. ImageNet top-1 accuracy changed from 76.29% to 75.49%, a drop of 0.80 percentage points. The chart shows measured batch latency on the device.</p></details>
-            <div class="evidence"><a href="https://github.com/ghimiredhikura/OCSPruner" target="_blank" rel="noopener">Code and models<span aria-hidden="true">↗</span></a><a href="https://arxiv.org/pdf/2501.13439" target="_blank" rel="noopener">Benchmark tables<span aria-hidden="true">↗</span></a></div>
           </div>
         </article>
       </div>

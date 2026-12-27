@@ -8,7 +8,8 @@
   <link rel="stylesheet" href="../assets/css/styles.css?v=7">
   <link rel="stylesheet" href="../assets/css/redesign.css?v=97">
   <link rel="stylesheet" href="../assets/css/pages.css?v=1">
-  <link rel="stylesheet" href="../assets/css/projects.css?v=10">
+  <link rel="stylesheet" href="../assets/css/projects.css?v=11">
+  <link rel="stylesheet" href="../assets/css/research-feature.css?v=2">
   <link rel="icon" type="image/svg+xml" href="../assets/images/dg.svg">
   <link rel="canonical" href="https://ghimiredeepak.com.np/ne/projects.html">
   <link rel="alternate" hreflang="en" href="https://ghimiredeepak.com.np/projects.html">
@@ -44,6 +45,7 @@
       <h1>छानिएका परियोजना</h1>
       <p class="project-scope">यहाँ मेरा मुख्य योगदान र ठूला सामूहिक परियोजनामा मेरो भूमिका प्रस्तुत गरिएको छ।</p>
       <nav aria-label="परियोजनाका खण्डहरू">
+        <a href="#ocspruner">मोडेल छँटाइ</a>
         <a href="#systems">आगो र धुवाँ</a>
         <a href="#kimchi">कारखाना र कृषि</a>
         <a href="#perception">LiDAR र थ्रीडी</a>
@@ -53,6 +55,23 @@
       </nav>
       <nav id="project-list" aria-label="परियोजना सूची" hidden></nav>
     </div>
+
+    <article class="research-feature" id="ocspruner" aria-labelledby="ocs-title">
+      <div>
+        <p class="case-meta">प्रमुख अनुसन्धान · सुङ्सिल विश्वविद्यालय र KETI <span>२०२२–२०२७</span></p>
+        <h2 id="ocs-title">न्युरल नेटवर्क कहिले सानो बनाउन सकिन्छ?</h2>
+        <p class="research-feature-summary">कुन फिल्टर कहिले हटाउने भन्ने विधिदेखि साना मोडेलको व्यावहारिक परीक्षणसम्म यो अनुसन्धान फैलिएको छ। OCSPruner ले छाँटेको ResNet-50 Jetson Xavier NX मा <strong>१.९३ गुणा छिटो</strong> चल्छ र ImageNet मा पहिलो अनुमानको शुद्धता ७६.२९% बाट ७५.४९% मा पुग्छ। सडकको उचाइ र पहिरो नक्साङ्कनमा सानो स्थानगत त्रुटिले पनि नतिजामा कस्तो असर गर्छ भन्ने जाँचिन्छ।</p>
+        <p class="research-feature-latest"><strong>ICLR २०२७</strong> <a href="case-studies/structured-pruning.html#lavic-demo">LAVIC को दृश्य टोकन परीक्षण हेर्नुहोस् <span aria-hidden="true">→</span></a></p>
+        <a class="research-feature-action" href="case-studies/structured-pruning.html">परियोजनाको विवरण <span aria-hidden="true">→</span></a>
+      </div>
+      <figure>
+        <div class="research-feature-pair">
+          <img src="../assets/images/projects/pruning/geo-reference.webp" width="225" height="225" alt="सन्दर्भ पहिरो पहेँलो रङमा" loading="lazy" decoding="async">
+          <img src="../assets/images/projects/pruning/geo-25.webp" width="225" height="225" alt="मोडेलले अनुमान गरेका पहिरो गुलाबी रङमा" loading="lazy" decoding="async">
+        </div>
+        <figcaption>GeoBASP · कोशी जलाधारको सन्दर्भ र अनुमान</figcaption>
+      </figure>
+    </article>
 
     <section id="systems" aria-label="कम्प्युटर दृष्टिमा आधारित प्रणाली">
       <article class="feature-study" id="fire-smoke" aria-labelledby="fire-title">
@@ -359,25 +378,6 @@
           <div>
             <details class="project-notes"><summary>परीक्षण कसरी गरेँ?</summary><p>Jetson Nano र AGX Orin मा दुवै कामको फ्रेम दर फरक पारेर दुई मिनेटका ३६ परीक्षण गरेँ। मानिस पछ्याउने कामको गुणस्तर HOTA बाट र दृश्यका भाग छुट्याउने कामको गुणस्तर औसत IoU बाट नापेँ। मेमोरीका लागि सबै प्रक्रियाको संयुक्त RSS को उच्चतम मान लिएँ।</p><p>प्रति सेकेन्ड ६ फ्रेमको तुलनाका लागि Jetson Nano मा छुट्टै ६० सेकेन्डका दुई परीक्षण गरेँ। मानिस पछ्याउने काम एक्लै चलाउँदा ७२० मध्ये ७१४ फ्रेमको नतिजा समयमै आयो। दुवै काम सँगै चलाउँदा यो सङ्ख्या ६११ मा झर्‍यो। दृश्यका भाग छुट्याउने कामले भने सबै ७२० फ्रेमको नतिजा समयमै दियो।</p><p>यसअघि BeEmotion.ai मा काम गर्दा (२०१८–२०२२) मैले Raspberry Pi र Jetson Nano मा नौवटा इन्फरेन्स इन्जिनको तुलना गरेको थिएँ।</p></details>
             <div class="evidence"><a href="https://github.com/ghimiredhikura/arm-vision-limits" target="_blank" rel="noopener">नतिजा र कोड<span aria-hidden="true">↗</span></a><a href="https://github.com/ghimiredhikura/arm-edge-runtime-selection" target="_blank" rel="noopener">रनटाइम तुलना<span aria-hidden="true">↗</span></a></div>
-          </div>
-        </article>
-        <article id="ocspruner" aria-labelledby="ocs-title">
-          <p class="case-meta">OCSPruner<span>२०२३–२०२६</span></p>
-          <h3 id="ocs-title">न्युरल नेटवर्क कहिले सानो बनाउन सकिन्छ?</h3>
-          <p>सुङ्सिल विश्वविद्यालयको अनुसन्धानलाई अघि बढाउँदै मैले सहकर्मीहरूसँग मिलेर OCSPruner विकास गरेँ। तालिमका क्रममा यसले कुन च्यानल राख्ने भनेर जाँच्छ। छनोट स्थिर भएपछि बाँकी च्यानल हटाएर सानो मोडेलको तालिम जारी राख्छ।</p>
-          <figure class="edge-result">
-            <button type="button" class="project-photo" data-full-image="../assets/images/projects/channel-pruning.svg?v=2" data-image-title="हरेक पाताले एउटा च्यानल जनाउँछ। छनोट स्थिर भएपछि OCSPruner ले टुटेको रेखाले देखाइएका च्यानल हटाउँछ र बाँकी च्यानलको तालिम जारी राख्छ। च्यानलको सङ्ख्या उदाहरणका लागि हो।" aria-label="च्यानल छाँट्ने प्रक्रिया देखाउने चित्र ठूलो पार्नुहोस्">
-              <img src="../assets/images/projects/channel-pruning.svg?v=2" width="360" height="216" loading="lazy" alt="एउटा तहका च्यानल छाँट्ने उदाहरण। टुटेको रेखाले देखाइएका च्यानल हटाउँदा बाँकी च्यानलले सानो तह बनाउँछन्।">
-            </button>
-            <div class="latency-plot">
-              <div><span>सुरुको</span><i></i><b>२५६.९ ms</b></div>
-              <div><span>छाँटेपछि</span><i></i><b>१३३.१ ms</b></div>
-            </div>
-            <figcaption>च्यानल छाँटेपछि Jetson Xavier NX मा ResNet‑50 को गति <strong>१.९३ गुणा</strong> भयो। चित्रले २०० परीक्षणमा १६ तस्बिरको समूह प्रशोधन गर्न लागेको औसत समय देखाउँछ।</figcaption>
-          </figure>
-          <div>
-            <details class="project-notes"><summary>शुद्धतामा कति फरक पर्‍यो?</summary><p>यो मोडेलमा गणना (FLOPs) ५७% घट्यो। ImageNet मा पहिलो अनुमान मिल्ने दर ७६.२९% बाट ७५.४९% मा झर्‍यो। चित्रमा १६ तस्बिरको समूह प्रशोधन गर्न उपकरणमै नापिएको समय देखाइएको छ।</p></details>
-            <div class="evidence"><a href="https://github.com/ghimiredhikura/OCSPruner" target="_blank" rel="noopener">कोड र मोडेल<span aria-hidden="true">↗</span></a><a href="https://arxiv.org/pdf/2501.13439" target="_blank" rel="noopener">परीक्षणका तालिका<span aria-hidden="true">↗</span></a></div>
           </div>
         </article>
       </div>

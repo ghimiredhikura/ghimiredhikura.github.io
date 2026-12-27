@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="सुङ्सिल विश्वविद्यालय र KETI को संरचनागत छँटाइसम्बन्धी अनुसन्धान। ImageNet, Jetson र पहिरो नक्साङ्कनका नतिजा तुलना गर्न मिल्ने परियोजना।">
+  <title>न्युरल नेटवर्क कहिले सानो बनाउन सकिन्छ? | डा. दीपक घिमिरे</title>
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=7">
+  <link rel="stylesheet" href="../../assets/css/redesign.css?v=97">
+  <link rel="stylesheet" href="../../assets/css/pages.css?v=1">
+  <link rel="stylesheet" href="../../assets/css/enhancement.css?v=3">
+  <link rel="stylesheet" href="../../assets/css/structured-pruning.css?v=4">
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/dg.svg">
+  <link rel="canonical" href="https://ghimiredeepak.com.np/ne/case-studies/structured-pruning.html">
+  <link rel="alternate" hreflang="en" href="https://ghimiredeepak.com.np/case-studies/structured-pruning.html">
+  <link rel="alternate" hreflang="ne" href="https://ghimiredeepak.com.np/ne/case-studies/structured-pruning.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ghimiredeepak.com.np/ne/case-studies/structured-pruning.html">
+  <meta property="og:title" content="न्युरल नेटवर्क कहिले सानो बनाउन सकिन्छ?">
+  <meta property="og:description" content="सुङ्सिल विश्वविद्यालय र KETI को संरचनागत छँटाइसम्बन्धी अनुसन्धान। ImageNet, Jetson र पहिरो नक्साङ्कनका नतिजा तुलना गर्न मिल्ने परियोजना।">
+  <meta property="og:image" content="https://ghimiredeepak.com.np/assets/images/ocspruner.webp">
+  <link rel="preload" href="../../assets/fonts/noto-sans-devanagari-variable.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">सीधै पढ्न जानुहोस्</a>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="दीपक घिमिरेको गृहपृष्ठ"><span class="brand-mark"><img src="../../assets/images/deepak-portrait.jpg" alt="" width="43" height="43"></span><span>डा. दीपक घिमिरे</span></a>
+    <span class="language-switch" role="group" aria-label="भाषा"><a href="../../case-studies/structured-pruning.html" lang="en" hreflang="en" aria-label="English">EN</a><span aria-hidden="true">|</span><a class="active-lang" href="structured-pruning.html" lang="ne" hreflang="ne" aria-current="page">नेपाली</a></span>
+    <button class="nav-toggle" aria-label="मेनु खोल्नुहोस्" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="मुख्य मेनु">
+      <a href="../index.html">गृहपृष्ठ</a>
+      <a class="active" aria-current="location" href="../projects.html">परियोजना</a>
+      <a href="../publications.html">प्रकाशन</a>
+      <a href="../writing.html">लेख</a>
+      <a href="../gallery.html">फोटो</a>
+      <a href="../contact.html">सम्पर्क</a>
+    </nav>
+  </header>
+  <main id="main-content" class="enhance-study pruning-study" tabindex="-1">
+    <div class="study-nav"><a href="../projects.html#ocspruner">← सबै परियोजना</a></div>
+    <p class="study-kicker">प्रमुख अनुसन्धान · २०२२–२०२७ · सुङ्सिल विश्वविद्यालय र KETI</p>
+    <h1>न्युरल नेटवर्क कहिले सानो बनाउन सकिन्छ?</h1>
+    <p class="study-lead">काम गर्न चाहिने सूचना जोगाएर मोडेलको कुन भाग घटाउन सकिन्छ? यस अनुसन्धानले तस्बिर पहिचान, सडकको उचाइ अनुमान र पहिरो नक्साङ्कनका लागि साना मोडेल बनाउँछ। भाषा मोडेलले पाउने दृश्य सूचना घटाउँदा पनि यही प्रश्न जाँचिन्छ।</p>
+    <nav class="pruning-jump" aria-label="परियोजनाका खण्ड">
+      <a href="#lavic-demo">LAVIC · ICLR २०२७</a>
+      <a href="#inference">गति परीक्षण</a>
+      <a href="#research">अनुसन्धानको क्रम</a>
+      <a href="#applications">प्रयोगका उदाहरण</a>
+      <a href="#device-runtime">उपकरणमा गति</a>
+      <a href="#papers">प्रकाशन</a>
+    </nav>
+
+    <section class="pruning-section" id="lavic-demo" aria-labelledby="prune-lavic">
+      <p class="pruning-kicker">ICLR २०२७ · स्वीकृत</p>
+      <h2 id="prune-lavic">LAVIC ले प्रश्नको उत्तर दिन चाहिने दृश्य सूचना जोगाउँछ</h2>
+      <p class="pruning-section-lead">तस्बिरबाट निकालेको सूचना भाषा मोडेलले बुझ्ने रूपमा बदल्दा कुन विवरण बाँकी रहन्छ भन्ने LAVIC ले जाँच्छ। यसले दोहोरिएका टोकनलाई प्रश्नका सान्दर्भिक शब्दअनुसार समूहबद्ध गर्छ र हरेक तहमा टोकनको सङ्ख्या मिलाउँछ। यसका लागि मोडेललाई फेरि तालिम दिनुपर्दैन।</p>
+      <div class="pruning-focus">
+        <div class="pruning-bench pruning-lavic" data-interactive="lavic">
+          <h3>दृश्य टोकनको सीमा छान्नुहोस्</h3>
+          <p class="pruning-context">MME, TextVQA, GQA र MMMU का औसत नतिजा हरेक मोडेलले सबै दृश्य टोकन प्रयोग गर्दा पाएको नतिजासँग दाँजिएका छन्।</p>
+          <div class="pruning-choices" role="group" aria-label="LAVIC का दृश्य टोकनको सीमा छान्नुहोस्" data-choices="lavic" hidden><button type="button" data-value="large" aria-pressed="false">धेरै</button><button type="button" data-value="medium" aria-pressed="false">मध्यम</button><button type="button" data-value="tight" aria-pressed="true">सबैभन्दा थोरै</button></div>
+          <dl class="pruning-metrics pruning-lavic-metrics" aria-live="polite" aria-atomic="true">
+            <div><dt>LLaVA-v1.5-7B</dt><dd><strong data-lavic-score>९६.०%</strong><span data-lavic-tokens>५७६ मध्ये ६४ टोकनको लक्ष्य</span></dd></div>
+            <div><dt>LLaVA-NeXT-7B</dt><dd><strong data-lavic-score>८३.४%</strong><span data-lavic-tokens>२,८८० मध्ये १६० टोकनको लक्ष्य</span></dd></div>
+          </dl>
+          <details data-benchmark-table open>
+            <summary>तालिका १ का तीनवटै सीमा</summary>
+            <table class="pruning-table">
+              <thead><tr><th scope="col">टोकन सीमा</th><th scope="col">LLaVA-v1.5</th><th scope="col">LLaVA-NeXT</th></tr></thead>
+              <tbody><tr><th scope="row">धेरै</th><td>१९२ · ९९.७%</td><td>६४० · ९५.८%</td></tr><tr><th scope="row">मध्यम</th><td>१२८ · ९८.४%</td><td>३२० · ८६.१%</td></tr><tr><th scope="row">सबैभन्दा थोरै</th><td>६४ · ९६.०%</td><td>१६० · ८३.४%</td></tr></tbody>
+            </table>
+          </details>
+          <p class="pruning-context pruning-lavic-note">MME को छुट्टै परीक्षणमा RTX 4090 मा एक पटकमा एउटा नमुना चलाउँदा LLaVA-v1.5-7B ले <strong>५७६ को सट्टा ६० दृश्य टोकन</strong> प्रशोधन गर्छ। उत्तर बनाउनुअघि इनपुट प्रशोधन गर्ने समय <strong>५८.७० बाट २८.९५ मिलिसेकेन्ड</strong> मा झर्छ।</p>
+        </div>
+        <figure class="pruning-figure-panel">
+          <h3>LAVIC ले दृश्य सूचना कसरी समूहबद्ध गर्छ?</h3>
+          <img src="../../assets/images/iclr-2027-lavic.webp" width="750" height="302" alt="भान्साको उदाहरणमा LAVIC ले प्रश्नका फरक शब्दसँग मिल्ने दृश्य भाग छुट्टाछुट्टै समूहमा राखेको चित्र" loading="lazy" decoding="async">
+          <figcaption>
+            <p>चित्र ६ मा दिइएका शब्दका आधारमा भान्साका फरक वस्तुको दृश्य सूचना समूहबद्ध गरिएको छ। <a href="#lavic">शोधपत्र र लेखकहरू <span aria-hidden="true">→</span></a></p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="pruning-section" id="inference" aria-labelledby="prune-inference">
+      <h2 id="prune-inference">शुद्धता र गति तुलना गर्नुहोस्</h2>
+      <div class="pruning-focus">
+        <div class="pruning-bench" data-interactive="ocs">
+          <h3>Jetson Xavier NX मा OCSPruner</h3>
+          <p class="pruning-context">ResNet-50 · ImageNet · हरेक समूहमा १६ तस्बिर · २०० परीक्षणको औसत</p>
+          <div class="pruning-choices" role="group" aria-label="गणना घटाउने दर छान्नुहोस्" data-choices="ocs" hidden><button type="button" data-value="43" aria-pressed="false">४३%</button><button type="button" data-value="48" aria-pressed="false">४८%</button><button type="button" data-value="57" aria-pressed="true">५७%</button><button type="button" data-value="67" aria-pressed="false">६७%</button></div>
+          <div class="pruning-bars" role="group" aria-label="मापन गरिएको प्रशोधन समय" aria-live="polite" aria-atomic="true"><div class="pruning-bar"><span>मूल मोडेल</span><i style="--latency:100%"></i><b data-dense>२५६.९ मि.से.</b></div><div class="pruning-bar"><span>छाँटिएको</span><i style="--latency:51.8%"></i><b data-pruned>१३३.१ मि.से.</b></div></div>
+          <dl class="pruning-metrics" aria-live="polite">
+            <div><dt>मापन गरिएको गति</dt><dd data-speed>१.९३×</dd></div>
+            <div><dt>पहिलो अनुमानको शुद्धता</dt><dd data-accuracy>७६.२९% → ७५.४९%</dd></div>
+          </dl>
+          <p class="pruning-context" data-ocs-summary>५७% कम FLOPs · ०.८० प्रतिशत बिन्दु कम</p>
+          <details open data-benchmark-table>
+            <summary>प्रकाशित सबै परीक्षण</summary>
+            <table class="pruning-table">
+              <thead><tr><th scope="col">घटेको गणना</th><th scope="col">प्रशोधन समय</th><th scope="col">पहिलो अनुमानको शुद्धता</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">०%</th><td>२५६.९ मि.से.</td><td>७६.२९%</td></tr>
+                <tr><th scope="row">४३%</th><td>१६४.४ मि.से.</td><td>७६.००%</td></tr>
+                <tr><th scope="row">४८%</th><td>१५४.५ मि.से.</td><td>७५.९५%</td></tr>
+                <tr><th scope="row">५७%</th><td>१३३.१ मि.से.</td><td>७५.४९%</td></tr>
+                <tr><th scope="row">६७%</th><td>१०५.३ मि.से.</td><td>७४.७२%</td></tr>
+              </tbody>
+            </table>
+          </details>
+          <p class="pruning-context">शुद्धताको फरक मूल मोडेलको ७६.२९% सँग तुलना गरिएको छ। FLOPs ले गणनाको मात्रा जनाउँछ। प्रशोधन समय उपकरणमा छुट्टै नापिन्छ।</p>
+          <p><a href="https://arxiv.org/pdf/2501.13439#page=13" target="_blank" rel="noopener">WACV पूरक सामग्री · Jetson परीक्षण <span aria-hidden="true">↗</span></a></p>
+        </div>
+        <figure class="pruning-figure-panel pruning-stability">
+          <h3>कहिले छाँट्ने?</h3>
+          <img src="../../assets/images/projects/pruning/ocspruner-stability.webp" width="1200" height="880" alt="संरचनागत नियमितीकरण गर्दा हरेक चरणको च्यानल छनोटबीचको समानता एक नजिक पुग्छ। त्यसबिना समानता करिब ०.८६ मा अडिन्छ।" decoding="async">
+          <figcaption>संरचनागत छँटाइले नेटवर्कबाट च्यानलका पूरै समूह हटाउँछ। ग्राफले लगातारका तालिम चरणमा छानिएका समूह दाँज्छ। यस उदाहरणमा समूह हटाउनुअघि संरचनागत नियमितीकरणले छनोटलाई स्थिर बनाउँछ। गणना ५७% घटाउने विकल्पमा मूल ResNet-50 भन्दा <strong>तालिम १.३८ गुणा छिटो</strong> भएको नतिजा पनि शोधपत्रमा छ। <a href="https://openaccess.thecvf.com/content/WACV2026/papers/Ghimire_One-Cycle_Structured_Pruning_via_Stability-Driven_Subnetwork_Search_WACV_2026_paper.pdf#page=7" target="_blank" rel="noopener">WACV शोधपत्र · चित्र ३ र तालिका ३ <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="pruning-section" id="research" aria-labelledby="prune-research">
+      <h2 id="prune-research">अनुसन्धान कसरी अघि बढ्छ</h2>
+      <ol class="pruning-timeline">
+        <li><span class="pruning-kicker">२०२२–२०२३</span><h3>कुन फिल्टर हटाउने?</h3><p>समीक्षाले साना उपकरणका चुनौती देखाउँछ। MSVFP ले फिल्टरको बल र दोहोरिएको जानकारी दाँज्छ। LAASP ले मोडेलको त्रुटि हेरेर तह र छनोटको मापदण्ड दुवै तोक्छ।</p><p><a href="#msvfp">MSVFP</a> · <a href="#laasp">LAASP</a></p></li>
+        <li><span class="pruning-kicker">२०२४</span><h3>मिश्रित मोडेलमा छँटाइ</h3><p>ICCAS अध्ययनले CNN–Transformer मोडेलको सुरुका कनभोलुसन तहमा त्रुटिमा आधारित छनोट लागू गर्छ। बाँकी च्यानलको जानकारी पछिल्ला तहले प्रयोग गर्छन्।</p><p><a href="#hybrid">मिश्रित मोडेल</a></p></li>
+        <li><span class="pruning-kicker">२०२५</span><h3>सडकको उचाइ जोगाउने</h3><p>RT-RoadBEV को सार्वजनिक संस्करणले स्टेरियो तस्बिर प्रशोधन गर्ने भाग छाँट्छ। मूल परीक्षण र LiDAR मापन भएका थप २९६ जोडीमा सडकको उचाइ अनुमानको त्रुटि नापिन्छ।</p><p><a href="#roadbev">RT-RoadBEV</a></p></li>
+        <li><span class="pruning-kicker">२०२५–२०२६</span><h3>कहिले छाँट्ने?</h3><p>OCSPruner ले तालिमकै क्रममा सम्भावित साना संरचना दाँज्छ। च्यानल छनोट स्थिर भएपछि छानिएका समूह हटाएर त्यही चक्रमा सानो मोडेलको तालिम पूरा गर्छ।</p><p><a href="#ocspruner-paper">OCSPruner</a> · <a href="https://arxiv.org/pdf/2501.13439#page=13" target="_blank" rel="noopener">ViT, DeiT र COCO का परीक्षण</a></p></li>
+        <li><span class="pruning-kicker">२०२६</span><h3>किनारा र साना पहिरो जोगाउने</h3><p>GeoBASP ले अलग भौगोलिक खण्डका आधारमा च्यानल समूह छान्छ। DCAP ले समूह हटाउन सिक्छ र छाँटेपछि साना पहिरो र तिनका किनारालाई छुट्टै महत्त्व दिएर तालिम दिन्छ।</p><p><a href="#geobasp">GeoBASP</a> · <a href="#dcap">DCAP</a></p></li>
+        <li><span class="pruning-kicker">२०२७</span><h3>दृश्य टोकन घटाउने</h3><p>LAVIC ले प्रश्नअनुसार तस्बिरका टोकन समूहबद्ध गर्छ र तहअनुसार सङ्ख्या तोकेर भाषा मोडेलमा जाने दृश्य टोकन घटाउँछ।</p><p><a href="#lavic-demo">LAVIC को परीक्षण</a></p></li>
+      </ol>
+    </section>
+
+    <section class="pruning-section" id="applications" aria-labelledby="prune-applications">
+      <h2 id="prune-applications">सानो मोडेलले के देख्न सक्छ?</h2>
+      <article class="pruning-example pruning-road" id="road-test" data-interactive="road">
+        <div>
+          <h3>RT-RoadBEV · सडकको सतहको उचाइ</h3>
+          <p>६१.५% प्यारामिटर हटाउँदा २५.७ लाख बाँकी रहन्छन्। दुवै मोडेलको सडकको उचाइ अनुमानमा LiDAR मापनसँग कति फरक पर्छ, दुई परीक्षण समूह छानेर दाँज्नुहोस्।</p>
+          <div class="pruning-choices" role="group" aria-label="सडकको परीक्षण समूह छान्नुहोस्" data-choices="road" hidden><button type="button" data-value="paper" aria-pressed="true">शोधपत्रका ३७१ जोडी</button><button type="button" data-value="additional" aria-pressed="false">थप २९६ जोडी</button></div>
+          <p class="pruning-result" data-road-result aria-live="polite">औसत निरपेक्ष त्रुटि · ०.४९६९ → ०.५०२७ सेमि.</p>
+          <details data-benchmark-table open>
+            <summary>दुवै परीक्षण समूहको औसत निरपेक्ष त्रुटि</summary>
+            <table class="pruning-table">
+              <thead><tr><th scope="col">स्टेरियो जोडी</th><th scope="col">मूल मोडेल</th><th scope="col">छाँटिएको</th></tr></thead>
+              <tbody><tr><th scope="row">शोधपत्रका ३७१ जोडी</th><td>०.४९६९ सेमि.</td><td>०.५०२७ सेमि.</td></tr><tr><th scope="row">थप २९६ जोडी</th><td>०.५४६५ सेमि.</td><td>०.६०७५ सेमि.</td></tr></tbody>
+            </table>
+          </details>
+          <p>थप परीक्षणमा त्रुटि बढी बढ्छ। यस समूहमा उचाइको सन्दर्भ कच्चा LiDAR मापनबाट निकालिएको छ र केही ड्राइभिङ सत्र दुवै समूहमा पर्छन्।</p>
+          <p><a href="rt-roadbev.html">सडकको उचाइको डेमो हेर्नुहोस् <span aria-hidden="true">→</span></a></p>
+        </div>
+        <figure>
+          <img src="../../assets/images/projects/roadbev/20230408023811.400-surface.webp?v=2" width="960" height="528" alt="स्टेरियो तस्बिरबाट बनाइएको सडकको सतह र २.१६ मिटरभन्दा नजिकका LiDAR बिन्दु" loading="lazy" decoding="async">
+          <figcaption>सानो स्टेरियो मोडेलले बनाएको सडकको सतह र नजिकका LiDAR बिन्दु।</figcaption>
+        </figure>
+      </article>
+      <div class="pruning-examples">
+        <article class="pruning-example" data-interactive="geo" data-assets="../../assets/images/projects/pruning/">
+          <h3>GeoBASP · कोशी जलाधार</h3>
+          <p>एउटै परीक्षण तस्बिरमा गणना घटाउने दर बदल्नुहोस्। पहेँलो घेराले सन्दर्भ पहिरो र गुलाबी रङले मोडेलको अनुमान देखाउँछ।</p>
+          <div class="pruning-choices" role="group" aria-label="GeoBASP मा गणना घटाउने दर छान्नुहोस्" data-choices="geo" hidden><button type="button" data-value="dense" aria-pressed="false">मूल मोडेल</button><button type="button" data-value="25" aria-pressed="true">२५%</button><button type="button" data-value="50" aria-pressed="false">५०%</button><button type="button" data-value="70" aria-pressed="false">७०%</button></div>
+          <div class="pruning-images"><figure><img src="../../assets/images/projects/pruning/geo-input.webp" width="225" height="225" alt="कोशी जलाधारको Sentinel-2 तस्बिर" loading="lazy" decoding="async"><figcaption>भूउपग्रह तस्बिर</figcaption></figure><figure><img src="../../assets/images/projects/pruning/geo-reference.webp" width="225" height="225" alt="सन्दर्भ पहिरोका पहेँला घेरा" loading="lazy" decoding="async"><figcaption>सन्दर्भ नक्सा</figcaption></figure><figure><img src="../../assets/images/projects/pruning/geo-25.webp" width="225" height="225" alt="मोडेलले अनुमान गरेका पहिरो गुलाबी रङमा" loading="lazy" decoding="async" data-prediction="geo"><figcaption>मोडेलको अनुमान</figcaption></figure></div>
+          <p class="pruning-result" data-example-result aria-live="polite">गणना २४.२% कम · यस तस्बिरको Dice ०.७६७</p>
+          <details class="pruning-inspect" data-inspect hidden>
+            <summary>छानिएको अनुमान नक्सा ठूलो पारेर हेर्नुहोस्</summary>
+            <img src="../../assets/images/projects/pruning/geo-25.webp" width="225" height="225" alt="मोडेलले अनुमान गरेका पहिरो गुलाबी रङमा" loading="lazy" decoding="async">
+          </details>
+          <p>२४.२% कम गणना गर्दा पूरै परीक्षण क्षेत्रको Dice ०.५१५९ बाट ०.५०५४ मा पुग्छ। अझ धेरै च्यानल छाँट्दा पूरै परीक्षण क्षेत्रमा अध्ययनले तोकेको गुणस्तर पुग्दैन।</p>
+          <p><a href="https://doi.org/10.3390/electronics15204792" target="_blank" rel="noopener">GeoBASP शोधपत्र · चित्र ५ र तालिका २ <span aria-hidden="true">↗</span></a></p>
+        </article>
+        <article class="pruning-example" data-interactive="dcap" data-assets="../../assets/images/projects/pruning/">
+          <h3>DCAP · नेपालका फरक समयका तस्बिर</h3>
+          <p>प्रमाणीकरणका लागि छुट्याइएको एउटै भूभागका मनसुनअघिका र पछिका तस्बिरमा मूल र छाँटिएको मोडेल दाँज्नुहोस्। त्रुटि नक्साले अनुमान र सन्दर्भ पहिरो कहाँ मिल्छन् भन्ने देखाउँछ।</p>
+          <div class="pruning-choices" role="group" aria-label="DCAP मोडेल छान्नुहोस्" data-choices="dcap" hidden><button type="button" data-value="dense" aria-pressed="false">मूल मोडेल</button><button type="button" data-value="pruned" aria-pressed="true">DCAP-७०</button></div>
+          <div class="pruning-images"><figure><img src="../../assets/images/projects/pruning/dcap-pre.webp" width="227" height="227" alt="मनसुनअघिको भूउपग्रह तस्बिर" loading="lazy" decoding="async"><figcaption>मनसुनअघि</figcaption></figure><figure><img src="../../assets/images/projects/pruning/dcap-post.webp" width="227" height="227" alt="मनसुनपछिको भूउपग्रह तस्बिर" loading="lazy" decoding="async"><figcaption>मनसुनपछि</figcaption></figure><figure><img src="../../assets/images/projects/pruning/dcap-pruned.webp" width="227" height="227" alt="छानिएको DCAP मोडेलका त्रुटि" loading="lazy" decoding="async" data-prediction="dcap"><figcaption>अनुमानका त्रुटि</figcaption></figure></div>
+          <div class="pruning-error-key"><span style="--key:#23854e">सही पहिरो पिक्सेल</span><span style="--key:#b76513">गलत सङ्केत</span><span style="--key:#bd3b71">छुटेका पहिरो पिक्सेल</span></div>
+          <p class="pruning-result" data-example-result aria-live="polite">गणना ७०.०३% कम · प्यारामिटर ८८.५६% कम</p>
+          <details class="pruning-inspect" data-inspect hidden>
+            <summary>छानिएको त्रुटि नक्सा ठूलो पारेर हेर्नुहोस्</summary>
+            <img src="../../assets/images/projects/pruning/dcap-pruned.webp" width="227" height="227" alt="छानिएको DCAP मोडेलका त्रुटि" loading="lazy" decoding="async">
+          </details>
+          <p>छुट्याइएका १९८ परीक्षण तस्बिरमा Dice ०.४७६० बाट ०.४७९१ पुग्छ। औसत प्रेसिजन ०.४३३३ बाट ०.४२६८ मा झर्छ र सबै गुणस्तर मापदण्डको संयुक्त जाँच ९५% सीमाभन्दा थोरै तल पर्छ।</p>
+          <p><a href="https://doi.org/10.3390/math14234304" target="_blank" rel="noopener">DCAP शोधपत्र · चित्र ९ र परीक्षण नतिजा <span aria-hidden="true">↗</span></a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="pruning-section pruning-evaluation" id="device-runtime" aria-labelledby="prune-runtime">
+      <div>
+        <h2 id="prune-runtime">रनटाइमअनुसार गति बदलिन्छ</h2>
+        <p>एउटै DCAP मोडेल समूह Jetson AGX Orin मा तीन रनटाइममा चल्छ। एक पटकमा एउटा तस्बिर प्रशोधन गर्दा मूल र सानो मोडेलको समय हेर्न रनटाइम बदल्नुहोस्।</p>
+        <p>CUDA Graphs मा छाँटिएको मोडेल छिटो चल्छ। PyTorch AMP मा त्यही मोडेललाई अलि बढी समय लाग्छ।</p>
+        <p><a href="https://doi.org/10.3390/math14234304" target="_blank" rel="noopener">DCAP शोधपत्र · तालिका १३ <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <div class="pruning-bench" data-interactive="runtime">
+        <p class="pruning-context">प्रकाशित मध्यिका · एक पटकमा एउटा तस्बिर · Jetson AGX Orin</p>
+        <div class="pruning-choices" role="group" aria-label="रनटाइम छान्नुहोस्" data-choices="runtime" hidden><button type="button" data-value="0" aria-pressed="false">PyTorch AMP</button><button type="button" data-value="1" aria-pressed="false">TensorRT</button><button type="button" data-value="2" aria-pressed="true">CUDA Graphs</button></div>
+        <div class="pruning-bars" aria-hidden="true"><div class="pruning-bar"><span>मूल मोडेल</span><i style="--latency:100%"></i><b data-dense>३८.३८३ मि.से.</b></div><div class="pruning-bar"><span>छाँटिएको</span><i style="--latency:67.5%"></i><b data-pruned>२५.९१५ मि.से.</b></div></div>
+        <dl class="pruning-metrics" aria-live="polite"><div><dt>प्रशोधन समयको फरक</dt><dd data-runtime-change>समय ३२.५% कम</dd></div><div><dt>प्रशोधन समय</dt><dd data-runtime-latency>३८.३८३ मि.से. → २५.९१५ मि.से.</dd></div></dl>
+        <details open data-benchmark-table>
+          <summary>तीनवटै रनटाइमका मापन</summary>
+          <table class="pruning-table">
+            <thead><tr><th scope="col">रनटाइम</th><th scope="col">मूल मोडेल</th><th scope="col">छाँटिएको</th></tr></thead>
+            <tbody><tr><th scope="row">PyTorch AMP</th><td>२६.८१९ मि.से.</td><td>२७.७६० मि.से.</td></tr><tr><th scope="row">TensorRT</th><td>६.४८१ मि.से.</td><td>५.९१४ मि.से.</td></tr><tr><th scope="row">CUDA Graphs</th><td>३८.३८३ मि.से.</td><td>२५.९१५ मि.से.</td></tr></tbody>
+          </table>
+        </details>
+      </div>
+    </section>
+
+    <section class="pruning-section pruning-evaluation" aria-labelledby="prune-comparison">
+      <div><h2 id="prune-comparison">अनुसन्धानका मुख्य नतिजा</h2><p>कति छाँट्ने भन्ने निर्णय चाहिएको गुणस्तर र चलाउने उपकरणमा भर पर्छ। सडकको परीक्षणमा एउटै मोडेलको त्रुटि अर्को समूहमा बढी देखिन्छ। Orin मा सानो पहिरो मोडेलको गति कुन रनटाइम चलाइन्छ भन्नेमा भर पर्छ।</p><p>FLOPs र MACs ले गणनाको मात्रा, प्यारामिटरले मोडेलको आकार र Dice ले अनुमान तथा सन्दर्भ क्षेत्रको मेल जनाउँछ।</p></div>
+      <table class="pruning-table">
+        <thead><tr><th scope="col">अध्ययन र काम</th><th scope="col">कटौती</th><th scope="col">गुणस्तर</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="#msvfp">MSVFP · ImageNet</a></th><td>४२.४% FLOPs</td><td>पहिलो अनुमान −०.१५ प्रतिशत बिन्दु</td></tr>
+          <tr><th scope="row"><a href="#laasp">LAASP · ImageNet</a></th><td>४२.३३% FLOPs</td><td>पहिला पाँच अनुमान −०.३३ प्रतिशत बिन्दु</td></tr>
+          <tr><th scope="row"><a href="#ocspruner-paper">OCSPruner · ImageNet</a></th><td>५७% FLOPs</td><td>७६.२९% → ७५.४९%</td></tr>
+          <tr><th scope="row"><a href="#roadbev">RT-RoadBEV · ३७१ स्टेरियो जोडी</a></th><td>६१.५% प्यारामिटर</td><td>०.४९६९ → ०.५०२७ सेमि. MAE</td></tr>
+          <tr><th scope="row"><a href="#geobasp">GeoBASP · कोशी जलाधार</a></th><td>२४.२% MACs</td><td>परीक्षण Dice ०.५१५९ → ०.५०५४</td></tr>
+          <tr><th scope="row"><a href="#dcap">DCAP · फरक वर्षका पहिरो</a></th><td>७०.०३% MACs</td><td>परीक्षण Dice ०.४७६० → ०.४७९१</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="pruning-section" id="papers" aria-labelledby="prune-papers">
+      <h2 id="prune-papers">प्रकाशन र कोड</h2>
+      <ol class="pruning-papers">
+        <li id="lavic"><span class="pruning-kicker">ICLR २०२७ · स्वीकृत</span><h3 lang="en">Mind the Evidence: LLM-Aligned Visual Token Compression for VLMs</h3><p lang="en">Dayoung Kil, <strong>Deepak Ghimire</strong>, Seong-heum Kim, Jaesik Park, Yu-Wing Tai</p><p><a href="https://openreview.net/forum?id=kPZaBiizAj" target="_blank" rel="noopener">शोधपत्र <span aria-hidden="true">↗</span></a></p></li>
+        <li id="dcap"><span class="pruning-kicker">Mathematics · २०२६</span><h3 lang="en">Detail–Context Adaptive Structured Pruning Under Spatial Dependence for Multitemporal Landslide Segmentation</h3><p lang="en"><strong>Deepak Ghimire</strong>, Byoungjun Kim, Seong-heum Kim, Sunghwan Jeong</p><p><a href="https://doi.org/10.3390/math14234304" target="_blank" rel="noopener">शोधपत्र <span aria-hidden="true">↗</span></a> <a href="https://github.com/ghimiredhikura/DCAP" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></p></li>
+        <li id="geobasp"><span class="pruning-kicker">Electronics · २०२६</span><h3 lang="en">GeoBASP: Geography-Aware Structured Pruning for Landslide-Scar Segmentation in the Nepal Himalaya</h3><p lang="en"><strong>Deepak Ghimire</strong></p><p><a href="https://doi.org/10.3390/electronics15204792" target="_blank" rel="noopener">शोधपत्र <span aria-hidden="true">↗</span></a> <a href="https://github.com/ghimiredhikura/GeoBASP" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></p></li>
+        <li id="ocspruner-paper"><span class="pruning-kicker">WACV · २०२६</span><h3 lang="en">One-Cycle Structured Pruning via Stability-Driven Subnetwork Search</h3><p lang="en"><strong>Deepak Ghimire</strong>, Dayoung Kil, Seonghwan Jeong, Jaesik Park, Seong-heum Kim</p><p><a href="https://openaccess.thecvf.com/content/WACV2026/html/Ghimire_One-Cycle_Structured_Pruning_via_Stability-Driven_Subnetwork_Search_WACV_2026_paper.html" target="_blank" rel="noopener">शोधपत्र <span aria-hidden="true">↗</span></a> <a href="https://github.com/ghimiredhikura/OCSPruner" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></p></li>
+        <li id="roadbev"><span class="pruning-kicker">IICC · २०२५</span><h3 lang="en">Study on Real-Time Road Surface Reconstruction Using Stereo Vision</h3><p lang="en"><strong>Deepak Ghimire</strong>, Byoungjun Kim, Donghoon Kim, SungHwan Jeong</p><p><a href="https://arxiv.org/abs/2504.18112" target="_blank" rel="noopener">शोधपत्र <span aria-hidden="true">↗</span></a> <a href="https://github.com/ghimiredhikura/RT-RoadBEV" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></p></li>
+        <li id="hybrid"><span class="pruning-kicker">ICCAS · २०२४</span><h3 lang="en">A Study of Structured Pruning for Hybrid Neural Networks</h3><p lang="en"><strong>Deepak Ghimire</strong>, Dayoung Kil, Seong-heum Kim</p><p><a href="https://doi.org/10.23919/ICCAS63016.2024.10773379" target="_blank" rel="noopener">शोधपत्र <span aria-hidden="true">↗</span></a></p></li>
+        <li id="laasp"><span class="pruning-kicker">Image and Vision Computing · २०२३</span><h3 lang="en">Loss-Aware Automatic Selection of Structured Pruning Criteria for Deep Neural Network Acceleration</h3><p lang="en"><strong>Deepak Ghimire</strong>, Kilho Lee, Seong-heum Kim</p><p><a href="https://doi.org/10.1016/j.imavis.2023.104745" target="_blank" rel="noopener">शोधपत्र <span aria-hidden="true">↗</span></a> <a href="https://github.com/ghimiredhikura/laasp-filter-pruning" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></p></li>
+        <li id="msvfp"><span class="pruning-kicker">Applied Sciences · २०२३ को अङ्क</span><h3 lang="en">Magnitude and Similarity Based Variable Rate Filter Pruning for Efficient Convolution Neural Networks</h3><p lang="en"><strong>Deepak Ghimire</strong>, Seong-Heum Kim</p><p><a href="https://doi.org/10.3390/app13010316" target="_blank" rel="noopener">शोधपत्र <span aria-hidden="true">↗</span></a> <a href="https://github.com/ghimiredhikura/msvsp-filter-pruning" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a> <span>अनलाइन प्रकाशन २०२२</span></p></li>
+        <li id="survey"><span class="pruning-kicker">Electronics · २०२२</span><h3 lang="en">A Survey on Efficient Convolutional Neural Networks and Hardware Acceleration</h3><p lang="en"><strong>Deepak Ghimire</strong>, Dayoung Kil, Seong-Heum Kim</p><p><a href="https://doi.org/10.3390/electronics11060945" target="_blank" rel="noopener">शोधपत्र <span aria-hidden="true">↗</span></a></p></li>
+      </ol>
+    </section>
+  </main>
+  <footer class="site-footer"><p>डा. दीपक घिमिरे · कम्प्युटर भिजन, एज एआई, रोबोटिक्स र स्वचालित प्रणाली</p><p class="copyright">© २०२६ दीपक घिमिरे। सर्वाधिकार सुरक्षित।</p></footer>
+  <script src="../../assets/js/main.js?v=22"></script>
+  <script src="../../assets/js/structured-pruning.js?v=3"></script>
+</body>
+</html>

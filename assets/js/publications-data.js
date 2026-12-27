@@ -34,7 +34,12 @@ window.PUBLICATIONS = [
     "icon": "",
     "links": [
       { "label": "Paper", "url": "https://openreview.net/forum?id=kPZaBiizAj", "type": "paper" },
-      { "label": "PDF", "url": "https://openreview.net/pdf?id=kPZaBiizAj", "type": "pdf" }
+      { "label": "PDF", "url": "https://openreview.net/pdf?id=kPZaBiizAj", "type": "pdf" },
+      {
+        "label": "Project details",
+        "url": "case-studies/structured-pruning.html#lavic-demo",
+        "type": "project"
+      }
     ],
     "detailsHtml": "<dl><div><dt>Venue</dt><dd>The Fifteenth International Conference on Learning Representations (ICLR 2027). Accepted for publication.</dd></div><div><dt>Authors</dt><dd class=\"author-list\">Dayoung Kil, <strong>Deepak Ghimire</strong>, Seong-heum Kim, Jaesik Park, Yu-Wing Tai</dd></div><div><dt>Method</dt><dd>LAVIC scores visual tokens by the differences that survive projection into the language model's representation, combines information using query-dependent groups, and varies the number of tokens processed across layers. The approach reduces inference costs while preserving much of the original model's performance at high compression levels.</dd></div></dl>"
   },
@@ -72,7 +77,12 @@ window.PUBLICATIONS = [
     "links": [
       { "label": "Paper", "url": "https://www.mdpi.com/2227-7390/14/23/4304", "type": "paper" },
       { "label": "PDF", "url": "https://www.mdpi.com/2227-7390/14/23/4304/pdf", "type": "pdf" },
-      { "label": "GitHub", "url": "https://github.com/ghimiredhikura/DCAP", "type": "github" }
+      { "label": "GitHub", "url": "https://github.com/ghimiredhikura/DCAP", "type": "github" },
+      {
+        "label": "Project details",
+        "url": "case-studies/structured-pruning.html#dcap",
+        "type": "project"
+      }
     ],
     "detailsHtml": "<dl><div><dt>Venue</dt><dd>Mathematics, 2026, 14(23), 4304. Published 23 November 2026. DOI: <a href=\"https://doi.org/10.3390/math14234304\" target=\"_blank\" rel=\"noopener\">10.3390/math14234304</a>.</dd></div><div><dt>Authors</dt><dd class=\"author-list\"><strong>Deepak Ghimire<sup>1</sup></strong>, Byoungjun Kim<sup>1</sup>, Seong-heum Kim<sup>2,*</sup>, Sunghwan Jeong<sup>1</sup></dd></div><div><dt>Affiliations</dt><dd><ol class=\"affiliation-list\"><li>AI Application Research Center, Korea Electronics Technology Institute, Jeonju 54853, Republic of Korea</li><li>Department of Intelligent Semiconductors, Soongsil University, Seoul 06978, Republic of Korea</li></ol><span class=\"corresponding-note\">* Corresponding author: Seong-heum Kim.</span></dd></div><div><dt>Evaluation</dt><dd>Test Dice was 0.4791 versus 0.4760 for the dense model; average precision decreased slightly. Results are specific to the evaluated dataset; transfer to independent landslide events remains unestablished.</dd></div><div><dt>Figure</dt><dd>Original Figure 1 from Ghimire et al. (2026), <a href=\"https://www.mdpi.com/2227-7390/14/23/4304\" target=\"_blank\" rel=\"noopener\">Mathematics</a>. <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>.</dd></div></dl>"
   },
@@ -116,6 +126,11 @@ window.PUBLICATIONS = [
         "label": "GitHub",
         "url": "https://github.com/ghimiredhikura/GeoBASP",
         "type": "github"
+      },
+      {
+        "label": "Project details",
+        "url": "case-studies/structured-pruning.html#geobasp",
+        "type": "project"
       }
     ],
     "detailsHtml": "<dl>\n  <div>\n    <dt>Venue</dt>\n    <dd>Electronics, 2026, 15(20), 4792. Published 17 October 2026. DOI: <a href=\"https://doi.org/10.3390/electronics15204792\" target=\"_blank\" rel=\"noopener\">10.3390/electronics15204792</a>.</dd>\n  </div>\n  <div>\n    <dt>Author</dt>\n    <dd class=\"author-list\"><strong>Deepak Ghimire</strong></dd>\n  </div>\n  <div>\n    <dt>Affiliation</dt>\n    <dd>AI Application Research Center, Korea Electronics Technology Institute, Jeonju 54853, Republic of Korea.</dd>\n  </div>\n  <div>\n    <dt>Timeline</dt>\n    <dd>Received 21 September 2026; revised 14 October 2026; accepted 16 October 2026; published 17 October 2026.</dd>\n  </div>\n  <div>\n    <dt>Study</dt>\n    <dd>GeoBASP ranks removable channel groups using complete-mask accuracy, boundary delineation, small-scar detection, and rejection of difficult non-landslide areas. Experiments on spatially separated Koshi Basin data evaluated ResNet-50 U-Net, ConvNeXt-V2-Tiny U-Net, and SegFormer-B2 at 25%, 50%, and 70% MAC-reduction targets. GeoBASP achieved the highest overall mean validation Dice in the three-architecture comparison and was the only evaluated method to satisfy the predefined non-inferiority condition, with qualifying runs at the 25% target. At a moderate operating point, it reduced MACs by 24.2% and parameters by 12.3% while retaining a test Dice of 0.505 versus 0.516 for the dense model.</dd>\n  </div>\n  <div>\n    <dt>Keywords</dt>\n    <dd>Landslide segmentation; Sentinel-2; Nepal Himalaya; structured channel pruning; model compression; remote sensing; spatial validation.</dd>\n  </div>\n</dl>"
@@ -233,6 +248,11 @@ window.PUBLICATIONS = [
         "label": "GitHub",
         "url": "https://github.com/ghimiredhikura/OCSPruner",
         "type": "github"
+      },
+      {
+        "label": "Project details",
+        "url": "case-studies/structured-pruning.html#ocspruner-paper",
+        "type": "project"
       }
     ],
     "detailsHtml": "<dl>\n                <div>\n                  <dt>Venue</dt>\n                  <dd>Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV), 2026, pp. 5467-5476.</dd>\n                </div>\n                <div>\n                  <dt>Authors</dt>\n                  <dd class=\"author-list\"><strong>Deepak Ghimire<sup>1</sup></strong>, Dayoung Kil<sup>2</sup>, Seonghwan Jeong<sup>1</sup>, Jaesik Park<sup>3</sup>, Seong-heum Kim<sup>2,*</sup></dd>\n                </div>\n                <div>\n                  <dt>Affiliations</dt>\n                  <dd>\n                    <ol class=\"affiliation-list\">\n                      <li>IT Application Research Center, Korea Electronics Technology Institute</li>\n                      <li>Department of Intelligent Semiconductors, Soongsil University</li>\n                      <li>Department of Computer Science &amp; Engineering, Seoul National University</li>\n                    </ol>\n                    <span class=\"corresponding-note\">* Corresponding author: Seong-heum Kim.</span>\n                  </dd>\n                </div>\n                <div>\n                  <dt>Abstract</dt>\n                  <dd>Existing structured pruning methods typically rely on multi-stage training procedures that incur high computational costs. Pruning at initialization aims to reduce this burden but often suffers from degraded performance. To address these limitations, we propose an efficient one-cycle structured pruning framework that integrates pre-training, pruning, and fine-tuning into a single training cycle without sacrificing accuracy. The key idea is to identify an optimal sub-network during the early stages of training, guided by norm-based group saliency criteria and structured sparsity regularization. We introduce a novel pruning indicator that detects a stable pruning epoch by measuring the similarity between pruning sub-networks across consecutive training epochs. In addition, group sparsity regularization accelerates convergence, further reducing overall training time. Extensive experiments on CIFAR-10, CIFAR-100, and ImageNet using VGG, ResNet, and MobileNet architectures demonstrate that the proposed method achieves state-of-the-art accuracy while being among the most efficient structured pruning frameworks in terms of training cost. Code is available at <a href=\"https://github.com/ghimiredhikura/OCSPruner\" target=\"_blank\" rel=\"noopener\">ghimiredhikura/OCSPruner</a>.</dd>\n                </div>\n              </dl>"
@@ -381,6 +401,11 @@ window.PUBLICATIONS = [
         "label": "GitHub",
         "url": "https://github.com/ghimiredhikura/RT-RoadBEV",
         "type": "github"
+      },
+      {
+        "label": "Project details",
+        "url": "case-studies/structured-pruning.html#roadbev",
+        "type": "project"
       }
     ],
     "detailsHtml": "<dl>\n                <div>\n                  <dt>Venue</dt>\n                  <dd>2025 Intelligent Information and Control Conference (IICC 2025), Jeonju, Korea.</dd>\n                </div>\n                <div>\n                  <dt>Authors</dt>\n                  <dd class=\"author-list\"><strong>Deepak Ghimire</strong>, Byoungjun Kim, Donghoon Kim, SungHwan Jeong</dd>\n                </div>\n                <div>\n                  <dt>Affiliation</dt>\n                  <dd>All authors: IT Application Research Center, Korea Electronics Technology Institute, Republic of Korea.</dd>\n                </div>\n                <div>\n                  <dt>Abstract</dt>\n                  <dd>Road surface reconstruction plays a crucial role in autonomous driving, providing essential information for safe and smooth navigation. This paper enhances the RoadBEV framework for real-time inference on edge devices by optimizing both efficiency and accuracy. To achieve this, we proposed to apply Isomorphic Global Structured Pruning to the stereo feature extraction backbone, reducing network complexity while maintaining performance. Additionally, the head network is redesigned with an optimized hourglass structure, dynamic attention heads, reduced feature channels, mixed precision inference, and efficient probability volume computation. Our approach improves inference speed while achieving lower reconstruction error, making it well-suited for real-time road surface reconstruction in autonomous driving.</dd>\n                </div>\n              </dl>"
@@ -417,6 +442,11 @@ window.PUBLICATIONS = [
         "label": "Paper",
         "url": "https://doi.org/10.23919/ICCAS63016.2024.10773379",
         "type": "paper"
+      },
+      {
+        "label": "Project details",
+        "url": "case-studies/structured-pruning.html#hybrid",
+        "type": "project"
       }
     ],
     "detailsHtml": "<dl>\n  <div>\n    <dt>Venue</dt>\n    <dd>Proceedings of the 2024 24th International Conference on Control, Automation and Systems (ICCAS), Jeju, Korea, Republic of Korea, 29 October-1 November 2024. IEEE. DOI: <a href=\"https://doi.org/10.23919/ICCAS63016.2024.10773379\" target=\"_blank\" rel=\"noopener\">10.23919/ICCAS63016.2024.10773379</a>.</dd>\n  </div>\n  <div>\n    <dt>Authors</dt>\n    <dd class=\"author-list\"><strong>Deepak Ghimire<sup>1</sup></strong>, Dayoung Kil<sup>2</sup>, Seong-heum Kim<sup>2,*</sup></dd>\n  </div>\n  <div>\n    <dt>Affiliations</dt>\n    <dd>\n      <ol class=\"affiliation-list\">\n        <li>Korea Electronics Technology Institute, South Korea</li>\n        <li>Department of Intelligent Semiconductors, Soongsil University, Seoul, South Korea</li>\n      </ol>\n      <span class=\"corresponding-note\">* Corresponding author.</span>\n    </dd>\n  </div>\n  <div>\n    <dt>Abstract</dt>\n    <dd>This paper investigates the effect of structured pruning on model compression, with a particular focus on reducing mobile stems in CNN-transformer hybrid neural networks. Unlike weight pruning, which removes individual weights regardless of their position, structured pruning eliminates specific model components such as neurons, channels, or convolutional filters. Mobile stems are commonly used to improve the efficiency of transformer-based architectures for deployment on mobile and resource-constrained devices. However, many existing pruning approaches require a multi-stage procedure involving training, pruning, and fine-tuning. In this study, we propose an automatic structured pruning strategy that selects suitable filter pruning criteria from a pool of magnitude-based and similarity-based methods. At each pruning iteration, the target layer is determined based on the overall network loss measured using a small subset of training data. To reduce sudden accuracy degradation, the network is briefly retrained after achieving a predefined reduction in floating-point operations (FLOPs). The proposed approach automatically determines appropriate pruning rates for individual layers in mobile stems, reducing the need for manual pruning-rate design. Experiments using VGGNet, ResNet, and MobileNet models on CIFAR-10 and ImageNet datasets demonstrate the effectiveness of the proposed method. Finally, the paper discusses remaining challenges and future research directions, including structured pruning for advanced hybrid CNN-transformer architectures and its extension to tasks such as object detection and semantic segmentation.</dd>\n  </div>\n  <div>\n    <dt>Keywords</dt>\n    <dd>Structured pruning; Hybrid neural networks; Mobile stems.</dd>\n  </div>\n</dl>"
@@ -537,6 +567,11 @@ window.PUBLICATIONS = [
         "label": "GitHub",
         "url": "https://github.com/ghimiredhikura/laasp-filter-pruning",
         "type": "github"
+      },
+      {
+        "label": "Project details",
+        "url": "case-studies/structured-pruning.html#laasp",
+        "type": "project"
       }
     ],
     "detailsHtml": "<dl>\n  <div>\n    <dt>Venue</dt>\n    <dd>Image and Vision Computing, 136: 104745. Published 2023-8. DOI: <a href=\"https://doi.org/10.1016/j.imavis.2023.104745\" target=\"_blank\" rel=\"noopener\">10.1016/j.imavis.2023.104745</a>.</dd>\n  </div>\n  <div>\n    <dt>Authors</dt>\n    <dd class=\"author-list\"><strong>Deepak Ghimire</strong>, Kilho Lee, Seong-heum Kim<sup>*</sup></dd>\n  </div>\n  <div>\n    <dt>Affiliation</dt>\n    <dd>All authors: School of AI Convergence, College of Information Technology, Soongsil University, Seoul, South Korea.<span class=\"corresponding-note\">* Corresponding author: Seong-heum Kim.</span></dd>\n  </div>\n  <div>\n    <dt>Abstract</dt>\n    <dd>Structured pruning is a well-established technique for compressing neural networks, making it suitable for deployment in resource-limited edge devices. This paper presents an efficient Loss-Aware Automatic Selection of Structured Pruning Criteria (LAASP) for slimming and accelerating deep neural networks. The majority of pruning methodologies employ a sequential process consisting of three stages: 1) training, 2) pruning, and 3) fine-tuning, whereas the proposed pruning technique adopts a pruning-while-training approach that eliminates the first stage and integrates the second and third stages into a single cycle. The automatic selection of magnitude or similarity-based filter pruning criteria from a specified pool of criteria and the specific pruning layer at each pruning iteration is guided by the network's overall loss on a small subset of the training data. To mitigate the abrupt accuracy drop due to pruning, the network is retrained briefly after each reduction of a predefined number of floating-point operations (FLOPs). The optimal pruning rates for each layer in the network are automatically determined, eliminating the need for manual allocation of fixed or variable pruning rates for each layer. Experiments on the VGGNet and ResNet models on the CIFAR-10 and ImageNet benchmark datasets demonstrate the effectiveness of the proposed method. In particular, the ResNet56 and ResNet110 models on the CIFAR-10 dataset significantly improve the top-1 accuracy compared to state-of-the-art methods while reducing the network FLOPs by 52\\%. Furthermore, the ResNet50 model on the ImageNet dataset reduces FLOPs by more than 42\\% with a negligible 0.33\\% drop in top-5 accuracy. The source code of this paper is publicly available online - https://github.com/ghimiredhikura/laasp.</dd>\n  </div>\n</dl>"
@@ -588,6 +623,11 @@ window.PUBLICATIONS = [
         "label": "GitHub",
         "url": "https://github.com/ghimiredhikura/msvsp-filter-pruning",
         "type": "github"
+      },
+      {
+        "label": "Project details",
+        "url": "case-studies/structured-pruning.html#msvfp",
+        "type": "project"
       }
     ],
     "detailsHtml": "<dl>\n  <div>\n    <dt>Venue</dt>\n    <dd>Applied Sciences, 13(1): 316. Published 2022-12-27. DOI: <a href=\"https://doi.org/10.3390/app13010316\" target=\"_blank\" rel=\"noopener\">10.3390/app13010316</a>.</dd>\n  </div>\n  <div>\n    <dt>Authors</dt>\n    <dd class=\"author-list\"><strong>Deepak Ghimire</strong>, Seong-Heum Kim<sup>*</sup></dd>\n  </div>\n  <div>\n    <dt>Affiliation</dt>\n    <dd>All authors: School of AI Convergence, College of Information Technology, Soongsil University, Seoul 06978, Republic of Korea.<span class=\"corresponding-note\">* Corresponding author: Seong-Heum Kim.</span></dd>\n  </div>\n  <div>\n    <dt>Abstract</dt>\n    <dd>The superior performance of the recent deep learning models comes at the cost of a significant increase in computational complexity, memory use, and power consumption. Filter pruning is one of the effective neural network compression techniques suitable for model deployment in modern low-power edge devices. In this paper, we propose a loss-aware filter Magnitude and Similarity based Variable rate Filter Pruning (MSVFP) technique. We studied several filter selection criteria based on filter magnitude and similarity among filters within a convolution layer, and based on the assumption that the sensitivity of each layer throughout the network is different, unlike conventional fixed rate pruning methods, our algorithm using loss-aware filter selection criteria automatically finds the suitable pruning rate for each layer throughout the network. In addition, the proposed algorithm adapts two different filter selection criteria to remove weak filters as well as redundant filters based on filter magnitude and filter similarity score respectively. Finally, the iterative filter pruning and retraining approach are used to maintain the accuracy of the network during pruning to its target float point operations (FLOPs) reduction rate. In the proposed algorithm, a small number of retraining steps are sufficient during iterative pruning to prevent an abrupt drop in the accuracy of the network. Experiments with commonly used VGGNet and ResNet models on CIFAR-10 and ImageNet benchmark show the superiority of the proposed method over the existing methods in the literature. Notably, VGG-16, ResNet-56, and ResNet-110 models on the CIFAR-10 dataset even improved the original accuracy with more than 50% reduction in network FLOPs. Additionally, the ResNet-50 model on the ImageNet dataset reduces model FLOPs by more than 42% with a negligible drop in the original accuracy.</dd>\n  </div>\n  <div>\n    <dt>Keywords</dt>\n    <dd>Filter pruning; CNN; model compression; efficient deep learning; variable-rate pruning.</dd>\n  </div>\n</dl>"
@@ -611,6 +651,11 @@ window.PUBLICATIONS = [
         "label": "PDF",
         "url": "https://www.mdpi.com/2079-9292/11/6/945/pdf",
         "type": "pdf"
+      },
+      {
+        "label": "Project details",
+        "url": "case-studies/structured-pruning.html#survey",
+        "type": "project"
       }
     ],
     "detailsHtml": "<dl>\n  <div>\n    <dt>Venue</dt>\n    <dd>Electronics, 11(6): 945. Published 2022-3-18. DOI: <a href=\"https://doi.org/10.3390/electronics11060945\" target=\"_blank\" rel=\"noopener\">10.3390/electronics11060945</a>.</dd>\n  </div>\n  <div>\n    <dt>Authors</dt>\n    <dd class=\"author-list\"><strong>Deepak Ghimire</strong>, Dayoung Kil, Seong-heum Kim<sup>*</sup></dd>\n  </div>\n  <div>\n    <dt>Affiliation</dt>\n    <dd>All authors: School of AI Convergence, College of Information Technology, Soongsil University, Seoul 06978, Korea.<span class=\"corresponding-note\">* Corresponding author: Seong-heum Kim.</span></dd>\n  </div>\n  <div>\n    <dt>Abstract</dt>\n    <dd>Over the past decade, deep-learning-based representations have demonstrated remarkable performance in academia and industry. The learning capability of convolutional neural networks (CNNs) originates from a combination of various feature extraction layers that fully utilize a large amount of data. However, they often require substantial computation and memory resources while replacing traditional hand-engineered features in existing systems. In this review, to improve the efficiency of deep learning research, we focus on three aspects: quantized/binarized models, optimized architectures, and resource-constrained systems. Recent advances in light-weight deep learning models and network architecture search (NAS) algorithms are reviewed, starting with simplified layers and efficient convolution and including new architectural design and optimization. In addition, several practical applications of efficient CNNs have been investigated using various types of hardware architectures and platforms.</dd>\n  </div>\n  <div>\n    <dt>Keywords</dt>\n    <dd>Efficient CNNs; hardware acceleration; neural network compression; edge AI; embedded intelligence.</dd>\n  </div>\n</dl>"

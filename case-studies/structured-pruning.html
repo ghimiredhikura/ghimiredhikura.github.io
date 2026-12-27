@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Research on structured pruning from Soongsil University and KETI, with interactive results from ImageNet, Jetson, and landslide segmentation.">
+  <title>When can we shrink a neural network? | Deepak Ghimire, Ph.D.</title>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=7">
+  <link rel="stylesheet" href="../assets/css/redesign.css?v=97">
+  <link rel="stylesheet" href="../assets/css/pages.css?v=1">
+  <link rel="stylesheet" href="../assets/css/enhancement.css?v=3">
+  <link rel="stylesheet" href="../assets/css/structured-pruning.css?v=4">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/dg.svg">
+  <link rel="canonical" href="https://ghimiredeepak.com.np/case-studies/structured-pruning.html">
+  <link rel="alternate" hreflang="en" href="https://ghimiredeepak.com.np/case-studies/structured-pruning.html">
+  <link rel="alternate" hreflang="ne" href="https://ghimiredeepak.com.np/ne/case-studies/structured-pruning.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ghimiredeepak.com.np/case-studies/structured-pruning.html">
+  <meta property="og:title" content="When can we shrink a neural network?">
+  <meta property="og:description" content="Research on structured pruning from Soongsil University and KETI, with interactive results from ImageNet, Jetson, and landslide segmentation.">
+  <meta property="og:image" content="https://ghimiredeepak.com.np/assets/images/ocspruner.webp">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Deepak Ghimire home"><span class="brand-mark"><img src="../assets/images/deepak-portrait.jpg" alt="" width="43" height="43"></span><span>Deepak Ghimire, Ph.D.</span></a>
+    <span class="language-switch" role="group" aria-label="Language"><a class="active-lang" href="structured-pruning.html" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a><span aria-hidden="true">|</span><a href="../ne/case-studies/structured-pruning.html" lang="ne" hreflang="ne">नेपाली</a></span>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main menu">
+      <a href="../index.html">Home</a>
+      <a class="active" aria-current="location" href="../projects.html">Projects</a>
+      <a href="../publications.html">Publications</a>
+      <a href="../writing.html">Writing</a>
+      <a href="../gallery.html">Gallery</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </header>
+  <main id="main-content" class="enhance-study pruning-study" tabindex="-1">
+    <div class="study-nav"><a href="../projects.html#ocspruner">← All projects</a></div>
+    <p class="study-kicker">Featured research · 2022–2027 · Soongsil University and KETI</p>
+    <h1>When can we shrink a neural network?</h1>
+    <p class="study-lead">This research asks what a model can leave out and still do its job. It develops smaller networks for image recognition, stereo road reconstruction, and landslide mapping, and extends the same question to the visual inputs of language models.</p>
+    <nav class="pruning-jump" aria-label="Case study sections">
+      <a href="#lavic-demo">LAVIC · ICLR 2027</a>
+      <a href="#inference">Inference benchmark</a>
+      <a href="#research">Research progression</a>
+      <a href="#applications">Field applications</a>
+      <a href="#device-runtime">Device runtimes</a>
+      <a href="#papers">Publications</a>
+    </nav>
+
+    <section class="pruning-section" id="lavic-demo" aria-labelledby="prune-lavic">
+      <p class="pruning-kicker">ICLR 2027 · Accepted</p>
+      <h2 id="prune-lavic">LAVIC preserves visual evidence for the question</h2>
+      <p class="pruning-section-lead">LAVIC checks which image details survive projection into the language model, summarizes redundant tokens around question-relevant words, and adjusts the token budget across layers. This shortens the visual input without retraining the model.</p>
+      <div class="pruning-focus">
+        <div class="pruning-bench pruning-lavic" data-interactive="lavic">
+          <h3>Choose a visual-token budget</h3>
+          <p class="pruning-context">Scores are averages across MME, TextVQA, GQA and MMMU, relative to each model’s score with all visual tokens.</p>
+          <div class="pruning-choices" role="group" aria-label="Set LAVIC visual-token budget" data-choices="lavic" hidden><button type="button" data-value="large" aria-pressed="false">Larger</button><button type="button" data-value="medium" aria-pressed="false">Medium</button><button type="button" data-value="tight" aria-pressed="true">Tightest tested</button></div>
+          <dl class="pruning-metrics pruning-lavic-metrics" aria-live="polite" aria-atomic="true">
+            <div><dt>LLaVA-v1.5-7B</dt><dd><strong data-lavic-score>96.0%</strong><span data-lavic-tokens>Target 64 of 576 tokens</span></dd></div>
+            <div><dt>LLaVA-NeXT-7B</dt><dd><strong data-lavic-score>83.4%</strong><span data-lavic-tokens>Target 160 of 2,880 tokens</span></dd></div>
+          </dl>
+          <details data-benchmark-table open>
+            <summary>All three budgets from Table 1</summary>
+            <table class="pruning-table">
+              <thead><tr><th scope="col">Target budget</th><th scope="col">LLaVA-v1.5</th><th scope="col">LLaVA-NeXT</th></tr></thead>
+              <tbody><tr><th scope="row">Larger</th><td>192 · 99.7%</td><td>640 · 95.8%</td></tr><tr><th scope="row">Medium</th><td>128 · 98.4%</td><td>320 · 86.1%</td></tr><tr><th scope="row">Tightest</th><td>64 · 96.0%</td><td>160 · 83.4%</td></tr></tbody>
+            </table>
+          </details>
+          <p class="pruning-context pruning-lavic-note">In a separate MME test on an RTX 4090 at batch size one, LLaVA-v1.5-7B processes <strong>60 visual tokens instead of 576</strong>. Input processing before answer generation drops from <strong>58.70 to 28.95 ms</strong>.</p>
+        </div>
+        <figure class="pruning-figure-panel">
+          <h3>How LAVIC groups visual evidence</h3>
+          <img src="../assets/images/iclr-2027-lavic.webp" width="750" height="302" alt="Published kitchen-counter example showing how LAVIC groups visual regions around different words in the prompt" loading="lazy" decoding="async">
+          <figcaption>
+            <p>In Figure 6, words in the prompt guide how the model groups visual evidence about different objects on a kitchen counter. <a href="#lavic">Paper and authors <span aria-hidden="true">→</span></a></p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="pruning-section" id="inference" aria-labelledby="prune-inference">
+      <h2 id="prune-inference">Explore the accuracy and speed trade-off</h2>
+      <div class="pruning-focus">
+        <div class="pruning-bench" data-interactive="ocs">
+          <h3>OCSPruner on Jetson Xavier NX</h3>
+          <p class="pruning-context">ResNet-50 · ImageNet · 16 images per batch · mean of 200 runs</p>
+          <div class="pruning-choices" role="group" aria-label="Select FLOPs reduction" data-choices="ocs" hidden><button type="button" data-value="43" aria-pressed="false">43%</button><button type="button" data-value="48" aria-pressed="false">48%</button><button type="button" data-value="57" aria-pressed="true">57%</button><button type="button" data-value="67" aria-pressed="false">67%</button></div>
+          <div class="pruning-bars" role="group" aria-label="Measured latency" aria-live="polite" aria-atomic="true"><div class="pruning-bar"><span>Dense</span><i style="--latency:100%"></i><b data-dense>256.9 ms</b></div><div class="pruning-bar"><span>Pruned</span><i style="--latency:51.8%"></i><b data-pruned>133.1 ms</b></div></div>
+          <dl class="pruning-metrics" aria-live="polite">
+            <div><dt>Measured speedup</dt><dd data-speed>1.93×</dd></div>
+            <div><dt>Top-1 accuracy</dt><dd data-accuracy>76.29% → 75.49%</dd></div>
+          </dl>
+          <p class="pruning-context" data-ocs-summary>57% fewer FLOPs · 0.80 percentage points lower</p>
+          <details open data-benchmark-table>
+            <summary>All published operating points</summary>
+            <table class="pruning-table">
+              <thead><tr><th scope="col">FLOPs removed</th><th scope="col">Latency</th><th scope="col">Top-1 accuracy</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">0%</th><td>256.9 ms</td><td>76.29%</td></tr>
+                <tr><th scope="row">43%</th><td>164.4 ms</td><td>76.00%</td></tr>
+                <tr><th scope="row">48%</th><td>154.5 ms</td><td>75.95%</td></tr>
+                <tr><th scope="row">57%</th><td>133.1 ms</td><td>75.49%</td></tr>
+                <tr><th scope="row">67%</th><td>105.3 ms</td><td>74.72%</td></tr>
+              </tbody>
+            </table>
+          </details>
+          <p class="pruning-context">Each accuracy drop is measured against the 76.29% dense baseline. FLOPs count arithmetic and latency is measured separately on the device.</p>
+          <p><a href="https://arxiv.org/pdf/2501.13439#page=13" target="_blank" rel="noopener">WACV supplement · Jetson benchmark <span aria-hidden="true">↗</span></a></p>
+        </div>
+        <figure class="pruning-figure-panel pruning-stability">
+          <h3>When is it safe to prune?</h3>
+          <img src="../assets/images/projects/pruning/ocspruner-stability.webp" width="1200" height="880" alt="The published OCSPruner experiment shows that the rolling similarity of candidate subnetworks approaches one with structured regularization, while it settles near 0.86 without it." decoding="async">
+          <figcaption>Structured pruning removes groups of channels from the network. The curve compares which groups successive training epochs select. In this example, regularization pushes the selections toward agreement before the groups are removed. At 57% FLOPs reduction, the paper also reports <strong>1.38× faster training</strong> than the dense ResNet-50 training baseline. <a href="https://openaccess.thecvf.com/content/WACV2026/papers/Ghimire_One-Cycle_Structured_Pruning_via_Stability-Driven_Subnetwork_Search_WACV_2026_paper.pdf#page=7" target="_blank" rel="noopener">WACV paper · Figure 3 and Table 3 <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="pruning-section" id="research" aria-labelledby="prune-research">
+      <h2 id="prune-research">How the research develops</h2>
+      <ol class="pruning-timeline">
+        <li><span class="pruning-kicker">2022–2023</span><h3>Choose what to remove</h3><p>The survey frames the deployment problem. MSVFP uses filter strength and redundancy with a loss-guided layer choice. LAASP lets loss choose the ranking criterion as well as the layer.</p><p><a href="#msvfp">MSVFP</a> · <a href="#laasp">LAASP</a></p></li>
+        <li><span class="pruning-kicker">2024</span><h3>Extend pruning to hybrid models</h3><p>The ICCAS study applies loss-aware selection to the convolutional input stems of CNN–transformer models, where the pruned channels still have to produce usable features for later layers.</p><p><a href="#hybrid">Hybrid models</a></p></li>
+        <li><span class="pruning-kicker">2025</span><h3>Preserve geometric accuracy</h3><p>The released RT-RoadBEV implementation prunes its stereo encoder and measures road-height error on the original benchmark and a separate set of 296 pairs with LiDAR reference heights.</p><p><a href="#roadbev">RT-RoadBEV</a></p></li>
+        <li><span class="pruning-kicker">2025–2026</span><h3>Decide when to prune</h3><p>OCSPruner compares candidate subnetworks during training. Once their channel choices stabilize, it removes the selected groups and finishes training the smaller network in the same cycle.</p><p><a href="#ocspruner-paper">OCSPruner</a> · <a href="https://arxiv.org/pdf/2501.13439#page=13" target="_blank" rel="noopener">ViT, DeiT and COCO experiments</a></p></li>
+        <li><span class="pruning-kicker">2026</span><h3>Preserve boundaries and small features</h3><p>GeoBASP ranks channel groups across geographic blocks. DCAP learns group gates and recovers the compact model with losses that give small scars and boundaries their own weight.</p><p><a href="#geobasp">GeoBASP</a> · <a href="#dcap">DCAP</a></p></li>
+        <li><span class="pruning-kicker">2027</span><h3>Compress visual tokens</h3><p>LAVIC brings the efficiency question to vision-language inference. Query-aware grouping and layerwise budgets reduce the visual tokens passed to the language model.</p><p><a href="#lavic-demo">LAVIC benchmark</a></p></li>
+      </ol>
+    </section>
+
+    <section class="pruning-section" id="applications" aria-labelledby="prune-applications">
+      <h2 id="prune-applications">What does a smaller model still see?</h2>
+      <article class="pruning-example pruning-road" id="road-test" data-interactive="road">
+        <div>
+          <h3>RT-RoadBEV · road-surface height</h3>
+          <p>Removing 61.5% of the parameters leaves 2.57 million. Compare the road-height error of the two models against LiDAR measurements on each test set.</p>
+          <div class="pruning-choices" role="group" aria-label="Choose a road test set" data-choices="road" hidden><button type="button" data-value="paper" aria-pressed="true">371 paper pairs</button><button type="button" data-value="additional" aria-pressed="false">296 additional pairs</button></div>
+          <p class="pruning-result" data-road-result aria-live="polite">Mean absolute error · 0.4969 → 0.5027 cm</p>
+          <details data-benchmark-table open>
+            <summary>Mean absolute error by test set</summary>
+            <table class="pruning-table">
+              <thead><tr><th scope="col">Stereo pairs</th><th scope="col">Dense</th><th scope="col">Pruned</th></tr></thead>
+              <tbody><tr><th scope="row">371 paper pairs</th><td>0.4969 cm</td><td>0.5027 cm</td></tr><tr><th scope="row">296 additional pairs</th><td>0.5465 cm</td><td>0.6075 cm</td></tr></tbody>
+            </table>
+          </details>
+          <p>The error increases more on the additional set. That set uses heights rebuilt from raw LiDAR and includes some of the same driving sessions.</p>
+          <p><a href="rt-roadbev.html">Explore the road-height viewer <span aria-hidden="true">→</span></a></p>
+        </div>
+        <figure>
+          <img src="../assets/images/projects/roadbev/20230408023811.400-surface.webp?v=2" width="960" height="528" alt="Road surface reconstructed from stereo with near-range LiDAR points to the left of 2.16 metres" loading="lazy" decoding="async">
+          <figcaption>Road surface from the compact stereo model, with LiDAR points in the near range.</figcaption>
+        </figure>
+      </article>
+      <div class="pruning-examples">
+        <article class="pruning-example" data-interactive="geo" data-assets="../assets/images/projects/pruning/">
+          <h3>GeoBASP · Koshi Basin</h3>
+          <p>Change the pruning budget on the same held-out Sentinel-2 patch. The yellow outline is the reference. Magenta shows the model prediction.</p>
+          <div class="pruning-choices" role="group" aria-label="Choose a GeoBASP pruning budget" data-choices="geo" hidden><button type="button" data-value="dense" aria-pressed="false">Dense</button><button type="button" data-value="25" aria-pressed="true">25%</button><button type="button" data-value="50" aria-pressed="false">50%</button><button type="button" data-value="70" aria-pressed="false">70%</button></div>
+          <div class="pruning-images"><figure><img src="../assets/images/projects/pruning/geo-input.webp" width="225" height="225" alt="False-color Sentinel-2 composite of hillslopes in the Koshi Basin" loading="lazy" decoding="async"><figcaption>Satellite input</figcaption></figure><figure><img src="../assets/images/projects/pruning/geo-reference.webp" width="225" height="225" alt="Reference landslide scars outlined in yellow" loading="lazy" decoding="async"><figcaption>Reference mask</figcaption></figure><figure><img src="../assets/images/projects/pruning/geo-25.webp" width="225" height="225" alt="Predicted landslide scars in magenta" loading="lazy" decoding="async" data-prediction="geo"><figcaption>Prediction</figcaption></figure></div>
+          <p class="pruning-result" data-example-result aria-live="polite">24.2% fewer MACs · patch Dice 0.767</p>
+          <details class="pruning-inspect" data-inspect hidden>
+            <summary>Enlarge the selected prediction</summary>
+            <img src="../assets/images/projects/pruning/geo-25.webp" width="225" height="225" alt="Predicted landslide scars in magenta" loading="lazy" decoding="async">
+          </details>
+          <p>Across the held-out test region, Dice changes from 0.5159 to 0.5054 with 24.2% fewer MACs. The higher pruning budgets fall short of the study’s quality threshold across the test region.</p>
+          <p><a href="https://doi.org/10.3390/electronics15204792" target="_blank" rel="noopener">GeoBASP paper · Figure 5 and Table 2 <span aria-hidden="true">↗</span></a></p>
+        </article>
+        <article class="pruning-example" data-interactive="dcap" data-assets="../assets/images/projects/pruning/">
+          <h3>DCAP · multitemporal Nepal imagery</h3>
+          <p>Compare dense and pruned outputs for the same validation patch, using pre- and post-monsoon Sentinel-2 imagery. The error overlay shows where each prediction agrees with the mapped scars.</p>
+          <div class="pruning-choices" role="group" aria-label="Choose a DCAP model" data-choices="dcap" hidden><button type="button" data-value="dense" aria-pressed="false">Dense</button><button type="button" data-value="pruned" aria-pressed="true">DCAP-70</button></div>
+          <div class="pruning-images"><figure><img src="../assets/images/projects/pruning/dcap-pre.webp" width="227" height="227" alt="False-color satellite image before the monsoon" loading="lazy" decoding="async"><figcaption>Pre-monsoon</figcaption></figure><figure><img src="../assets/images/projects/pruning/dcap-post.webp" width="227" height="227" alt="False-color satellite image after the monsoon" loading="lazy" decoding="async"><figcaption>Post-monsoon</figcaption></figure><figure><img src="../assets/images/projects/pruning/dcap-pruned.webp" width="227" height="227" alt="Pixel errors for the selected DCAP model" loading="lazy" decoding="async" data-prediction="dcap"><figcaption>Prediction errors</figcaption></figure></div>
+          <div class="pruning-error-key"><span style="--key:#23854e">Correct scar pixels</span><span style="--key:#b76513">False alarms</span><span style="--key:#bd3b71">Missed scar pixels</span></div>
+          <p class="pruning-result" data-example-result aria-live="polite">70.03% fewer MACs · 88.56% fewer parameters</p>
+          <details class="pruning-inspect" data-inspect hidden>
+            <summary>Enlarge the selected error map</summary>
+            <img src="../assets/images/projects/pruning/dcap-pruned.webp" width="227" height="227" alt="Pixel errors for the selected DCAP model" loading="lazy" decoding="async">
+          </details>
+          <p>Across 198 held-out chips, Dice changes from 0.4760 to 0.4791. Average precision falls from 0.4333 to 0.4268, and the joint preservation check falls just below its 95% threshold.</p>
+          <p><a href="https://doi.org/10.3390/math14234304" target="_blank" rel="noopener">DCAP paper · Figure 9 and test results <span aria-hidden="true">↗</span></a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="pruning-section pruning-evaluation" id="device-runtime" aria-labelledby="prune-runtime">
+      <div>
+        <h2 id="prune-runtime">The runtime changes the result</h2>
+        <p>The same DCAP ensemble runs on Jetson AGX Orin under three runtimes. Switch runtime to see how the dense and compact models compare at batch one.</p>
+        <p>The compact model runs faster with CUDA Graphs and slightly slower with eager PyTorch AMP.</p>
+        <p><a href="https://doi.org/10.3390/math14234304" target="_blank" rel="noopener">DCAP paper · Table 13 <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <div class="pruning-bench" data-interactive="runtime">
+        <p class="pruning-context">Published median at batch one · Jetson AGX Orin</p>
+        <div class="pruning-choices" role="group" aria-label="Choose an inference runtime" data-choices="runtime" hidden><button type="button" data-value="0" aria-pressed="false">PyTorch AMP</button><button type="button" data-value="1" aria-pressed="false">TensorRT</button><button type="button" data-value="2" aria-pressed="true">CUDA Graphs</button></div>
+        <div class="pruning-bars" aria-hidden="true"><div class="pruning-bar"><span>Dense</span><i style="--latency:100%"></i><b data-dense>38.383 ms</b></div><div class="pruning-bar"><span>Pruned</span><i style="--latency:67.5%"></i><b data-pruned>25.915 ms</b></div></div>
+        <dl class="pruning-metrics" aria-live="polite"><div><dt>Change in latency</dt><dd data-runtime-change>32.5% less latency</dd></div><div><dt>Latency</dt><dd data-runtime-latency>38.383 ms → 25.915 ms</dd></div></dl>
+        <details open data-benchmark-table>
+          <summary>All three runtime measurements</summary>
+          <table class="pruning-table">
+            <thead><tr><th scope="col">Runtime</th><th scope="col">Dense</th><th scope="col">Pruned</th></tr></thead>
+            <tbody><tr><th scope="row">PyTorch AMP</th><td>26.819 ms</td><td>27.760 ms</td></tr><tr><th scope="row">TensorRT</th><td>6.481 ms</td><td>5.914 ms</td></tr><tr><th scope="row">CUDA Graphs</th><td>38.383 ms</td><td>25.915 ms</td></tr></tbody>
+          </table>
+        </details>
+      </div>
+    </section>
+
+    <section class="pruning-section pruning-evaluation" aria-labelledby="prune-comparison">
+      <div><h2 id="prune-comparison">Results across the research</h2><p>A pruning budget becomes useful when it can be tied to a quality target and a device. The road tests show how a model can lose more accuracy on another set of measurements. The Orin tests show how the compact landslide model can run faster or slower depending on the runtime.</p><p>FLOPs and MACs describe compute, parameter count describes model size, and Dice measures how closely a segmentation overlaps its reference. Here, pp denotes percentage points.</p></div>
+      <table class="pruning-table">
+        <thead><tr><th scope="col">Study and task</th><th scope="col">Reduction</th><th scope="col">Quality</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="#msvfp">MSVFP · ImageNet</a></th><td>42.4% FLOPs</td><td>−0.15 pp top-1</td></tr>
+          <tr><th scope="row"><a href="#laasp">LAASP · ImageNet</a></th><td>42.33% FLOPs</td><td>−0.33 pp top-5</td></tr>
+          <tr><th scope="row"><a href="#ocspruner-paper">OCSPruner · ImageNet</a></th><td>57% FLOPs</td><td>76.29% → 75.49% top-1</td></tr>
+          <tr><th scope="row"><a href="#roadbev">RT-RoadBEV · 371 stereo pairs</a></th><td>61.5% parameters</td><td>0.4969 → 0.5027 cm MAE</td></tr>
+          <tr><th scope="row"><a href="#geobasp">GeoBASP · Koshi Basin</a></th><td>24.2% MACs</td><td>0.5159 → 0.5054 test Dice</td></tr>
+          <tr><th scope="row"><a href="#dcap">DCAP · multiyear landslides</a></th><td>70.03% MACs</td><td>0.4760 → 0.4791 test Dice</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="pruning-section" id="papers" aria-labelledby="prune-papers">
+      <h2 id="prune-papers">Publications and code</h2>
+      <ol class="pruning-papers">
+        <li id="lavic"><span class="pruning-kicker">ICLR 2027 · Accepted</span><h3 lang="en">Mind the Evidence: LLM-Aligned Visual Token Compression for VLMs</h3><p lang="en">Dayoung Kil, <strong>Deepak Ghimire</strong>, Seong-heum Kim, Jaesik Park, Yu-Wing Tai</p><p><a href="https://openreview.net/forum?id=kPZaBiizAj" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a></p></li>
+        <li id="dcap"><span class="pruning-kicker">Mathematics · 2026</span><h3 lang="en">Detail–Context Adaptive Structured Pruning Under Spatial Dependence for Multitemporal Landslide Segmentation</h3><p lang="en"><strong>Deepak Ghimire</strong>, Byoungjun Kim, Seong-heum Kim, Sunghwan Jeong</p><p><a href="https://doi.org/10.3390/math14234304" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a> <a href="https://github.com/ghimiredhikura/DCAP" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></p></li>
+        <li id="geobasp"><span class="pruning-kicker">Electronics · 2026</span><h3 lang="en">GeoBASP: Geography-Aware Structured Pruning for Landslide-Scar Segmentation in the Nepal Himalaya</h3><p lang="en"><strong>Deepak Ghimire</strong></p><p><a href="https://doi.org/10.3390/electronics15204792" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a> <a href="https://github.com/ghimiredhikura/GeoBASP" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></p></li>
+        <li id="ocspruner-paper"><span class="pruning-kicker">WACV · 2026</span><h3 lang="en">One-Cycle Structured Pruning via Stability-Driven Subnetwork Search</h3><p lang="en"><strong>Deepak Ghimire</strong>, Dayoung Kil, Seonghwan Jeong, Jaesik Park, Seong-heum Kim</p><p><a href="https://openaccess.thecvf.com/content/WACV2026/html/Ghimire_One-Cycle_Structured_Pruning_via_Stability-Driven_Subnetwork_Search_WACV_2026_paper.html" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a> <a href="https://github.com/ghimiredhikura/OCSPruner" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></p></li>
+        <li id="roadbev"><span class="pruning-kicker">IICC · 2025</span><h3 lang="en">Study on Real-Time Road Surface Reconstruction Using Stereo Vision</h3><p lang="en"><strong>Deepak Ghimire</strong>, Byoungjun Kim, Donghoon Kim, SungHwan Jeong</p><p><a href="https://arxiv.org/abs/2504.18112" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a> <a href="https://github.com/ghimiredhikura/RT-RoadBEV" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></p></li>
+        <li id="hybrid"><span class="pruning-kicker">ICCAS · 2024</span><h3 lang="en">A Study of Structured Pruning for Hybrid Neural Networks</h3><p lang="en"><strong>Deepak Ghimire</strong>, Dayoung Kil, Seong-heum Kim</p><p><a href="https://doi.org/10.23919/ICCAS63016.2024.10773379" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a></p></li>
+        <li id="laasp"><span class="pruning-kicker">Image and Vision Computing · 2023</span><h3 lang="en">Loss-Aware Automatic Selection of Structured Pruning Criteria for Deep Neural Network Acceleration</h3><p lang="en"><strong>Deepak Ghimire</strong>, Kilho Lee, Seong-heum Kim</p><p><a href="https://doi.org/10.1016/j.imavis.2023.104745" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a> <a href="https://github.com/ghimiredhikura/laasp-filter-pruning" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></p></li>
+        <li id="msvfp"><span class="pruning-kicker">Applied Sciences · 2023 issue</span><h3 lang="en">Magnitude and Similarity Based Variable Rate Filter Pruning for Efficient Convolution Neural Networks</h3><p lang="en"><strong>Deepak Ghimire</strong>, Seong-Heum Kim</p><p><a href="https://doi.org/10.3390/app13010316" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a> <a href="https://github.com/ghimiredhikura/msvsp-filter-pruning" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a> <span>Online 2022</span></p></li>
+        <li id="survey"><span class="pruning-kicker">Electronics · 2022</span><h3 lang="en">A Survey on Efficient Convolutional Neural Networks and Hardware Acceleration</h3><p lang="en"><strong>Deepak Ghimire</strong>, Dayoung Kil, Seong-Heum Kim</p><p><a href="https://doi.org/10.3390/electronics11060945" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a></p></li>
+      </ol>
+    </section>
+  </main>
+  <footer class="site-footer"><p>Deepak Ghimire, Ph.D. - Computer Vision, Edge AI, Robotics, and Autonomous Systems</p><p class="copyright">© 2026 Deepak Ghimire. All rights reserved.</p></footer>
+  <script src="../assets/js/main.js?v=22"></script>
+  <script src="../assets/js/structured-pruning.js?v=3"></script>
+</body>
+</html>

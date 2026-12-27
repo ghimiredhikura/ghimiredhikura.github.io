@@ -7,6 +7,7 @@
   <title>दीपक घिमिरे | कम्प्युटर दृष्टि, कृत्रिम बुद्धिमत्ता र रोबोटिक्स</title>
   <link rel="stylesheet" href="../assets/css/styles.css?v=7">
   <link rel="stylesheet" href="../assets/css/redesign.css?v=97">
+  <link rel="stylesheet" href="../assets/css/research-feature.css?v=2">
 </head>
 <body>
   <a class="skip-link" href="#main-content">सीधै मुख्य भागमा जानुहोस्</a>
@@ -100,6 +101,7 @@
     </section>
 
     <nav class="page-sections" aria-label="यस पृष्ठमा">
+      <a href="#featured-research">प्रमुख अनुसन्धान</a>
       <a href="#recent-news">हालका समाचार</a>
       <a href="#research-identity">अनुसन्धान</a>
       <a href="#independent-projects">व्यक्तिगत परियोजना</a>
@@ -107,6 +109,23 @@
       <a href="#credentials">शिक्षा र सीप</a>
       <a href="#contact">सम्पर्क</a>
     </nav>
+
+    <section id="featured-research" class="research-feature" aria-labelledby="featured-research-title">
+      <div>
+        <p class="section-kicker">प्रमुख अनुसन्धान · २०२२–२०२७</p>
+        <h2 id="featured-research-title">साना उपकरणमा चल्ने न्युरल नेटवर्क</h2>
+        <p class="research-feature-summary">यस अनुसन्धानले दृष्टि मोडेलका कुन भाग कहिले हटाउन सकिन्छ भन्ने विधि विकास गर्छ। Jetson उपकरणमा गति नापिन्छ र साना मोडेलले सडकको उचाइ तथा नेपालका भूउपग्रह तस्बिरमा पहिरो कति सही पहिचान गर्छन् भन्ने जाँचिन्छ।</p>
+        <p class="research-feature-latest"><strong>ICLR २०२७ मा स्वीकृत</strong> <a href="case-studies/structured-pruning.html#lavic-demo">LAVIC ले भाषा मोडेलमा जाने दृश्य टोकन घटाउँछ <span aria-hidden="true">→</span></a></p>
+        <a class="research-feature-action" href="case-studies/structured-pruning.html">अनुसन्धान र डेमो हेर्नुहोस् <span aria-hidden="true">→</span></a>
+      </div>
+      <figure>
+        <div class="research-feature-pair">
+          <img src="../assets/images/projects/pruning/geo-input.webp" width="225" height="225" alt="कोशी जलाधारको Sentinel-2 तस्बिर" loading="lazy" decoding="async">
+          <img src="../assets/images/projects/pruning/geo-25.webp" width="225" height="225" alt="मोडेलले अनुमान गरेका पहिरो गुलाबी रङमा" loading="lazy" decoding="async">
+        </div>
+        <figcaption>GeoBASP · भूउपग्रह तस्बिर र पहिरोको अनुमान</figcaption>
+      </figure>
+    </section>
 
     <section class="news-section" id="recent-news" aria-label="समाचार र अपडेट">
       <div class="section-heading">
