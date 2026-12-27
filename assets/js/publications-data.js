@@ -629,6 +629,11 @@ window.PUBLICATIONS = [
         "label": "Paper",
         "url": "https://doi.org/10.1007/978-3-319-70353-4_3",
         "type": "paper"
+      },
+      {
+        "label": "Project details",
+        "url": "case-studies/facial-expression-recognition.html",
+        "type": "project"
       }
     ],
     "detailsHtml": "<dl>\n  <div>\n    <dt>Venue</dt>\n    <dd>Advanced Concepts for Intelligent Vision Systems (ACIVS 2017), Lecture Notes in Computer Science, pp. 28-38. DOI: <a href=\"https://doi.org/10.1007/978-3-319-70353-4_3\" target=\"_blank\" rel=\"noopener\">10.1007/978-3-319-70353-4_3</a>.</dd>\n  </div>\n  <div>\n    <dt>Authors</dt>\n    <dd class=\"author-list\"><strong>Deepak Ghimire</strong>, Sang Hyun Park, Mi Jin Kim</dd>\n  </div>\n  <div>\n    <dt>Affiliation</dt>\n    <dd>All authors: Korea Electronics Technology Institute, Bundang-gu, Seongnam-si, Gyeonggi-do 13488, Republic of Korea.</dd>\n  </div>\n  <div>\n    <dt>Abstract</dt>\n    <dd>This paper presents a facial-expression recognition method that combines local-region motion and texture information. Instead of dividing the face into a regular grid, the method defines domain-specific facial regions, estimates mean optical flow in multiple directions for each region, selects key frames using the maximum optical-flow magnitude relative to the neutral frame, and concatenates region-specific LBP descriptors with optical-flow features. A support vector machine classifier is then used for recognition, with validation on the CK+ facial-expression dataset.</dd>\n  </div>\n  <div>\n    <dt>Keywords</dt>\n    <dd>Facial expression; local representation; optical flow; local binary pattern; support vector machines.</dd>\n  </div>\n</dl>"

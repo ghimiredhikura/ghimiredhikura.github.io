@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ACIVS 2017 को Emotiric परियोजना। अनुहारका ४३ भागको चाल र बनोटबाट भाव कसरी छुट्याइन्छ, यसको MFC डेमो र CK+ का नतिजा हेर्नुहोस्।">
+  <title>भिडियोबाट अनुहारको भाव पहिचान | दीपक घिमिरे</title>
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=7">
+  <link rel="stylesheet" href="../../assets/css/redesign.css?v=97">
+  <link rel="stylesheet" href="../../assets/css/pages.css?v=1">
+  <link rel="stylesheet" href="../../assets/css/emotiric.css?v=3">
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/dg.svg">
+  <link rel="canonical" href="https://ghimiredeepak.com.np/ne/case-studies/facial-expression-recognition.html">
+  <link rel="alternate" hreflang="en" href="https://ghimiredeepak.com.np/case-studies/facial-expression-recognition.html">
+  <link rel="alternate" hreflang="ne" href="https://ghimiredeepak.com.np/ne/case-studies/facial-expression-recognition.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ghimiredeepak.com.np/ne/case-studies/facial-expression-recognition.html">
+  <meta property="og:title" content="भिडियोबाट अनुहारको भाव पहिचान | दीपक घिमिरे">
+  <meta property="og:description" content="ACIVS 2017 को Emotiric परियोजना। अनुहारका ४३ भागको चाल र बनोटबाट भाव कसरी छुट्याइन्छ, यसको MFC डेमो र CK+ का नतिजा हेर्नुहोस्।">
+  <meta property="og:image" content="https://ghimiredeepak.com.np/assets/videos/projects/emotiric/demo.webp">
+  <link rel="preload" href="../../assets/fonts/noto-sans-devanagari-variable.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">सीधै पढ्न जानुहोस्</a>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="दीपक घिमिरेको गृहपृष्ठ">
+      <span class="brand-mark"><img src="../../assets/images/deepak-portrait.jpg" alt="" width="43" height="43"></span>
+      <span>डा. दीपक घिमिरे</span>
+    </a>
+    <span class="language-switch" role="group" aria-label="भाषा"><a href="../../case-studies/facial-expression-recognition.html" lang="en" hreflang="en" aria-label="English">EN</a><span aria-hidden="true">|</span><a class="active-lang" aria-current="page" href="facial-expression-recognition.html" lang="ne" hreflang="ne">नेपाली</a></span>
+    <button class="nav-toggle" aria-label="मेनु खोल्नुहोस्" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="मुख्य मेनु">
+      <a href="../index.html">गृहपृष्ठ</a>
+      <a class="active" aria-current="location" href="../projects.html">परियोजना</a>
+      <a href="../publications.html">प्रकाशन</a>
+      <a href="../writing.html">लेख</a>
+      <a href="../gallery.html">फोटो</a>
+      <a href="../contact.html">सम्पर्क</a>
+    </nav>
+  </header>
+  <main id="main-content" class="emotiric" tabindex="-1" data-media="../../assets/videos/projects/emotiric/">
+    <a class="fer-back" href="../projects.html#facial-expressions">← सबै परियोजना</a>
+    <p class="fer-kicker">ACIVS 2017 · एन्टवर्प, बेल्जियम · KETI</p>
+    <h1>भिडियोबाट अनुहारको भाव पहिचान</h1>
+    <p class="fer-lead">Emotiric ले अनुहारका ४३ भागको चाल र भाव उत्कर्षमा पुगेको फ्रेमको बनोट हेर्छ। C++ र OpenCV मा बनेको यो प्रणालीले दुवै सङ्केत मिलाएर CK+ का छोटा भिडियोमा सात प्रकारका भाव छुट्याउँछ।</p>
+    <nav class="fer-sections" aria-label="यस पृष्ठमा">
+      <a href="#demo">डेस्कटप डेमो</a>
+      <a href="#pipeline">काम गर्ने तरिका</a>
+      <a href="#results">नतिजा</a>
+      <a href="#paper">शोधपत्र</a>
+    </nav>
+
+    <section class="fer-section" id="demo" aria-labelledby="demo-title">
+      <div class="fer-demo">
+        <figure>
+          <video id="emotiric-demo" controls playsinline muted preload="none" width="1440" height="780" poster="../../assets/videos/projects/emotiric/demo.webp" aria-label="Emotiric डेस्कटप डेमो">
+            <source src="../../assets/videos/projects/emotiric/emotiric-demo.mp4" type="video/mp4">
+          </video>
+          <figcaption><span>Emotiric · Visual Studio C++ / MFC · १४ सेकेन्ड · आवाजबिना</span><a href="../../assets/videos/projects/emotiric/emotiric-demo.mp4">भिडियो खोल्नुहोस् ↗</a></figcaption>
+          <div class="fer-toolbar fer-demo-chapters" role="group" aria-label="डेमोको भाग छान्नुहोस्" hidden>
+            <button type="button" data-seek="0" data-clip="surprise" aria-controls="emotiric-demo">०:०० · आश्चर्य</button>
+            <button type="button" data-seek="11" data-clip="disgust" aria-controls="emotiric-demo">०:११ · वितृष्णा</button>
+          </div>
+        </figure>
+        <div class="fer-demo-notes">
+          <h2 id="demo-title">MFC एपमा के देखिन्छ?</h2>
+          <p>भिडियो आश्चर्यको उदाहरणबाट सुरु हुन्छ। एपले मूल dlib मोडेलबाट अनुहारका बिन्दु पत्ता लगाएर भागहरूको सीमा कोर्छ र त्यसपछि वितृष्णा भनेर वर्गीकृत भिडियो खोल्छ। छेउमा तटस्थ फ्रेम, मिलाइएको उत्कर्ष फ्रेम र भागअनुसारको चाल देखिन्छ।</p>
+          <p>डेमो र उदाहरणमा प्रकाशनको सहमति भएका CK+ फ्रेम प्रयोग गरिएका छन्। भावका नाम डेटासेटबाट लिइएका हुन्।</p>
+          <p><a href="#fer-classify" data-show-prediction>एपले कुन भाव छान्यो हेर्नुहोस् ↓</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="fer-section" id="pipeline" aria-labelledby="pipeline-title">
+      <h2 id="pipeline-title">भिडियोबाट भावसम्म</h2>
+      <p>एउटा उदाहरण छान्नुहोस् र त्यही भिडियोलाई हरेक चरणमा हेर्नुहोस्।</p>
+      <div class="fer-toolbar fer-scene-buttons" role="group" aria-label="CK+ उदाहरण" hidden>
+        <button type="button" data-scene="surprise" aria-pressed="true">आश्चर्य</button>
+        <button type="button" data-scene="happiness" aria-pressed="false">खुसी</button>
+        <button type="button" data-scene="disgust" aria-pressed="false">वितृष्णा</button>
+        <button type="button" data-scene="anger" aria-pressed="false">रिस</button>
+        <button type="button" data-scene="fear" aria-pressed="false">डर</button>
+        <button type="button" data-scene="sadness" aria-pressed="false">दुःख</button>
+        <button type="button" data-scene="contempt" data-scores-only aria-pressed="false">अवहेलना</button>
+      </div>
+      <ol class="fer-stage-buttons" aria-label="प्रशोधनका चरण" hidden>
+        <li><button type="button" aria-controls="fer-align" aria-pressed="true"><span aria-hidden="true">१</span>फ्रेम मिलाउने</button></li>
+        <li><button type="button" aria-controls="fer-regions" aria-pressed="false"><span aria-hidden="true">२</span>भाग छुट्याउने</button></li>
+        <li><button type="button" aria-controls="fer-motion" aria-pressed="false"><span aria-hidden="true">३</span>चाल नाप्ने</button></li>
+        <li><button type="button" aria-controls="fer-texture" aria-pressed="false"><span aria-hidden="true">४</span>बनोट निकाल्ने</button></li>
+        <li><button type="button" aria-controls="fer-classify" aria-pressed="false"><span aria-hidden="true">५</span>अनुमान</button></li>
+      </ol>
+      <div class="fer-stage-list" aria-live="polite">
+        <section class="fer-stage" id="fer-align" aria-labelledby="fer-align-title">
+          <div class="fer-images">
+            <figure>
+              <img data-panel="neutral" src="../../assets/videos/projects/emotiric/surprise-neutral.webp" width="432" height="490" loading="lazy" decoding="async" alt="आधारका रूपमा लिइएको तटस्थ फ्रेम">
+              <figcaption>तटस्थ फ्रेम</figcaption>
+            </figure>
+            <figure>
+              <img data-panel="peak" src="../../assets/videos/projects/emotiric/surprise-peak.webp" width="432" height="490" loading="lazy" decoding="async" alt="तटस्थ फ्रेमसँग मिलाइएको उत्कर्षको भाव">
+              <figcaption>मिलाइएको उत्कर्ष फ्रेम</figcaption>
+            </figure>
+          </div>
+          <div>
+            <h3 id="fer-align-title">फ्रेमलाई तटस्थ अनुहारसँग मिलाउने</h3>
+            <p>पहिलो फ्रेमलाई आधार मानिन्छ। आँखाका भित्री कुना र नाकको माथिल्लो भागका बिन्दु मिलाउँदा अनुहारको चाल तुलना गर्न सजिलो हुन्छ।</p>
+            <p class="fer-stage-note">अनुहारका ४३ भागको चालका आधारमा यहाँ देखाइएको उत्कर्ष फ्रेम छानिन्छ।</p>
+          </div>
+        </section>
+        <section class="fer-stage" id="fer-regions" aria-labelledby="fer-regions-title">
+          <div class="fer-images">
+            <figure>
+              <img data-panel="regions" src="../../assets/videos/projects/emotiric/surprise-regions.webp" width="432" height="490" loading="lazy" decoding="async" alt="उत्कर्षको फ्रेममा हरिया रेखाले छुट्याइएका अनुहारका ४३ भाग">
+              <figcaption>अनुहारका भाग</figcaption>
+            </figure>
+          </div>
+          <div>
+            <h3 id="fer-regions-title">अनुहारलाई ४३ भागमा छुट्याउने</h3>
+            <p>एपले ६८ मध्ये ६० बिन्दु लिएर २० थप बिन्दु बनाउँछ। तिनबाट आँखीभौँ, आँखा, नाक, गाला र मुख वरिपरिका भाग छुट्याइन्छन्।</p>
+            <p class="fer-stage-note">हरिया रेखाले मिलाइएको उत्कर्ष फ्रेमका भाग देखाउँछन्। चाल नाप्दा यही ढाँचा तटस्थ अनुहारमा बनाइन्छ।</p>
+          </div>
+        </section>
+        <section class="fer-stage" id="fer-motion" aria-labelledby="fer-motion-title">
+          <div class="fer-images">
+            <figure>
+              <img data-panel="neutral" src="../../assets/videos/projects/emotiric/surprise-neutral.webp" width="432" height="490" loading="lazy" decoding="async" alt="आधारका रूपमा लिइएको तटस्थ फ्रेम">
+              <figcaption>तटस्थ फ्रेम</figcaption>
+            </figure>
+            <figure>
+              <img data-panel="flow" src="../../assets/videos/projects/emotiric/surprise-flow.webp" width="432" height="490" loading="lazy" decoding="async" alt="भागअनुसारको प्रमुख चाल देखाउने पहेँला तीर">
+              <figcaption>भागअनुसारको चाल</figcaption>
+            </figure>
+          </div>
+          <div>
+            <h3 id="fer-motion-title">हरेक भागमा चाल नाप्ने</h3>
+            <p>Dual TV-L1 ले तटस्थ फ्रेमको तुलनामा पिक्सेल कति र कता सरे भनेर अनुमान गर्छ। हरेक भागको चाललाई आठ दिशा समूहमा राख्दा पूरै अनुहारबाट ६८८ विशेषता निस्कन्छन्।</p>
+            <p class="fer-stage-note">तीरले हरेक भागको सबैभन्दा बलियो चालको दिशा देखाउँछन्। सबै भागको चाल एउटै समयमा उच्चतम हुनुपर्दैन।</p>
+          </div>
+        </section>
+        <section class="fer-stage" id="fer-texture" aria-labelledby="fer-texture-title">
+          <div class="fer-images">
+            <figure>
+              <img data-panel="peak" src="../../assets/videos/projects/emotiric/surprise-peak.webp" width="432" height="490" loading="lazy" decoding="async" alt="तटस्थ फ्रेमसँग मिलाइएको उत्कर्षको भाव">
+              <figcaption>मिलाइएको उत्कर्ष फ्रेम</figcaption>
+            </figure>
+            <figure>
+              <img data-panel="texture" src="../../assets/videos/projects/emotiric/surprise-texture.webp" width="432" height="490" loading="lazy" decoding="async" alt="मिलाइएको उत्कर्ष फ्रेममा रङले देखाइएका LBP कोड">
+              <figcaption>LBP कोडको नक्सा</figcaption>
+            </figure>
+          </div>
+          <div>
+            <h3 id="fer-texture-title">उत्कर्ष फ्रेमको बनोट निकाल्ने</h3>
+            <p>लोकल बाइनरी प्याटर्न (LBP) ले पिक्सेललाई छेउका पिक्सेलसँग दाँजेर बनोटको विवरण निकाल्छ। हरेक भागको ५९ समूहबाट जम्मा २,५३७ विशेषता बन्छन्।</p>
+            <p class="fer-stage-note">नक्साको रङले हरेक पिक्सेलको LBP कोड देखाउँछ। भाव छुट्याउन एपले भागअनुसार यी कोडको वितरण प्रयोग गर्छ।</p>
+          </div>
+        </section>
+        <section class="fer-stage fer-prediction-stage" id="fer-classify" aria-labelledby="fer-classify-title" tabindex="-1">
+          <div class="fer-prediction-intro">
+            <h3 id="fer-classify-title">SVM ले कुन भाव छान्यो?</h3>
+            <p>RBF SVM ले चालका ११४ र बनोटका २,५३७ विशेषता मिलाउँछ। हरेक दुई भावको तुलनाबाट एउटाले मत पाउँछ। सबैभन्दा बढी मत पाउने भाव अनुमानमा छानिन्छ।</p>
+          </div>
+          <div class="fer-prediction" data-prediction="surprise" aria-label="CK+ को उदाहरण · आश्चर्य">
+            <div class="fer-prediction-result">
+              <dl>
+                <dt>SVM को अनुमान</dt><dd class="fer-prediction-label">दुःख</dd>
+                <dt>CK+ को लेबल</dt><dd>आश्चर्य</dd>
+                <dt>अनुमानप्रतिको विश्वास</dt><dd class="fer-prediction-score">५६.१%</dd>
+              </dl>
+              <img data-panel="peak" src="../../assets/videos/projects/emotiric/surprise-peak.webp" width="432" height="490" loading="lazy" decoding="async" alt="बनोट निकाल्न प्रयोग गरिएको उत्कर्ष फ्रेम">
+                <p>SVM ले यो उदाहरणमा दुःख भाव छान्यो।</p>
+            </div>
+            <div>
+              <p class="fer-prediction-bars-title">सातै भावका स्कोर</p>
+              <ol class="fer-prediction-bars">
+                <li data-winner><span>दुःख</span><meter min="0" max="1" value="0.56116199" aria-hidden="true"></meter><span>५६.१%</span></li>
+                <li><span>डर</span><meter min="0" max="1" value="0.18423568" aria-hidden="true"></meter><span>१८.४%</span></li>
+                <li><span>रिस</span><meter min="0" max="1" value="0.07944119" aria-hidden="true"></meter><span>७.९%</span></li>
+                <li><span>खुसी</span><meter min="0" max="1" value="0.07443692" aria-hidden="true"></meter><span>७.४%</span></li>
+                <li><span>आश्चर्य</span><meter min="0" max="1" value="0.0504723" aria-hidden="true"></meter><span>५.०%</span></li>
+                <li><span>वितृष्णा</span><meter min="0" max="1" value="0.04373489" aria-hidden="true"></meter><span>४.४%</span></li>
+                <li><span>अवहेलना</span><meter min="0" max="1" value="0.00651704" aria-hidden="true"></meter><span>०.७%</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="fer-prediction" data-prediction="happiness" aria-label="CK+ को उदाहरण · खुसी">
+            <div class="fer-prediction-result">
+              <dl>
+                <dt>SVM को अनुमान</dt><dd class="fer-prediction-label">खुसी</dd>
+                <dt>CK+ को लेबल</dt><dd>खुसी</dd>
+                <dt>अनुमानप्रतिको विश्वास</dt><dd class="fer-prediction-score">९७.७%</dd>
+              </dl>
+              <img data-panel="peak" src="../../assets/videos/projects/emotiric/happiness-peak.webp" width="432" height="490" loading="lazy" decoding="async" alt="बनोट निकाल्न प्रयोग गरिएको उत्कर्ष फ्रेम">
+            </div>
+            <div>
+              <p class="fer-prediction-bars-title">सातै भावका स्कोर</p>
+              <ol class="fer-prediction-bars">
+                <li data-winner><span>खुसी</span><meter min="0" max="1" value="0.97668701" aria-hidden="true"></meter><span>९७.७%</span></li>
+                <li><span>आश्चर्य</span><meter min="0" max="1" value="0.00951522" aria-hidden="true"></meter><span>१.०%</span></li>
+                <li><span>डर</span><meter min="0" max="1" value="0.00927414" aria-hidden="true"></meter><span>०.९%</span></li>
+                <li><span>अवहेलना</span><meter min="0" max="1" value="0.00188794" aria-hidden="true"></meter><span>०.२%</span></li>
+                <li><span>वितृष्णा</span><meter min="0" max="1" value="0.00131416" aria-hidden="true"></meter><span>०.१%</span></li>
+                <li><span>दुःख</span><meter min="0" max="1" value="0.00097023" aria-hidden="true"></meter><span>०.१%</span></li>
+                <li><span>रिस</span><meter min="0" max="1" value="0.0003513" aria-hidden="true"></meter><span>&lt;०.१%</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="fer-prediction" data-prediction="disgust" aria-label="CK+ को उदाहरण · वितृष्णा">
+            <div class="fer-prediction-result">
+              <dl>
+                <dt>SVM को अनुमान</dt><dd class="fer-prediction-label">वितृष्णा</dd>
+                <dt>CK+ को लेबल</dt><dd>वितृष्णा</dd>
+                <dt>अनुमानप्रतिको विश्वास</dt><dd class="fer-prediction-score">७३.९%</dd>
+              </dl>
+              <img data-panel="peak" src="../../assets/videos/projects/emotiric/disgust-peak.webp" width="432" height="490" loading="lazy" decoding="async" alt="बनोट निकाल्न प्रयोग गरिएको उत्कर्ष फ्रेम">
+            </div>
+            <div>
+              <p class="fer-prediction-bars-title">सातै भावका स्कोर</p>
+              <ol class="fer-prediction-bars">
+                <li data-winner><span>वितृष्णा</span><meter min="0" max="1" value="0.7389176" aria-hidden="true"></meter><span>७३.९%</span></li>
+                <li><span>डर</span><meter min="0" max="1" value="0.10678885" aria-hidden="true"></meter><span>१०.७%</span></li>
+                <li><span>खुसी</span><meter min="0" max="1" value="0.04815708" aria-hidden="true"></meter><span>४.८%</span></li>
+                <li><span>आश्चर्य</span><meter min="0" max="1" value="0.04398101" aria-hidden="true"></meter><span>४.४%</span></li>
+                <li><span>दुःख</span><meter min="0" max="1" value="0.036481" aria-hidden="true"></meter><span>३.६%</span></li>
+                <li><span>रिस</span><meter min="0" max="1" value="0.01779261" aria-hidden="true"></meter><span>१.८%</span></li>
+                <li><span>अवहेलना</span><meter min="0" max="1" value="0.00788184" aria-hidden="true"></meter><span>०.८%</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="fer-prediction" data-prediction="anger" aria-label="CK+ को उदाहरण · रिस">
+            <div class="fer-prediction-result">
+              <dl>
+                <dt>SVM को अनुमान</dt><dd class="fer-prediction-label">रिस</dd>
+                <dt>CK+ को लेबल</dt><dd>रिस</dd>
+                <dt>अनुमानप्रतिको विश्वास</dt><dd class="fer-prediction-score">९०.७%</dd>
+              </dl>
+              <img data-panel="peak" src="../../assets/videos/projects/emotiric/anger-peak.webp" width="432" height="490" loading="lazy" decoding="async" alt="बनोट निकाल्न प्रयोग गरिएको उत्कर्ष फ्रेम">
+            </div>
+            <div>
+              <p class="fer-prediction-bars-title">सातै भावका स्कोर</p>
+              <ol class="fer-prediction-bars">
+                <li data-winner><span>रिस</span><meter min="0" max="1" value="0.90732412" aria-hidden="true"></meter><span>९०.७%</span></li>
+                <li><span>दुःख</span><meter min="0" max="1" value="0.04029591" aria-hidden="true"></meter><span>४.०%</span></li>
+                <li><span>वितृष्णा</span><meter min="0" max="1" value="0.01526904" aria-hidden="true"></meter><span>१.५%</span></li>
+                <li><span>डर</span><meter min="0" max="1" value="0.0138189" aria-hidden="true"></meter><span>१.४%</span></li>
+                <li><span>खुसी</span><meter min="0" max="1" value="0.01205831" aria-hidden="true"></meter><span>१.२%</span></li>
+                <li><span>आश्चर्य</span><meter min="0" max="1" value="0.00724007" aria-hidden="true"></meter><span>०.७%</span></li>
+                <li><span>अवहेलना</span><meter min="0" max="1" value="0.00399365" aria-hidden="true"></meter><span>०.४%</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="fer-prediction" data-prediction="fear" aria-label="CK+ को उदाहरण · डर">
+            <div class="fer-prediction-result">
+              <dl>
+                <dt>SVM को अनुमान</dt><dd class="fer-prediction-label">डर</dd>
+                <dt>CK+ को लेबल</dt><dd>डर</dd>
+                <dt>अनुमानप्रतिको विश्वास</dt><dd class="fer-prediction-score">८१.३%</dd>
+              </dl>
+              <img data-panel="peak" src="../../assets/videos/projects/emotiric/fear-peak.webp" width="432" height="490" loading="lazy" decoding="async" alt="बनोट निकाल्न प्रयोग गरिएको उत्कर्ष फ्रेम">
+            </div>
+            <div>
+              <p class="fer-prediction-bars-title">सातै भावका स्कोर</p>
+              <ol class="fer-prediction-bars">
+                <li data-winner><span>डर</span><meter min="0" max="1" value="0.81305989" aria-hidden="true"></meter><span>८१.३%</span></li>
+                <li><span>आश्चर्य</span><meter min="0" max="1" value="0.08767091" aria-hidden="true"></meter><span>८.८%</span></li>
+                <li><span>खुसी</span><meter min="0" max="1" value="0.05311485" aria-hidden="true"></meter><span>५.३%</span></li>
+                <li><span>दुःख</span><meter min="0" max="1" value="0.03380835" aria-hidden="true"></meter><span>३.४%</span></li>
+                <li><span>वितृष्णा</span><meter min="0" max="1" value="0.00524287" aria-hidden="true"></meter><span>०.५%</span></li>
+                <li><span>रिस</span><meter min="0" max="1" value="0.00379804" aria-hidden="true"></meter><span>०.४%</span></li>
+                <li><span>अवहेलना</span><meter min="0" max="1" value="0.00330509" aria-hidden="true"></meter><span>०.३%</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="fer-prediction" data-prediction="sadness" aria-label="CK+ को उदाहरण · दुःख">
+            <div class="fer-prediction-result">
+              <dl>
+                <dt>SVM को अनुमान</dt><dd class="fer-prediction-label">दुःख</dd>
+                <dt>CK+ को लेबल</dt><dd>दुःख</dd>
+                <dt>अनुमानप्रतिको विश्वास</dt><dd class="fer-prediction-score">९४.६%</dd>
+              </dl>
+              <img data-panel="peak" src="../../assets/videos/projects/emotiric/sadness-peak.webp" width="432" height="490" loading="lazy" decoding="async" alt="बनोट निकाल्न प्रयोग गरिएको उत्कर्ष फ्रेम">
+            </div>
+            <div>
+              <p class="fer-prediction-bars-title">सातै भावका स्कोर</p>
+              <ol class="fer-prediction-bars">
+                <li data-winner><span>दुःख</span><meter min="0" max="1" value="0.94623161" aria-hidden="true"></meter><span>९४.६%</span></li>
+                <li><span>रिस</span><meter min="0" max="1" value="0.02050489" aria-hidden="true"></meter><span>२.१%</span></li>
+                <li><span>आश्चर्य</span><meter min="0" max="1" value="0.01494226" aria-hidden="true"></meter><span>१.५%</span></li>
+                <li><span>डर</span><meter min="0" max="1" value="0.01174989" aria-hidden="true"></meter><span>१.२%</span></li>
+                <li><span>वितृष्णा</span><meter min="0" max="1" value="0.00394447" aria-hidden="true"></meter><span>०.४%</span></li>
+                <li><span>खुसी</span><meter min="0" max="1" value="0.00183502" aria-hidden="true"></meter><span>०.२%</span></li>
+                <li><span>अवहेलना</span><meter min="0" max="1" value="0.00079185" aria-hidden="true"></meter><span>०.१%</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="fer-prediction" data-prediction="contempt" aria-label="CK+ को उदाहरण · अवहेलना">
+            <div class="fer-prediction-result">
+              <dl>
+                <dt>SVM को अनुमान</dt><dd class="fer-prediction-label">अवहेलना</dd>
+                <dt>CK+ को लेबल</dt><dd>अवहेलना</dd>
+                <dt>अनुमानप्रतिको विश्वास</dt><dd class="fer-prediction-score">५७.३%</dd>
+              </dl>
+              <p>यो उदाहरणमा स्कोर मात्र देखाइएको छ। यसमा देखिएको व्यक्ति CK+ को प्रकाशन सहमति सूचीमा छैनन्।</p>
+            </div>
+            <div>
+              <p class="fer-prediction-bars-title">सातै भावका स्कोर</p>
+              <ol class="fer-prediction-bars">
+                <li data-winner><span>अवहेलना</span><meter min="0" max="1" value="0.57333136" aria-hidden="true"></meter><span>५७.३%</span></li>
+                <li><span>डर</span><meter min="0" max="1" value="0.12983708" aria-hidden="true"></meter><span>१३.०%</span></li>
+                <li><span>दुःख</span><meter min="0" max="1" value="0.10368059" aria-hidden="true"></meter><span>१०.४%</span></li>
+                <li><span>रिस</span><meter min="0" max="1" value="0.083145" aria-hidden="true"></meter><span>८.३%</span></li>
+                <li><span>आश्चर्य</span><meter min="0" max="1" value="0.08169409" aria-hidden="true"></meter><span>८.२%</span></li>
+                <li><span>वितृष्णा</span><meter min="0" max="1" value="0.02211746" aria-hidden="true"></meter><span>२.२%</span></li>
+                <li><span>खुसी</span><meter min="0" max="1" value="0.00619442" aria-hidden="true"></meter><span>०.६%</span></li>
+              </ol>
+            </div>
+          </div>
+          <details class="fer-analysis fer-confidence-note">
+            <summary>विश्वासको प्रतिशत कसरी निकालिन्छ?</summary>
+            <p>यी उदाहरणमा १४४ पिक्सेलको पूर्वावलोकन विधि प्रयोग गरिएको छ। भिडियोमा देखिएकी व्यक्तिलाई SVM को प्रशिक्षण र विश्वासको प्रतिशत मिलाउने दुवै प्रक्रियाबाट अलग राखिएको छ। हरेक दुई भावका लागि छुट्टै समूहमा निकालिएका SVM का स्कोरलाई सिग्मोइड विधिले मिलाएर सात भावका प्रतिशत बनाइन्छन्। अनुमानित भाव SVM को मतबाट आउँछ। प्रतिशतले यो उदाहरणमा अनुमानप्रतिको विश्वास देखाउँछ।</p>
+          </details>
+        </section>
+      </div>
+    </section>
+
+    <section class="fer-section" id="results" aria-labelledby="results-title">
+      <h2 id="results-title">शोधपत्र र CK+ पुनःपरीक्षण</h2>
+      <p>सात प्रकारका भाव · पाँच समूहका नतिजा जोडेर निकालिएको वर्गगत औसत पहिचान दर।</p>
+      <div class="fer-toolbar fer-results-controls" role="group" aria-label="CK+ परीक्षणका समूह" hidden>
+        <button type="button" data-split="legacy" aria-controls="fer-score-comparison fer-ablation" aria-pressed="true">मूल समूह विभाजन</button>
+        <button type="button" data-split="subject" aria-controls="fer-score-comparison fer-ablation" aria-pressed="false">व्यक्तिअनुसार समूह</button>
+      </div>
+      <div id="fer-score-comparison" aria-live="polite">
+        <p class="fer-results-note" data-split-note="legacy">मूल विभाजनमा ४४३ मध्ये ४३० नमुना परीक्षणमा पर्छन्। बाँकी १३ नमुना हरेक चरणमा प्रशिक्षणमै रहन्छन्।</p>
+        <p class="fer-results-note" data-split-note="subject" hidden>११८ व्यक्तिका सबै ४४३ नमुना एक पटक परीक्षणमा पर्छन्। एउटै व्यक्ति एउटै समूहमा रहन्छ र मानकीकरण प्रशिक्षणका नमुनाबाट मात्र गरिन्छ।</p>
+        <table class="fer-table">
+          <thead><tr><th scope="col">विशेषता</th><th scope="col">शोधपत्र</th><th scope="col">पुराना मान</th><th scope="col">पुनःपरीक्षण</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">पूरै चाल<small>६८८ विशेषता</small></th><td>८३.८१%</td><td>८३.८१%</td><td data-legacy="६५.७३%" data-subject="६८.२३%">६५.७३%</td></tr>
+            <tr><th scope="row">छानिएको चाल<small>११४ विशेषता</small></th><td>८७.३४%</td><td>८७.३४%</td><td data-legacy="६९.७२%" data-subject="६९.४७%">६९.७२%</td></tr>
+            <tr><th scope="row">बनोट<small>२,५३७ विशेषता</small></th><td>९३.२६%</td><td><span title="पुराना मान उपलब्ध छैनन्">—</span></td><td data-legacy="८६.९६%" data-subject="८९.५३%">८६.९६%</td></tr>
+            <tr><th scope="row">चाल र बनोट<small>२,६५१ विशेषता</small></th><td>९६.२४%<sup>*</sup></td><td><span title="पुराना मान उपलब्ध छैनन्">—</span></td><td data-legacy="८७.२७%" data-subject="९१.५४%">८७.२७%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fer-compare-note">पुनःपरीक्षणमा मूल dlib मोडेलबाट बिन्दु निकालिन्छन् र स्रोतकै रिजोल्युसनमा अप्टिकल फ्लो गणना हुन्छ। पुराना चालका मानबाट शोधपत्रका नतिजा दुई दशमलवसम्म मिल्छन्। पुनःपरीक्षणमा भावका लेबल भएका नमुनाको समूह फरक छ।</p>
+      <details class="fer-analysis">
+        <summary>dlib र मूल रिजोल्युसनले कति फरक पारे?</summary>
+        <p data-split-note="legacy">मूल विभाजनमा १४४ पिक्सेलमै dlib प्रयोग गर्दा छानिएको चालको दर ५.५३ प्रतिशत बिन्दुले बढ्यो। रिजोल्युसन मात्रै बढाउँदा २.२२ र दुवै बदल्दा ३.५७ बिन्दुले बढ्यो। चारै परीक्षणमा उही OpenCL TV-L1 प्रयोग भएको छ।</p>
+        <p data-split-note="subject" hidden>व्यक्तिअनुसार समूह बनाउँदा १४४ पिक्सेलमै dlib प्रयोग गर्दा छानिएको चालको दर २.३१ प्रतिशत बिन्दुले बढ्यो। रिजोल्युसन मात्रै बढाउँदा ३.६५ र दुवै बदल्दा ५.०३ बिन्दुले बढ्यो। यी अनुमानका अनिश्चितता अन्तरालमा शून्य पनि पर्छ।</p>
+        <table class="fer-table" id="fer-ablation">
+          <thead><tr><th scope="col">बिन्दु / फ्लोको चौडाइ</th><th scope="col">छानिएको चाल</th><th scope="col">चाल र बनोट</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">CK+ / १४४ पिक्सेल</th><td data-legacy="६६.१६%" data-subject="६४.४४%">६६.१६%</td><td data-legacy="८५.४९%" data-subject="८८.८३%">८५.४९%</td></tr>
+            <tr><th scope="row">dlib / १४४ पिक्सेल</th><td data-legacy="७१.६८%" data-subject="६६.७५%">७१.६८%</td><td data-legacy="८६.१२%" data-subject="८९.४८%">८६.१२%</td></tr>
+            <tr><th scope="row">CK+ / मूल रिजोल्युसन</th><td data-legacy="६८.३८%" data-subject="६८.०९%">६८.३८%</td><td data-legacy="८४.८३%" data-subject="८९.०५%">८४.८३%</td></tr>
+            <tr><th scope="row">dlib / मूल रिजोल्युसन</th><td data-legacy="६९.७२%" data-subject="६९.४७%">६९.७२%</td><td data-legacy="८७.२७%" data-subject="९१.५४%">८७.२७%</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <details class="fer-analysis">
+        <summary>नतिजा कसरी पढ्ने?</summary>
+        <p>* शोधपत्रको नतिजा खण्डमा दुवै विशेषताको दर ९६.२४% र तुलना खण्डमा ९६.२६% छ। चालका पुराना मानमा ४५४ नमुना छन् भने अहिलेको CK+ अभिलेखबाट ४४३ नमुना निस्कन्छन्। त्यतिबेला तयार गरिएका सबै फ्रेम र बनोटका पुराना मान भेटिएनन्। पुनःपरीक्षणमा CK+ बाटै निकालिएको पुरानो mRMR छनोट प्रयोग गरिएको छ।</p>
+      </details>
+    </section>
+
+    <section class="fer-section fer-citation" id="paper" aria-labelledby="paper-title">
+      <h2 id="paper-title">सम्बन्धित शोधपत्र</h2>
+      <p><cite lang="en">Facial Expression Recognition Using Local Region Specific Dense Optical Flow and LBP Features</cite></p>
+      <p lang="en">Ghimire, D., Park, S. H., and Kim, M. J. · ACIVS 2017, Springer LNCS, pp. 28–38</p>
+      <p><a href="https://doi.org/10.1007/978-3-319-70353-4_3">शोधपत्र पढ्नुहोस् ↗</a></p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>दीपक घिमिरे — कम्प्युटर दृष्टि, साना उपकरणमै चल्ने कृत्रिम बुद्धिमत्ता, रोबोट र स्वचालित प्रणाली</p>
+    <p class="copyright">© २०२६ दीपक घिमिरे। सर्वाधिकार सुरक्षित।</p>
+  </footer>
+  <script src="../../assets/js/main.js?v=20"></script>
+  <script src="../../assets/js/emotiric.js?v=3"></script>
+</body>
+</html>

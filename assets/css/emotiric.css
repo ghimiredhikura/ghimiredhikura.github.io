@@ -1,0 +1,154 @@
+.emotiric {
+  padding: 22px 0 52px;
+  color: var(--ink);
+  --fer-line: #cbdad8;
+  --fer-tint: #edf5f3;
+}
+.emotiric [hidden] { display: none !important; }
+.emotiric :is(h1, h2, h3, p, figure) { margin: 0; }
+.emotiric :is(h2, h3) { color: var(--night); line-height: 1.3; }
+.emotiric h1 { max-width: none; font-size: clamp(1.9rem, 4.3vw, 3.1rem); line-height: 1.17; margin: 8px 0 13px; }
+.emotiric h2 { font-size: clamp(1.35rem, 2.7vw, 1.85rem); margin-bottom: 10px; }
+.emotiric h3 { font-size: 1.1rem; }
+.emotiric p { color: var(--muted); }
+.emotiric a { color: var(--river); font-weight: 650; text-underline-offset: .24em; }
+.emotiric a:hover { text-decoration: underline; }
+.emotiric a:focus-visible, .emotiric button:focus-visible, .emotiric summary:focus-visible {
+  outline: 2px solid var(--river);
+  outline-offset: 3px;
+}
+.fer-back { display: inline-block; margin-bottom: 20px; font-size: .92rem; }
+.fer-kicker { font-size: .87rem; font-weight: 700; color: var(--river) !important; }
+.fer-lead { max-width: 70ch; font-size: 1.08rem; }
+.fer-sections {
+  display: flex; flex-wrap: wrap; gap: 6px 20px;
+  padding: 10px 0; margin: 12px 0 22px; border-bottom: 1px solid var(--fer-line);
+  font-size: .9rem;
+}
+.fer-section + .fer-section { margin-top: 34px; padding-top: 26px; border-top: 1px solid var(--fer-line); }
+.fer-section { scroll-margin-top: 96px; }
+.fer-demo {
+  display: grid; grid-template-columns: minmax(0, 2.25fr) minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 34px); align-items: start;
+}
+.fer-demo video {
+  display: block; width: 100%; height: auto; aspect-ratio: 1440 / 780;
+  border-radius: 6px; background: #10282e;
+}
+.fer-demo figcaption {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3px 12px;
+  margin-top: 8px; font-size: .86rem; color: var(--muted);
+}
+.fer-demo-chapters { margin-block: 7px 0; }
+.fer-demo-notes { padding: 12px 0 0; }
+.fer-demo-notes p { font-size: .96rem; margin-top: 8px; }
+.fer-toolbar {
+  display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin: 14px 0 12px;
+}
+.fer-toolbar button, .fer-stage-buttons button {
+  font: inherit; font-size: .88rem; font-weight: 650; cursor: pointer;
+  border: 1px solid var(--fer-line); border-radius: 5px; background: white;
+  color: var(--night); padding: 7px 11px; min-height: 42px; line-height: 1.25;
+}
+.fer-toolbar button:hover, .fer-stage-buttons button:hover { border-color: var(--river); }
+.fer-stage-buttons button:disabled { color: var(--muted); background: #f5f7f6; border-color: var(--fer-line); cursor: default; }
+.fer-toolbar [aria-pressed=true], .fer-stage-buttons [aria-pressed=true] {
+  background: var(--river); border-color: var(--river); color: white;
+}
+.fer-stage-buttons {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px;
+  margin: 0 0 14px; padding: 0; list-style: none;
+}
+.fer-stage-buttons button { width: 100%; height: 100%; text-align: left; }
+.fer-stage-buttons button span { display: inline-block; margin-inline-end: .4em; font-size: .8em; }
+.fer-stage {
+  display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: clamp(12px, 3vw, 30px); align-items: start;
+  border: 1px solid var(--fer-line); border-radius: 8px; padding: clamp(10px, 2vw, 18px);
+}
+.fer-stage h3 { margin-bottom: 6px; }
+.fer-stage p { font-size: .96rem; }
+.fer-stage p + p { margin-top: 9px; }
+.fer-stage-note { font-size: .87rem !important; }
+.fer-images {
+  display: flex; align-items: start; justify-content: center; gap: 8px;
+  padding: 8px; background: #14292e; border-radius: 5px; color: white;
+}
+.fer-images figure { width: min(49%, 275px); min-width: 0; }
+.fer-images img { display: block; width: 100%; height: auto; border-radius: 2px; }
+.fer-images figcaption { text-align: center; margin-top: 4px; font-size: .82rem; }
+.fer-prediction-stage { grid-template-columns: 1fr; gap: 13px; scroll-margin-top: 96px; }
+.fer-prediction-intro p { max-width: 85ch; }
+.fer-prediction {
+  display: grid; grid-template-columns: minmax(185px, .8fr) minmax(0, 1.55fr);
+  gap: 16px 24px; padding: 12px;
+  border: 1px solid var(--fer-line); border-radius: 7px;
+}
+.fer-prediction + .fer-prediction { margin-block-start: 4px; }
+.fer-prediction-result {
+  display: grid; grid-template-columns: minmax(0,1fr) clamp(58px, 7vw, 96px); gap: 10px;
+  align-items: start; padding: 12px 14px; background: var(--fer-tint); border-radius: 5px;
+}
+.fer-prediction-result img { width: 100%; height: auto; border-radius: 4px; }
+.fer-prediction-result:not(:has(img)) { grid-template-columns: minmax(0,1fr); }
+.fer-prediction-result dt { color: var(--muted); font-size: .84rem; }
+.fer-prediction-result dd { margin: 0 0 8px; color: var(--night); font-weight: 650; }
+.fer-prediction-result .fer-prediction-label { font-size: clamp(1.25rem, 2.5vw, 1.7rem); }
+.fer-prediction-result dl { margin: 0; }
+.fer-prediction-result p { font-size: .87rem; margin-top: 8px; }
+.fer-prediction-result > p { grid-column: 1 / -1; }
+.fer-prediction-score { color: var(--river); font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.fer-prediction-bars { list-style: none; padding: 0; margin: 0; }
+.fer-prediction-bars li {
+  display: grid; grid-template-columns: minmax(5rem, 1fr) minmax(3rem, 2fr) minmax(3.4rem, auto);
+  gap: 8px; align-items: center; min-height: 29px; font-size: .86rem;
+}
+.fer-prediction-bars li[data-winner] { color: var(--river); font-weight: 750; }
+.fer-prediction-bars meter { width: 100%; height: .73rem; }
+.fer-prediction-bars meter::-webkit-meter-bar {
+  background: #e5eceb; border: 0; border-radius: 3px;
+}
+.fer-prediction-bars meter::-webkit-meter-optimum-value { background: #6f9695; }
+.fer-prediction-bars meter::-moz-meter-bar { background: #6f9695; }
+.fer-prediction-bars li[data-winner] meter::-webkit-meter-optimum-value { background: var(--river); }
+.fer-prediction-bars li[data-winner] meter::-moz-meter-bar { background: var(--river); }
+.fer-prediction-bars li > :last-child { justify-self: end; font-variant-numeric: tabular-nums; }
+.fer-confidence-note { margin-top: 0 !important; }
+.fer-prediction-bars-title { margin-bottom: 3px !important; color: var(--night) !important; font-weight: 700; }
+.fer-results-controls { margin-bottom: 10px; }
+.fer-results-note { margin-bottom: 9px !important; font-size: .9rem; }
+.fer-compare-note { margin-top: 10px !important; font-size: .9rem; }
+.fer-stage + .fer-stage { margin-top: 10px; }
+.fer-table { width: 100%; border-collapse: collapse; font-size: .91rem; font-variant-numeric: tabular-nums; }
+.fer-table th, .fer-table td { padding: 9px 12px; border-bottom: 1px solid var(--fer-line); text-align: right; }
+.fer-table thead th { vertical-align: bottom; color: var(--night); background: var(--fer-tint); }
+.fer-table th:first-child { text-align: left; }
+.fer-table tbody td { white-space: nowrap; }
+.fer-table tbody td:last-child { color: var(--river); font-weight: 700; }
+.fer-table small { display: block; font-size: .76rem; font-weight: 500; color: var(--muted); }
+.fer-table tr:last-child { background: #f5f9f8; }
+.fer-table caption { text-align: left; margin-bottom: 8px; color: var(--muted); font-size: .88rem; }
+.fer-analysis { margin: 10px 0 0; font-size: .9rem; }
+.fer-analysis summary { display: list-item; cursor: pointer; padding: 7px 0; color: var(--river); font-weight: 650; }
+.fer-analysis p { margin: 3px 0 8px; }
+.fer-analysis .fer-table { margin: 9px 0; }
+.fer-citation p + p { margin-top: 6px; }
+.fer-citation cite { font-style: normal; font-weight: 650; }
+@media (max-width: 780px) {
+  .fer-demo { grid-template-columns: 1fr; gap: 10px; }
+  .fer-demo-notes { padding: 0; }
+  .fer-stage { grid-template-columns: 1fr; gap: 12px; }
+}
+@media (max-width: 525px) {
+  .emotiric { padding-top: 14px; }
+  .fer-back { margin-bottom: 13px; }
+  .fer-lead { font-size: 1rem; }
+  .fer-sections { gap: 6px 13px; margin-bottom: 16px; }
+  .fer-section + .fer-section { margin-top: 25px; padding-top: 19px; }
+  .fer-stage-buttons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fer-stage-buttons button { padding-inline: 7px; }
+  .fer-table { font-size: .8rem; }
+  .fer-table th, .fer-table td { padding: 8px 4px; }
+  .fer-table small { font-size: .72rem; }
+  .fer-prediction { grid-template-columns: minmax(0,1fr); gap: 10px; padding: 9px; }
+}

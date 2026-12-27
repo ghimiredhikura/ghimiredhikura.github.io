@@ -427,8 +427,11 @@ const renderPublicationCard = (publication) => {
   const links = (publication.links || [])
     .map((link) => {
       const iconClass = actionIconClass[link.type] || "link-icon";
-      const nepaliActionLabels = { Paper: "शोधपत्र हेर्नुहोस्", PDF: "पीडीएफ", Code: "कोड हेर्नुहोस्", GitHub: "GitHub", "Media Coverage": "समाचारमा" };
+      const nepaliActionLabels = { Paper: "शोधपत्र हेर्नुहोस्", PDF: "पीडीएफ", Code: "कोड हेर्नुहोस्", GitHub: "GitHub", "Media Coverage": "समाचारमा", "Project details": "परियोजनाको विवरण" };
       const label = isNepali ? (nepaliActionLabels[link.label] || link.label) : link.label;
+      if (link.type === "project") {
+        return `<a href="${escapeHtml(link.url)}"><span class="action-icon ${iconClass}"></span>${escapeHtml(label)}</a>`;
+      }
       return `<a href="${escapeHtml(link.url)}" target="_blank" rel="noopener"><span class="action-icon ${iconClass}"></span>${escapeHtml(label)}</a>`;
     })
     .join("");

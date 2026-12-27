@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Emotiric, the ACIVS 2017 C++ and MFC system that combines motion and texture across 43 facial regions. Watch the desktop demo and compare five-fold CK+ results.">
+  <title>Recognizing facial expressions from video | Deepak Ghimire</title>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=7">
+  <link rel="stylesheet" href="../assets/css/redesign.css?v=97">
+  <link rel="stylesheet" href="../assets/css/pages.css?v=1">
+  <link rel="stylesheet" href="../assets/css/emotiric.css?v=3">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/dg.svg">
+  <link rel="canonical" href="https://ghimiredeepak.com.np/case-studies/facial-expression-recognition.html">
+  <link rel="alternate" hreflang="en" href="https://ghimiredeepak.com.np/case-studies/facial-expression-recognition.html">
+  <link rel="alternate" hreflang="ne" href="https://ghimiredeepak.com.np/ne/case-studies/facial-expression-recognition.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ghimiredeepak.com.np/case-studies/facial-expression-recognition.html">
+  <meta property="og:title" content="Recognizing facial expressions from video | Deepak Ghimire">
+  <meta property="og:description" content="Explore Emotiric, the ACIVS 2017 C++ and MFC system that combines motion and texture across 43 facial regions. Watch the desktop demo and compare five-fold CK+ results.">
+  <meta property="og:image" content="https://ghimiredeepak.com.np/assets/videos/projects/emotiric/demo.webp">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Deepak Ghimire, Ph.D. home">
+      <span class="brand-mark"><img src="../assets/images/deepak-portrait.jpg" alt="" width="43" height="43"></span>
+      <span>Deepak Ghimire, Ph.D.</span>
+    </a>
+    <span class="language-switch" role="group" aria-label="Language"><a class="active-lang" aria-current="page" href="facial-expression-recognition.html" lang="en" hreflang="en" aria-label="English">EN</a><span aria-hidden="true">|</span><a href="../ne/case-studies/facial-expression-recognition.html" lang="ne" hreflang="ne">नेपाली</a></span>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main menu">
+      <a href="../index.html">Home</a>
+      <a class="active" aria-current="location" href="../projects.html">Projects</a>
+      <a href="../publications.html">Publications</a>
+      <a href="../writing.html">Writing</a>
+      <a href="../gallery.html">Gallery</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </header>
+  <main id="main-content" class="emotiric" tabindex="-1" data-media="../assets/videos/projects/emotiric/">
+    <a class="fer-back" href="../projects.html#facial-expressions">← All projects</a>
+    <p class="fer-kicker">ACIVS 2017 · Antwerp, Belgium · KETI</p>
+    <h1>Recognizing facial expressions from video</h1>
+    <p class="fer-lead">Emotiric measures how 43 facial regions move and what they look like at the peak of an expression. A C++ and OpenCV pipeline combines those cues to classify seven expressions in short CK+ sequences.</p>
+    <nav class="fer-sections" aria-label="On this page">
+      <a href="#demo">Desktop demo</a>
+      <a href="#pipeline">How it works</a>
+      <a href="#results">Results</a>
+      <a href="#paper">Paper</a>
+    </nav>
+
+    <section class="fer-section" id="demo" aria-labelledby="demo-title">
+      <div class="fer-demo">
+        <figure>
+          <video id="emotiric-demo" controls playsinline muted preload="none" width="1440" height="780" poster="../assets/videos/projects/emotiric/demo.webp" aria-label="Emotiric desktop demo">
+            <source src="../assets/videos/projects/emotiric/emotiric-demo.mp4" type="video/mp4">
+          </video>
+          <figcaption><span>Emotiric · Visual Studio C++ / MFC · 14 s · silent</span><a href="../assets/videos/projects/emotiric/emotiric-demo.mp4">Open video ↗</a></figcaption>
+          <div class="fer-toolbar fer-demo-chapters" role="group" aria-label="Jump to a demo moment" hidden>
+            <button type="button" data-seek="0" data-clip="surprise" aria-controls="emotiric-demo">0:00 · Surprise clip</button>
+            <button type="button" data-seek="11" data-clip="disgust" aria-controls="emotiric-demo">0:11 · Disgust clip</button>
+          </div>
+        </figure>
+        <div class="fer-demo-notes">
+          <h2 id="demo-title">Inside the MFC app</h2>
+          <p>The recording opens on a surprise sequence. The app fits the original dlib landmark model, draws the regions, then advances to a sequence labeled disgust. The side panels show the neutral frame, the aligned peak and regional motion.</p>
+          <p>The demo and examples use CK+ frames cleared for publication. Expression names are dataset labels.</p>
+          <p><a href="#fer-classify" data-show-prediction>See the classifier output ↓</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="fer-section" id="pipeline" aria-labelledby="pipeline-title">
+      <h2 id="pipeline-title">From video frames to an expression</h2>
+      <p>Choose an example and follow the same sequence through the pipeline.</p>
+      <div class="fer-toolbar fer-scene-buttons" role="group" aria-label="CK+ example" hidden>
+        <button type="button" data-scene="surprise" aria-pressed="true">Surprise</button>
+        <button type="button" data-scene="happiness" aria-pressed="false">Happiness</button>
+        <button type="button" data-scene="disgust" aria-pressed="false">Disgust</button>
+        <button type="button" data-scene="anger" aria-pressed="false">Anger</button>
+        <button type="button" data-scene="fear" aria-pressed="false">Fear</button>
+        <button type="button" data-scene="sadness" aria-pressed="false">Sadness</button>
+        <button type="button" data-scene="contempt" data-scores-only aria-pressed="false">Contempt</button>
+      </div>
+      <ol class="fer-stage-buttons" aria-label="Processing stages" hidden>
+        <li><button type="button" aria-controls="fer-align" aria-pressed="true"><span aria-hidden="true">1</span>Align frames</button></li>
+        <li><button type="button" aria-controls="fer-regions" aria-pressed="false"><span aria-hidden="true">2</span>Map regions</button></li>
+        <li><button type="button" aria-controls="fer-motion" aria-pressed="false"><span aria-hidden="true">3</span>Measure motion</button></li>
+        <li><button type="button" aria-controls="fer-texture" aria-pressed="false"><span aria-hidden="true">4</span>Describe texture</button></li>
+        <li><button type="button" aria-controls="fer-classify" aria-pressed="false"><span aria-hidden="true">5</span>Prediction</button></li>
+      </ol>
+      <div class="fer-stage-list" aria-live="polite">
+        <section class="fer-stage" id="fer-align" aria-labelledby="fer-align-title">
+          <div class="fer-images">
+            <figure>
+              <img data-panel="neutral" src="../assets/videos/projects/emotiric/surprise-neutral.webp" width="432" height="490" loading="lazy" decoding="async" alt="Neutral reference frame">
+              <figcaption>Neutral</figcaption>
+            </figure>
+            <figure>
+              <img data-panel="peak" src="../assets/videos/projects/emotiric/surprise-peak.webp" width="432" height="490" loading="lazy" decoding="async" alt="Peak expression aligned to the neutral frame">
+              <figcaption>Aligned peak</figcaption>
+            </figure>
+          </div>
+          <div>
+            <h3 id="fer-align-title">Align each frame to the neutral face</h3>
+            <p>The first frame is the reference. The inner eye corners and nose bridge guide alignment so that local changes are easier to compare.</p>
+            <p class="fer-stage-note">The peak shown here is selected by motion votes from the 43 regions.</p>
+          </div>
+        </section>
+        <section class="fer-stage" id="fer-regions" aria-labelledby="fer-regions-title">
+          <div class="fer-images">
+            <figure>
+              <img data-panel="regions" src="../assets/videos/projects/emotiric/surprise-regions.webp" width="432" height="490" loading="lazy" decoding="async" alt="Green outlines trace 43 regions on the peak face">
+              <figcaption>Facial regions</figcaption>
+            </figure>
+          </div>
+          <div>
+            <h3 id="fer-regions-title">Map the face into 43 regions</h3>
+            <p>The app starts with 68 landmarks, uses 60 of them, and adds 20 points to trace regions around the eyebrows, eyes, nose, cheeks and mouth.</p>
+            <p class="fer-stage-note">The green outlines show the regions on the aligned peak. The pipeline builds the same layout on the neutral face for motion measurements.</p>
+          </div>
+        </section>
+        <section class="fer-stage" id="fer-motion" aria-labelledby="fer-motion-title">
+          <div class="fer-images">
+            <figure>
+              <img data-panel="neutral" src="../assets/videos/projects/emotiric/surprise-neutral.webp" width="432" height="490" loading="lazy" decoding="async" alt="Neutral reference frame">
+              <figcaption>Neutral</figcaption>
+            </figure>
+            <figure>
+              <img data-panel="flow" src="../assets/videos/projects/emotiric/surprise-flow.webp" width="432" height="490" loading="lazy" decoding="async" alt="Yellow arrows show representative facial motion in each region">
+              <figcaption>Regional motion</figcaption>
+            </figure>
+          </div>
+          <div>
+            <h3 id="fer-motion-title">Measure regional motion</h3>
+            <p>Dual TV-L1 estimates pixel displacement from the neutral frame. Each region records mean magnitude and direction in eight bins, giving 688 features across the face.</p>
+            <p class="fer-stage-note">Arrows show the strongest direction in each region. Regions can reach their strongest motion at different times.</p>
+          </div>
+        </section>
+        <section class="fer-stage" id="fer-texture" aria-labelledby="fer-texture-title">
+          <div class="fer-images">
+            <figure>
+              <img data-panel="peak" src="../assets/videos/projects/emotiric/surprise-peak.webp" width="432" height="490" loading="lazy" decoding="async" alt="Peak expression aligned to the neutral frame">
+              <figcaption>Aligned peak</figcaption>
+            </figure>
+            <figure>
+              <img data-panel="texture" src="../assets/videos/projects/emotiric/surprise-texture.webp" width="432" height="490" loading="lazy" decoding="async" alt="Color-coded local binary pattern values on the aligned peak">
+              <figcaption>LBP code map</figcaption>
+            </figure>
+          </div>
+          <div>
+            <h3 id="fer-texture-title">Capture texture at the peak</h3>
+            <p>A local binary pattern (LBP) compares each pixel with its neighbors to describe local texture. Each region contributes a 59-bin histogram, for 2,537 texture features.</p>
+            <p class="fer-stage-note">The map colors the pixel-level LBP codes. The classifier receives region histograms of those codes.</p>
+          </div>
+        </section>
+        <section class="fer-stage fer-prediction-stage" id="fer-classify" aria-labelledby="fer-classify-title" tabindex="-1">
+          <div class="fer-prediction-intro">
+            <h3 id="fer-classify-title">What expression did the SVM predict?</h3>
+            <p>The RBF SVM combines 114 motion features and 2,537 texture features. Each pair of expressions casts one vote. The expression with the most votes is the prediction.</p>
+          </div>
+          <div class="fer-prediction" data-prediction="surprise" aria-label="Example labeled Surprise">
+            <div class="fer-prediction-result">
+              <dl>
+                <dt>SVM prediction</dt><dd class="fer-prediction-label">Sadness</dd>
+                <dt>CK+ label</dt><dd>Surprise</dd>
+                <dt>Estimated confidence</dt><dd class="fer-prediction-score">56.1%</dd>
+              </dl>
+              <img data-panel="peak" src="../assets/videos/projects/emotiric/surprise-peak.webp" width="432" height="490" loading="lazy" decoding="async" alt="Aligned peak used for texture">
+                <p>The SVM confused this example with Sadness.</p>
+            </div>
+            <div>
+              <p class="fer-prediction-bars-title">Scores for all seven expressions</p>
+              <ol class="fer-prediction-bars">
+                <li data-winner><span>Sadness</span><meter min="0" max="1" value="0.56116199" aria-hidden="true"></meter><span>56.1%</span></li>
+                <li><span>Fear</span><meter min="0" max="1" value="0.18423568" aria-hidden="true"></meter><span>18.4%</span></li>
+                <li><span>Anger</span><meter min="0" max="1" value="0.07944119" aria-hidden="true"></meter><span>7.9%</span></li>
+                <li><span>Happiness</span><meter min="0" max="1" value="0.07443692" aria-hidden="true"></meter><span>7.4%</span></li>
+                <li><span>Surprise</span><meter min="0" max="1" value="0.0504723" aria-hidden="true"></meter><span>5.0%</span></li>
+                <li><span>Disgust</span><meter min="0" max="1" value="0.04373489" aria-hidden="true"></meter><span>4.4%</span></li>
+                <li><span>Contempt</span><meter min="0" max="1" value="0.00651704" aria-hidden="true"></meter><span>0.7%</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="fer-prediction" data-prediction="happiness" aria-label="Example labeled Happiness">
+            <div class="fer-prediction-result">
+              <dl>
+                <dt>SVM prediction</dt><dd class="fer-prediction-label">Happiness</dd>
+                <dt>CK+ label</dt><dd>Happiness</dd>
+                <dt>Estimated confidence</dt><dd class="fer-prediction-score">97.7%</dd>
+              </dl>
+              <img data-panel="peak" src="../assets/videos/projects/emotiric/happiness-peak.webp" width="432" height="490" loading="lazy" decoding="async" alt="Aligned peak used for texture">
+            </div>
+            <div>
+              <p class="fer-prediction-bars-title">Scores for all seven expressions</p>
+              <ol class="fer-prediction-bars">
+                <li data-winner><span>Happiness</span><meter min="0" max="1" value="0.97668701" aria-hidden="true"></meter><span>97.7%</span></li>
+                <li><span>Surprise</span><meter min="0" max="1" value="0.00951522" aria-hidden="true"></meter><span>1.0%</span></li>
+                <li><span>Fear</span><meter min="0" max="1" value="0.00927414" aria-hidden="true"></meter><span>0.9%</span></li>
+                <li><span>Contempt</span><meter min="0" max="1" value="0.00188794" aria-hidden="true"></meter><span>0.2%</span></li>
+                <li><span>Disgust</span><meter min="0" max="1" value="0.00131416" aria-hidden="true"></meter><span>0.1%</span></li>
+                <li><span>Sadness</span><meter min="0" max="1" value="0.00097023" aria-hidden="true"></meter><span>0.1%</span></li>
+                <li><span>Anger</span><meter min="0" max="1" value="0.0003513" aria-hidden="true"></meter><span>&lt;0.1%</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="fer-prediction" data-prediction="disgust" aria-label="Example labeled Disgust">
+            <div class="fer-prediction-result">
+              <dl>
+                <dt>SVM prediction</dt><dd class="fer-prediction-label">Disgust</dd>
+                <dt>CK+ label</dt><dd>Disgust</dd>
+                <dt>Estimated confidence</dt><dd class="fer-prediction-score">73.9%</dd>
+              </dl>
+              <img data-panel="peak" src="../assets/videos/projects/emotiric/disgust-peak.webp" width="432" height="490" loading="lazy" decoding="async" alt="Aligned peak used for texture">
+            </div>
+            <div>
+              <p class="fer-prediction-bars-title">Scores for all seven expressions</p>
+              <ol class="fer-prediction-bars">
+                <li data-winner><span>Disgust</span><meter min="0" max="1" value="0.7389176" aria-hidden="true"></meter><span>73.9%</span></li>
+                <li><span>Fear</span><meter min="0" max="1" value="0.10678885" aria-hidden="true"></meter><span>10.7%</span></li>
+                <li><span>Happiness</span><meter min="0" max="1" value="0.04815708" aria-hidden="true"></meter><span>4.8%</span></li>
+                <li><span>Surprise</span><meter min="0" max="1" value="0.04398101" aria-hidden="true"></meter><span>4.4%</span></li>
+                <li><span>Sadness</span><meter min="0" max="1" value="0.036481" aria-hidden="true"></meter><span>3.6%</span></li>
+                <li><span>Anger</span><meter min="0" max="1" value="0.01779261" aria-hidden="true"></meter><span>1.8%</span></li>
+                <li><span>Contempt</span><meter min="0" max="1" value="0.00788184" aria-hidden="true"></meter><span>0.8%</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="fer-prediction" data-prediction="anger" aria-label="Example labeled Anger">
+            <div class="fer-prediction-result">
+              <dl>
+                <dt>SVM prediction</dt><dd class="fer-prediction-label">Anger</dd>
+                <dt>CK+ label</dt><dd>Anger</dd>
+                <dt>Estimated confidence</dt><dd class="fer-prediction-score">90.7%</dd>
+              </dl>
+              <img data-panel="peak" src="../assets/videos/projects/emotiric/anger-peak.webp" width="432" height="490" loading="lazy" decoding="async" alt="Aligned peak used for texture">
+            </div>
+            <div>
+              <p class="fer-prediction-bars-title">Scores for all seven expressions</p>
+              <ol class="fer-prediction-bars">
+                <li data-winner><span>Anger</span><meter min="0" max="1" value="0.90732412" aria-hidden="true"></meter><span>90.7%</span></li>
+                <li><span>Sadness</span><meter min="0" max="1" value="0.04029591" aria-hidden="true"></meter><span>4.0%</span></li>
+                <li><span>Disgust</span><meter min="0" max="1" value="0.01526904" aria-hidden="true"></meter><span>1.5%</span></li>
+                <li><span>Fear</span><meter min="0" max="1" value="0.0138189" aria-hidden="true"></meter><span>1.4%</span></li>
+                <li><span>Happiness</span><meter min="0" max="1" value="0.01205831" aria-hidden="true"></meter><span>1.2%</span></li>
+                <li><span>Surprise</span><meter min="0" max="1" value="0.00724007" aria-hidden="true"></meter><span>0.7%</span></li>
+                <li><span>Contempt</span><meter min="0" max="1" value="0.00399365" aria-hidden="true"></meter><span>0.4%</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="fer-prediction" data-prediction="fear" aria-label="Example labeled Fear">
+            <div class="fer-prediction-result">
+              <dl>
+                <dt>SVM prediction</dt><dd class="fer-prediction-label">Fear</dd>
+                <dt>CK+ label</dt><dd>Fear</dd>
+                <dt>Estimated confidence</dt><dd class="fer-prediction-score">81.3%</dd>
+              </dl>
+              <img data-panel="peak" src="../assets/videos/projects/emotiric/fear-peak.webp" width="432" height="490" loading="lazy" decoding="async" alt="Aligned peak used for texture">
+            </div>
+            <div>
+              <p class="fer-prediction-bars-title">Scores for all seven expressions</p>
+              <ol class="fer-prediction-bars">
+                <li data-winner><span>Fear</span><meter min="0" max="1" value="0.81305989" aria-hidden="true"></meter><span>81.3%</span></li>
+                <li><span>Surprise</span><meter min="0" max="1" value="0.08767091" aria-hidden="true"></meter><span>8.8%</span></li>
+                <li><span>Happiness</span><meter min="0" max="1" value="0.05311485" aria-hidden="true"></meter><span>5.3%</span></li>
+                <li><span>Sadness</span><meter min="0" max="1" value="0.03380835" aria-hidden="true"></meter><span>3.4%</span></li>
+                <li><span>Disgust</span><meter min="0" max="1" value="0.00524287" aria-hidden="true"></meter><span>0.5%</span></li>
+                <li><span>Anger</span><meter min="0" max="1" value="0.00379804" aria-hidden="true"></meter><span>0.4%</span></li>
+                <li><span>Contempt</span><meter min="0" max="1" value="0.00330509" aria-hidden="true"></meter><span>0.3%</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="fer-prediction" data-prediction="sadness" aria-label="Example labeled Sadness">
+            <div class="fer-prediction-result">
+              <dl>
+                <dt>SVM prediction</dt><dd class="fer-prediction-label">Sadness</dd>
+                <dt>CK+ label</dt><dd>Sadness</dd>
+                <dt>Estimated confidence</dt><dd class="fer-prediction-score">94.6%</dd>
+              </dl>
+              <img data-panel="peak" src="../assets/videos/projects/emotiric/sadness-peak.webp" width="432" height="490" loading="lazy" decoding="async" alt="Aligned peak used for texture">
+            </div>
+            <div>
+              <p class="fer-prediction-bars-title">Scores for all seven expressions</p>
+              <ol class="fer-prediction-bars">
+                <li data-winner><span>Sadness</span><meter min="0" max="1" value="0.94623161" aria-hidden="true"></meter><span>94.6%</span></li>
+                <li><span>Anger</span><meter min="0" max="1" value="0.02050489" aria-hidden="true"></meter><span>2.1%</span></li>
+                <li><span>Surprise</span><meter min="0" max="1" value="0.01494226" aria-hidden="true"></meter><span>1.5%</span></li>
+                <li><span>Fear</span><meter min="0" max="1" value="0.01174989" aria-hidden="true"></meter><span>1.2%</span></li>
+                <li><span>Disgust</span><meter min="0" max="1" value="0.00394447" aria-hidden="true"></meter><span>0.4%</span></li>
+                <li><span>Happiness</span><meter min="0" max="1" value="0.00183502" aria-hidden="true"></meter><span>0.2%</span></li>
+                <li><span>Contempt</span><meter min="0" max="1" value="0.00079185" aria-hidden="true"></meter><span>0.1%</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="fer-prediction" data-prediction="contempt" aria-label="Example labeled Contempt">
+            <div class="fer-prediction-result">
+              <dl>
+                <dt>SVM prediction</dt><dd class="fer-prediction-label">Contempt</dd>
+                <dt>CK+ label</dt><dd>Contempt</dd>
+                <dt>Estimated confidence</dt><dd class="fer-prediction-score">57.3%</dd>
+              </dl>
+              <p>This clip is shown as scores only. Its participant is outside the CK+ publication consent list.</p>
+            </div>
+            <div>
+              <p class="fer-prediction-bars-title">Scores for all seven expressions</p>
+              <ol class="fer-prediction-bars">
+                <li data-winner><span>Contempt</span><meter min="0" max="1" value="0.57333136" aria-hidden="true"></meter><span>57.3%</span></li>
+                <li><span>Fear</span><meter min="0" max="1" value="0.12983708" aria-hidden="true"></meter><span>13.0%</span></li>
+                <li><span>Sadness</span><meter min="0" max="1" value="0.10368059" aria-hidden="true"></meter><span>10.4%</span></li>
+                <li><span>Anger</span><meter min="0" max="1" value="0.083145" aria-hidden="true"></meter><span>8.3%</span></li>
+                <li><span>Surprise</span><meter min="0" max="1" value="0.08169409" aria-hidden="true"></meter><span>8.2%</span></li>
+                <li><span>Disgust</span><meter min="0" max="1" value="0.02211746" aria-hidden="true"></meter><span>2.2%</span></li>
+                <li><span>Happiness</span><meter min="0" max="1" value="0.00619442" aria-hidden="true"></meter><span>0.6%</span></li>
+              </ol>
+            </div>
+          </div>
+          <details class="fer-analysis fer-confidence-note">
+            <summary>How confidence is calculated</summary>
+            <p>These examples use the restored MFC viewer’s 144-pixel pipeline. The participant was held out from training and calibration. We fit a sigmoid to out-of-fold SVM scores for each pair of expressions, then combine those estimates into seven confidence percentages. The predicted label comes from the SVM vote.</p>
+          </details>
+        </section>
+      </div>
+    </section>
+
+    <section class="fer-section" id="results" aria-labelledby="results-title">
+      <h2 id="results-title">Paper and CK+ rerun</h2>
+      <p>Seven expressions · mean recall across classes, pooled over five folds.</p>
+      <div class="fer-toolbar fer-results-controls" role="group" aria-label="CK+ evaluation split" hidden>
+        <button type="button" data-split="legacy" aria-controls="fer-score-comparison fer-ablation" aria-pressed="true">Original split rule</button>
+        <button type="button" data-split="subject" aria-controls="fer-score-comparison fer-ablation" aria-pressed="false">People held out</button>
+      </div>
+      <div id="fer-score-comparison" aria-live="polite">
+        <p class="fer-results-note" data-split-note="legacy">The original split rule tests 430 of 443 observations. The remaining 13 stay in training in every fold.</p>
+        <p class="fer-results-note" data-split-note="subject" hidden>All 443 observations from 118 people are tested once. Each person stays in one fold, and feature scaling is fitted on the training data.</p>
+        <table class="fer-table">
+          <thead><tr><th scope="col">Features</th><th scope="col">Paper</th><th scope="col">Archived replay</th><th scope="col">CK+ rerun</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Full motion<small>688 features</small></th><td>83.81%</td><td>83.81%</td><td data-legacy="65.73%" data-subject="68.23%">65.73%</td></tr>
+            <tr><th scope="row">Selected motion<small>114 features</small></th><td>87.34%</td><td>87.34%</td><td data-legacy="69.72%" data-subject="69.47%">69.72%</td></tr>
+            <tr><th scope="row">Texture<small>2,537 features</small></th><td>93.26%</td><td><span title="Archived vectors unavailable">—</span></td><td data-legacy="86.96%" data-subject="89.53%">86.96%</td></tr>
+            <tr><th scope="row">Combined<small>2,651 features</small></th><td>96.24%<sup>*</sup></td><td><span title="Archived vectors unavailable">—</span></td><td data-legacy="87.27%" data-subject="91.54%">87.27%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fer-compare-note">The rerun column uses the archived dlib predictor and native-resolution flow. The archived motion vectors match the published scores to two decimals. The fresh run uses a different set of labeled observations.</p>
+      <details class="fer-analysis">
+        <summary>What changed when we restored dlib and native resolution?</summary>
+        <p data-split-note="legacy">Under the original split rule, dlib at 144 px added 5.53 percentage points to selected-motion recall. Native resolution alone added 2.22 points. Applying both added 3.57. All four runs use the same OpenCL TV-L1 implementation.</p>
+        <p data-split-note="subject" hidden>With people held out, dlib at 144 px added 2.31 percentage points to selected-motion recall. Native resolution alone added 3.65 points. Applying both added 5.03. The paired uncertainty intervals for these selected-motion gains include zero.</p>
+        <table class="fer-table" id="fer-ablation">
+          <thead><tr><th scope="col">Landmarks / flow crop</th><th scope="col">Selected motion</th><th scope="col">Combined</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">CK+ / 144 px</th><td data-legacy="66.16%" data-subject="64.44%">66.16%</td><td data-legacy="85.49%" data-subject="88.83%">85.49%</td></tr>
+            <tr><th scope="row">dlib / 144 px</th><td data-legacy="71.68%" data-subject="66.75%">71.68%</td><td data-legacy="86.12%" data-subject="89.48%">86.12%</td></tr>
+            <tr><th scope="row">CK+ / native</th><td data-legacy="68.38%" data-subject="68.09%">68.38%</td><td data-legacy="84.83%" data-subject="89.05%">84.83%</td></tr>
+            <tr><th scope="row">dlib / native</th><td data-legacy="69.72%" data-subject="69.47%">69.72%</td><td data-legacy="87.27%" data-subject="91.54%">87.27%</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <details class="fer-analysis">
+        <summary>How to read the reported scores</summary>
+        <p>* The paper reports 96.24% combined recall in its results section and 96.26% in its comparison section. Its saved motion vectors contain 454 observations. The current CK+ archive yields 443, and the original prepared image set and historical texture vectors were unavailable. The rerun keeps the archived mRMR motion ranking, which was developed on CK+.</p>
+      </details>
+    </section>
+
+    <section class="fer-section fer-citation" id="paper" aria-labelledby="paper-title">
+      <h2 id="paper-title">Related paper</h2>
+      <p><cite lang="en">Facial Expression Recognition Using Local Region Specific Dense Optical Flow and LBP Features</cite></p>
+      <p lang="en">Ghimire, D., Park, S. H., and Kim, M. J. · ACIVS 2017, Springer LNCS, pp. 28–38</p>
+      <p><a href="https://doi.org/10.1007/978-3-319-70353-4_3">Read the paper ↗</a></p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Deepak Ghimire, Ph.D. · Computer vision, edge AI, robotics and autonomous systems</p>
+    <p class="copyright">© 2026 Deepak Ghimire. All rights reserved.</p>
+  </footer>
+  <script src="../assets/js/main.js?v=20"></script>
+  <script src="../assets/js/emotiric.js?v=3"></script>
+</body>
+</html>
