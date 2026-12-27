@@ -8,8 +8,8 @@
   <link rel="stylesheet" href="assets/css/styles.css?v=7">
   <link rel="stylesheet" href="assets/css/redesign.css?v=97">
   <link rel="stylesheet" href="assets/css/pages.css?v=1">
-  <link rel="stylesheet" href="assets/css/projects.css?v=11">
-  <link rel="stylesheet" href="assets/css/research-feature.css?v=2">
+  <link rel="stylesheet" href="assets/css/projects.css?v=12">
+  <link rel="stylesheet" href="assets/css/research-feature.css?v=3">
   <link rel="icon" type="image/svg+xml" href="assets/images/dg.svg">
   <link rel="canonical" href="https://ghimiredeepak.com.np/projects.html">
   <link rel="alternate" hreflang="en" href="https://ghimiredeepak.com.np/projects.html">
@@ -63,13 +63,23 @@
         <p class="research-feature-latest"><strong>ICLR 2027</strong> <a href="case-studies/structured-pruning.html#lavic-demo">Explore LAVIC’s visual-token benchmarks <span aria-hidden="true">→</span></a></p>
         <a class="research-feature-action" href="case-studies/structured-pruning.html">Project details <span aria-hidden="true">→</span></a>
       </div>
-      <figure>
-        <div class="research-feature-pair">
-          <img src="assets/images/projects/pruning/geo-reference.webp" width="225" height="225" alt="Reference landslide scars in yellow" loading="lazy" decoding="async">
-          <img src="assets/images/projects/pruning/geo-25.webp" width="225" height="225" alt="Predicted landslide scars in magenta" loading="lazy" decoding="async">
-        </div>
-        <figcaption>GeoBASP · Reference and prediction in the Koshi Basin</figcaption>
-      </figure>
+      <div class="prune-feature-visual">
+        <a class="prune-feature-frame prune-feature-main" href="case-studies/structured-pruning.html#inference">
+          <img src="assets/images/projects/pruning/ocspruner-stability.webp" width="1200" height="880" loading="lazy" decoding="async" alt="OCSPruner’s published stability curves with and without regularization">
+          <span><strong>OCSPruner</strong><small>When to prune</small></span>
+        </a>
+        <a class="prune-feature-frame" href="case-studies/structured-pruning.html#lavic-demo">
+          <img src="assets/images/iclr-2027-lavic.webp" width="750" height="302" loading="lazy" decoding="async" alt="Published comparison of how LAVIC groups visual evidence">
+          <span><strong>LAVIC</strong><small>Which visual evidence to keep</small></span>
+        </a>
+        <a class="prune-feature-frame" href="case-studies/structured-pruning.html#applications">
+          <div class="prune-feature-geo">
+            <img src="assets/images/projects/pruning/geo-input.webp" width="225" height="225" loading="lazy" decoding="async" alt="Sentinel-2 input from the Koshi Basin">
+            <img src="assets/images/projects/pruning/geo-25.webp" width="225" height="225" loading="lazy" decoding="async" alt="Predicted landslides in magenta on the same image">
+          </div>
+          <span><strong>GeoBASP</strong><small>What a smaller model still sees</small></span>
+        </a>
+      </div>
     </article>
 
     <section id="systems" aria-label="Vision systems">
@@ -358,28 +368,51 @@
 
     <section class="project-section" id="benchmarks" aria-labelledby="bench-heading">
       <h2 id="bench-heading">Running vision models on edge devices</h2>
-      <div class="bench-grid">
-        <article id="arm" aria-labelledby="arm-title">
-          <p class="case-meta">ARM devices<span>2026</span></p>
-          <h3 id="arm-title">Can two vision tasks share one board?</h3>
-          <p>I tested person tracking and segmentation on five ARM boards at several frame rates. On Jetson Nano at six frames per second per task, tracking met <strong>99.2%</strong> of deadlines alone and <strong>84.9%</strong> alongside segmentation.</p>
-          <figure class="edge-result">
-            <button type="button" class="project-photo" data-full-image="assets/images/projects/shared-board.svg?v=3" data-image-title="The boxes and paths show tracks 5 and 6 from the Orin test. I ran PP-HumanSeg separately on the same street scene to show the people in green." aria-label="Enlarge the tracking and segmentation results">
-              <img src="assets/images/projects/shared-board-small.webp" width="540" height="324" loading="lazy" decoding="async" alt="Two pedestrians with numbered tracking boxes, paths and green segmentation masks, beside a Jetson AGX Orin.">
-            </button>
-            <div class="trial-result">
-              <strong>36 two-minute tests</strong>
-              <div class="trial-bar" aria-hidden="true"></div>
-              <div class="trial-key"><span>20 met all limits</span><span>16 fell short</span></div>
+        <article class="arm-study" id="arm" aria-labelledby="arm-title">
+          <header>
+            <p class="case-meta">ARM devices<span>2026</span></p>
+            <h3 id="arm-title">Can two vision tasks share one board?</h3>
+            <p>Tracking by detection and semantic segmentation face the same test on five ARM boards. Can both deliver frames on time, preserve output quality, and stay within the memory budget when run together?</p>
+          </header>
+          <div class="arm-layout">
+            <figure class="arm-visual">
+              <div class="arm-visual-grid">
+                <div class="arm-scene">
+                  <button type="button" class="project-photo" data-full-image="assets/images/projects/shared-board.svg?v=3" data-image-title="The boxes and paths show tracks 5 and 6 recorded on Orin. The green masks are a separate PP-HumanSeg pass on the same frame." aria-label="Enlarge the Orin scene and board">
+                    <img src="assets/images/projects/arm-shared-scene.webp" width="660" height="792" loading="lazy" decoding="async" alt="Tracks 5 and 6 with boxes and paths. Green masks show the two pedestrians.">
+                  </button>
+                </div>
+                <div class="arm-device">
+                  <p class="arm-visual-label">Jetson AGX Orin</p>
+                  <img src="assets/images/projects/arm-orin-board.webp" width="450" height="405" loading="lazy" decoding="async" alt="">
+                  <ul class="arm-legend">
+                    <li><i class="arm-track-key" aria-hidden="true"></i> Boxes and paths · tracking by detection</li>
+                    <li><i class="arm-mask-key" aria-hidden="true"></i> Green masks · person segmentation</li>
+                  </ul>
+                </div>
+              </div>
+              <figcaption>Orin tracking results on MOT17-04, frame 1047. The masks come from a separate PP-HumanSeg pass on the same frame.</figcaption>
+            </figure>
+            <div class="arm-evidence">
+              <h4>On-time frames on Jetson Nano</h4>
+              <p class="arm-subtitle">6 frames/s per task · 720 frames per run</p>
+              <dl class="arm-deadlines">
+                <div><dt>Tracking alone</dt><dd><strong>99.2%</strong><span>714 / 720</span></dd><div class="arm-meter" style="--share:99.2%" aria-hidden="true"></div></div>
+                <div class="arm-shared-tracking"><dt>Tracking with segmentation</dt><dd><strong>84.9%</strong><span>611 / 720</span></dd><div class="arm-meter" style="--share:84.9%" aria-hidden="true"></div></div>
+                <div><dt>Segmentation with tracking</dt><dd><strong>100%</strong><span>720 / 720</span></dd><div class="arm-meter" style="--share:100%" aria-hidden="true"></div></div>
+              </dl>
+              <div class="trial-result">
+                <h4>20 of 36 shared runs passed</h4>
+                <div class="trial-bar" aria-hidden="true"></div>
+                <div class="trial-key"><span>20 met all limits</span><span>16 fell short</span></div>
+                <p>Each two-minute run on Nano or AGX Orin required at least <strong>99% on-time results</strong> and <strong>95% of solo quality</strong> per task, with a shared <strong>256 MiB</strong> peak worker-memory limit.</p>
+              </div>
+              <p class="arm-finding">Solo tests identified all 20 passing cases but also approved one case that failed when both tasks ran together.</p>
             </div>
-            <figcaption>With both tasks running, each had to deliver at least <strong>99%</strong> of results on time and retain at least <strong>95%</strong> of its solo quality. They shared a <strong>256 MiB</strong> memory budget.</figcaption>
-          </figure>
-          <div>
-            <details class="project-notes"><summary>How I tested the boards</summary><p>For the 36 tests, I varied the frame rates for tracking and segmentation on Jetson Nano and AGX Orin. Each test lasted two minutes. I measured tracking quality with HOTA, segmentation quality with mean IoU and peak memory use with the workers’ combined resident set size (RSS).</p><p>The six-frame-per-second comparison used two separate 60-second runs on Jetson Nano. The tracker finished 714 of 720 frames on time alone and 611 of 720 alongside segmentation. Segmentation finished all 720 on time.</p><p>In earlier work at BeEmotion.ai (2018–2022), I benchmarked nine inference engines on Raspberry Pi and Jetson Nano.</p></details>
-            <div class="evidence"><a href="https://github.com/ghimiredhikura/arm-vision-limits" target="_blank" rel="noopener">Data and scripts<span aria-hidden="true">↗</span></a><a href="https://github.com/ghimiredhikura/arm-edge-runtime-selection" target="_blank" rel="noopener">Runtime comparison<span aria-hidden="true">↗</span></a></div>
           </div>
+          <details class="project-notes"><summary>How the boards were tested</summary><p>Tests varied input rates and compared matched solo and shared runs. Tracking quality was measured with HOTA, segmentation with mean IoU, and memory with the workers’ combined peak resident set size (RSS). The six-frame-per-second comparison used two separate 60-second runs on Jetson Nano.</p><p>Earlier work at BeEmotion.ai (2018–2022) compared nine inference engines on Raspberry Pi and Jetson Nano.</p></details>
+          <div class="evidence"><a href="https://github.com/ghimiredhikura/arm-vision-limits" target="_blank" rel="noopener">Data and scripts<span aria-hidden="true">↗</span></a><a href="https://github.com/ghimiredhikura/arm-edge-runtime-selection" target="_blank" rel="noopener">Runtime comparison<span aria-hidden="true">↗</span></a></div>
         </article>
-      </div>
     </section>
 
     <section class="project-section" id="earlier-work" aria-labelledby="earlier-heading">
