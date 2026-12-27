@@ -201,9 +201,9 @@
             <button type="button" aria-pressed="false">Segmentation</button>
           </div>
         </div>
-          <p>I combined color and depth to separate the ground from the loader in a tractor’s camera view. I then timed segmentation and object detection running together on a Jetson AGX Orin.</p>
+          <p>RGB-D segmentation combines color and depth to separate field terrain from the loader arms in the tractor’s camera view. On a Jetson AGX Orin, it runs alongside object detection.</p>
           <div>
-            <details class="project-notes"><summary>Timing the onboard software</summary><p>In two 45-second TensorRT trials per mode, the two models together produced 10.80 updates/s with the display on and 11.14 with it off. Detection used a single ZED 2i feed repeated across four tiles. Segmentation ran on a loop of 121 test images.</p></details>
+            <details class="project-notes"><summary>Timing the onboard software</summary><p>Two 45-second TensorRT trials per mode show 10.80 updates/s with the display on and 11.14 with it off. Detection uses a single ZED 2i feed repeated across four tiles. Segmentation loops through 121 test images.</p></details>
           </div>
         </article>
       </div>
@@ -215,9 +215,9 @@
         <div class="feature-copy">
           <p class="case-meta">Terrain mapping · KETI<span>2025</span></p>
           <h3 id="field-title">Finding the edges of a rice field</h3>
-          <p>I converted <strong>1.6 million LiDAR points</strong> into a height map to help a tractor distinguish a rice field from its raised banks.</p>
+          <p>A 3D terrain model built from <strong>1.6 million LiDAR points</strong> traces the raised bank that marks the edge of the rice field.</p>
           <p>Move the slider to shift the white line along the field. The graph shows the ground rising at the right bank, about 38 m across.</p>
-          <details class="project-notes"><summary>From point cloud to profile</summary><p>I aligned the scan with the field, divided it into 10 cm squares and kept the lowest return in each occupied square. I interpolated gaps and smoothed the surface, then limited each profile to the extent of the measurements. Heights use a local reference, and the map runs from dark teal at low elevations to sand at high elevations.</p></details>
+          <details class="project-notes"><summary>From point cloud to profile</summary><p>The pipeline aligns the scan with the field and keeps the lowest LiDAR return in each 10 cm cell. It fills nearby gaps and smooths the surface before extracting cross-sections. Heights use a local reference.</p></details>
           <div class="evidence"><a href="case-studies/paddy-field-lidar.html">Project details <span aria-hidden="true">→</span></a></div>
         </div>
         <div class="profile-views" data-profiles="assets/data/field-profiles.bin">

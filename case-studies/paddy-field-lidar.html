@@ -43,7 +43,7 @@
     <p class="study-kicker">2025 · Agricultural robotics · KETI</p>
     <h1>Finding the edges of a rice field</h1>
     <div class="paddy-intro">
-      <p class="study-lead">A tractor needs to know where a workable field ends and a raised bank begins. I use LiDAR surveys from the KETI tractor trials to turn uneven terrain into a 3D map and measure how the ground rises at the edge.</p>
+      <p class="study-lead">A tractor needs to know where workable ground ends and a raised bank begins. LiDAR surveys from KETI’s tractor trials provide the measurements for a 3D terrain model that traces the bank and shows how steeply the ground rises.</p>
       <figure>
         <img src="../assets/images/projects/paddy-lidar/fieldwork.webp" width="936" height="242" alt="Two photographs from the KETI tractor field trials showing the tractor in a rutted paddy with patches of snow and raised ground at its boundary.">
         <figcaption>KETI tractor field trials. The viewer uses separate LiDAR recordings.</figcaption>
@@ -106,7 +106,7 @@
     </section>
 
     <section class="paddy-section paddy-field" aria-labelledby="paddy-fieldwork">
-      <div><h2 id="paddy-fieldwork">Field survey and 3D processing</h2><p>The tractor trials take the sensors off the bench and into rough paddies. Ruts, uneven soil, and sparse returns make it important to align the survey and distinguish measured terrain from gaps. My work covers point-cloud alignment, ground extraction, and cross-section analysis.</p></div>
+      <div><h2 id="paddy-fieldwork">Field survey and 3D processing</h2><p>Ruts, uneven soil, and sparse LiDAR returns complicate terrain mapping in the tractor trials. Deepak Ghimire’s contribution at KETI covers point-cloud alignment, ground-surface extraction, and cross-section analysis for bank detection.</p></div>
       <figure>
         <img src="../assets/images/projects/paddy-lidar/tractor-sensors.webp" width="1260" height="524" alt="Photos from the tractor trials. The center view labels LiDAR, IMU, GPS, radar and cameras on the instrumented tractor." loading="lazy" decoding="async">
         <figcaption>The instrumented tractor from the field-trial report. This terrain analysis uses the LiDAR point clouds.</figcaption>
@@ -124,7 +124,7 @@
     </section>
 
     <section class="paddy-section paddy-validation" aria-labelledby="paddy-check">
-      <div><h2 id="paddy-check">Checking the terrain surface</h2><p>I removed groups of measured cells in 40 cm blocks, rebuilt each surface, then compared the estimated heights with the held-out LiDAR values.</p><p>In a separate check, the bank rule finds a rise in all 45 cuts through the middle fifth of the three surveys. It searches near the expected bank for a rise of at least 40 cm over roughly 1.4 m and requires a nearby measured cell.</p><p>These checks measure interpolation and whether the rise persists across cuts. Measuring absolute bank-position error would require surveyed bank positions.</p></div>
+      <div><h2 id="paddy-check">Checking the terrain surface</h2><p>The validation withholds measured cells in 40 cm blocks, reconstructs the surface, and compares the estimated heights with the withheld LiDAR measurements.</p><p>The bank detector finds a rise in all 45 cuts through the middle fifth of the three surveys. It searches near the expected bank for a rise of at least 40 cm over roughly 1.4 m and requires a nearby measured cell.</p><p>These checks measure interpolation and whether the rise persists across cuts. Measuring absolute bank-position error would require surveyed bank positions.</p></div>
       <table>
         <caption class="paddy-status">Checking the terrain surface</caption>
         <thead><tr><th scope="col" aria-label="Survey"></th><th scope="col">Original points</th><th scope="col" title="Share of 10 cm cells with a measured return before filling">Cells with LiDAR</th><th scope="col">Mean height error</th></tr></thead>
