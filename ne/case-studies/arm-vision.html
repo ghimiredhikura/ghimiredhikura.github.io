@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="पाँच ARM बोर्डमा मानिस पछ्याउने र तस्बिरमा मानिसको भाग छुट्याउने काम एक्लै र सँगै चलाउँदाका नतिजा दाँज्नुहोस्।">
+  <title>एउटै बोर्डमा दुई काम सँगै चल्छन्? | दीपक घिमिरे, विद्यावारिधि</title>
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=7">
+  <link rel="stylesheet" href="../../assets/css/redesign.css?v=97">
+  <link rel="stylesheet" href="../../assets/css/pages.css?v=1">
+  <link rel="stylesheet" href="../../assets/css/enhancement.css?v=3">
+  <link rel="stylesheet" href="../../assets/css/arm-vision.css?v=1">
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/dg.svg">
+  <link rel="canonical" href="https://ghimiredeepak.com.np/ne/case-studies/arm-vision.html">
+  <link rel="alternate" hreflang="en" href="https://ghimiredeepak.com.np/case-studies/arm-vision.html">
+  <link rel="alternate" hreflang="ne" href="https://ghimiredeepak.com.np/ne/case-studies/arm-vision.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="एउटै बोर्डमा दुई काम सँगै चल्छन्?">
+  <meta property="og:description" content="पाँच ARM बोर्डमा मानिस पछ्याउने र तस्बिरमा मानिसको भाग छुट्याउने काम एक्लै र सँगै चलाउँदाका नतिजा दाँज्नुहोस्।">
+  <meta property="og:url" content="https://ghimiredeepak.com.np/ne/case-studies/arm-vision.html">
+  <meta property="og:image" content="https://ghimiredeepak.com.np/assets/images/projects/shared-board-small.webp">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">सीधै पढ्न जानुहोस्</a>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="दीपक घिमिरेको गृहपृष्ठ"><span class="brand-mark"><img src="../../assets/images/deepak-portrait.jpg" alt="" width="43" height="43"></span><span>दीपक घिमिरे, विद्यावारिधि</span></a>
+    <span class="language-switch" role="group" aria-label="भाषा"><a href="../../case-studies/arm-vision.html" lang="en" hreflang="en" aria-label="English">EN</a><span aria-hidden="true">|</span><a class="active-lang" aria-current="page" href="arm-vision.html" lang="ne" hreflang="ne">नेपाली</a></span>
+    <button class="nav-toggle" aria-label="मेनु खोल्नुहोस्" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="मुख्य मेनु">
+      <a href="../index.html">गृहपृष्ठ</a>
+      <a class="active" aria-current="location" href="../projects.html">परियोजना</a>
+      <a href="../publications.html">प्रकाशन</a>
+      <a href="../writing.html">लेख</a>
+      <a href="../gallery.html">फोटो</a>
+      <a href="../contact.html">सम्पर्क</a>
+    </nav>
+  </header>
+  <main id="main-content" class="enhance-study arm-case" tabindex="-1">
+    <div class="study-nav"><a href="../projects.html#arm">← सबै परियोजना</a></div>
+    <p class="study-kicker">२०२६ · ARM उपकरणमा एआई</p>
+    <h1>एउटै बोर्डमा दुई काम सँगै चल्छन्?</h1>
+    <p class="study-lead">मानिस पछ्याउने र तस्बिरमा मानिसको भाग छुट्याउने काम एउटै ARM बोर्डमा चलाउँदा के हुन्छ? मिल्दो परीक्षण दाँजेर समयमै आएका फ्रेम, नतिजाको गुणस्तर र मेमोरीको प्रयोग हेर्नुहोस्।</p>
+    <nav class="arm-jump" aria-label="यस पृष्ठमा">
+      <a href="#compare">बोर्डको तुलना</a>
+      <a href="#sustained">१२० सेकेन्डका परीक्षण</a>
+      <a href="#methods">परीक्षण विधि</a>
+      <a href="#sources">डेटा र कोड</a>
+    </nav>
+
+    <section id="compare" aria-labelledby="arm-compare-title">
+      <h2 id="arm-compare-title">एक्लै र सँगै चलाउँदाका नतिजा</h2>
+      <p class="arm-lead">Pi 4B र तीनै Jetson मा CPU प्रयोग गर्दा हरेक कामलाई प्रति सेकेन्ड ६ फ्रेम दिइन्छ। Jetson मा कुनै पनि कामको इन्फरेन्स LiteRT सहित CPU बाट TensorRT सहित GPU मा सारेर हेर्नुहोस्। तस्बिर तयार गर्ने र मानिस पछ्याउने प्रक्रिया CPU मै चल्छन्।</p>
+      <div class="arm-bench-split">
+        <div class="arm-canvas" data-compare>
+          <div class="arm-controls" data-controls hidden>
+            <label>बोर्ड र फ्रेम दर<select data-board>
+              <option value="pi3-low">Raspberry Pi 3B+ · १.५ फ्रेम/सेकेन्ड</option>
+              <option value="pi3-high">Raspberry Pi 3B+ · २.२५ फ्रेम/सेकेन्ड</option>
+              <option value="pi4">Raspberry Pi 4B · ६ फ्रेम/सेकेन्ड</option>
+              <option value="nano" selected>Jetson Nano · ६ फ्रेम/सेकेन्ड</option>
+              <option value="xavier">Jetson Xavier NX · ६ फ्रेम/सेकेन्ड</option>
+              <option value="orin">Jetson AGX Orin · ६ फ्रेम/सेकेन्ड</option>
+            </select></label>
+            <label>ट्र्याकिङ / सेग्मेन्टेसनको इन्फरेन्स<select data-route><option value="litert+litert">CPU / CPU</option></select></label>
+          </div>
+          <p class="arm-context" aria-live="polite"><span data-condition>Jetson Nano · प्रति काम ६ फ्रेम/सेकेन्ड · ६० सेकेन्डका दुई परीक्षण</span> · <span data-selected-route>CPU / CPU</span></p>
+          <p class="arm-condition-note" data-pi3-note hidden>Pi 3B+ कम फ्रेम दरमा चलाइएको थियो र परीक्षणमा आपूर्ति भोल्टेज कम भएको देखियो। नतिजा हेर्दा यो अवस्था ध्यानमा राख्नुहोस्।</p>
+          <p class="arm-condition-note" data-pi4-note hidden>Pi 4B मा ट्र्याकर एक्लै चलाउँदा पनि कुनै फ्रेम समयमै आएन। एक्लै चलाउँदाको समयसीमाभित्रको गुणस्तर शून्य भएकाले सापेक्ष गुणस्तर निकाल्न मिल्दैन।</p>
+          <div class="arm-results" role="group" aria-label="छानिएको परीक्षणका नतिजा" aria-live="polite" aria-atomic="true">
+            <article class="arm-result" data-task="tracking">
+              <h3>मानिस पत्ता लगाएर पछ्याउने</h3>
+              <dl class="arm-delivery">
+                <div data-mode="solo" style="--delivery:99.2%"><dt>एक्लै · समयमै</dt><dd><strong>९९.२%</strong><span data-count>७१४ / ७२०</span></dd><i aria-hidden="true"></i></div>
+                <div data-mode="shared" style="--delivery:84.9%"><dt>सँगै · समयमै</dt><dd><strong>८४.९%</strong><span data-count>६११ / ७२०</span></dd><i aria-hidden="true"></i></div>
+              </dl>
+              <p class="arm-difference">समयमै आएका फ्रेमको फरक <strong data-difference class="arm-drop">−१४.३ प्रतिशत बिन्दु</strong></p>
+              <dl class="arm-task-metrics"><div><dt>कायम रहेको न्यूनतम गुणस्तर</dt><dd data-quality>८४.१%</dd></div><div><dt>p95 समय · एक्लै → सँगै</dt><dd data-p95>१६०.४ → १७१.९ मि.से.</dd></div></dl>
+            </article>
+            <article class="arm-result" data-task="segmentation">
+              <h3>तस्बिरमा मानिसको भाग छुट्याउने</h3>
+              <dl class="arm-delivery">
+                <div data-mode="solo" style="--delivery:100.0%"><dt>एक्लै · समयमै</dt><dd><strong>१००.०%</strong><span data-count>७२० / ७२०</span></dd><i aria-hidden="true"></i></div>
+                <div data-mode="shared" style="--delivery:100.0%"><dt>सँगै · समयमै</dt><dd><strong>१००.०%</strong><span data-count>७२० / ७२०</span></dd><i aria-hidden="true"></i></div>
+              </dl>
+              <p class="arm-difference">समयमै आएका फ्रेमको फरक <strong data-difference>०.० प्रतिशत बिन्दु</strong></p>
+              <dl class="arm-task-metrics"><div><dt>कायम रहेको न्यूनतम गुणस्तर</dt><dd data-quality>१००.०%</dd></div><div><dt>p95 समय · एक्लै → सँगै</dt><dd data-p95>१०२.४ → १०५.६ मि.से.</dd></div></dl>
+            </article>
+            <dl class="arm-foot-metrics"><div><dt>दुवै प्रक्रियाको उच्चतम RSS</dt><dd><span data-memory>२४५.४ MiB</span> <span class="arm-over-memory" data-memory-limit hidden>२५६ MiB भन्दा बढी</span></dd></div><div><dt>तीनै सर्त पूरा भएका परीक्षण</dt><dd data-pass>० / २</dd></div></dl>
+          </div>
+          <noscript><p class="arm-small">सबै बोर्डको तुलना तलको तालिकामा छ।</p></noscript>
+        </div>
+        <figure class="arm-illustration">
+          <div class="arm-visual-pair">
+            <img src="../../assets/images/projects/arm-shared-scene.webp" width="660" height="792" alt="सडकको दृश्यमा पैदलयात्री ५ र ६ का चौकोस, बाटो र हरियो मास्क।" decoding="async">
+            <div><p>Jetson AGX Orin</p><img src="../../assets/images/projects/arm-orin-board.webp" width="450" height="405" alt="" decoding="async"></div>
+          </div>
+          <figcaption>MOT17-04 को फ्रेम १०४७ मा Orin को ट्र्याकिङ नतिजा। हरियो मास्क त्यही फ्रेममा छुट्टै PP-HumanSeg चलाएर निकालिएको हो।</figcaption>
+        </figure>
+      </div>
+      <p class="arm-small">सँगै चलाइएको परीक्षण सफल हुन हरेक कामले कम्तीमा ९९% फ्रेम समयमै दिनुपर्छ र एक्लै चलाउँदाको ९५% गुणस्तर कायम राख्नुपर्छ। दुवै प्रक्रियाको संयुक्त RSS सीमा २५६ MiB हो।</p>
+      <p class="arm-small">फ्रेम सङ्ख्या दुवै परीक्षणको जोड हो। कायम रहेको गुणस्तरका दुई मानमध्ये कम मान देखाइएको छ। p95 ले प्रशोधन समयको ९५औँ प्रतिशतक जनाउँछ। यहाँ दुवै परीक्षणका p95 मानको मध्यिका दिइएको छ। ड्यासले मान उपलब्ध नभएको वा निकाल्न नमिल्ने जनाउँछ।</p>
+      <p class="arm-small">Pi 4B मा CPU का परीक्षण Raspberry Pi OS मा चलाइएका हुन्। Pi 3B+ का परीक्षण कम फ्रेम दर र कम आपूर्ति भोल्टेजमा चलाइएका हुन्।</p>
+      <details open data-board-table>
+        <summary>सबै बोर्डमा CPU प्रयोग गर्दाका मापन</summary>
+        <div class="arm-table-wrap" tabindex="0" role="region" aria-label="सबै बोर्डमा CPU प्रयोग गर्दाका मापन">
+          <table>
+            <thead><tr><th scope="col">बोर्ड</th><th scope="col">प्रति काम फ्रेम दर</th><th scope="col">ट्र्याकिङ एक्लै</th><th scope="col">ट्र्याकिङ सँगै</th><th scope="col">सेग्मेन्टेसन एक्लै</th><th scope="col">सेग्मेन्टेसन सँगै</th><th scope="col">उच्चतम RSS</th><th scope="col">सफल</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Raspberry Pi 4B</th><td>६ फ्रेम/सेकेन्ड</td><td>०/७२०</td><td>०/७२०</td><td>७२०/७२०</td><td>७२०/७२०</td><td>२४६.९ MiB</td><td>०/२</td></tr>
+              <tr><th scope="row">Jetson Nano</th><td>६ फ्रेम/सेकेन्ड</td><td>७१४/७२०</td><td>६११/७२०</td><td>७२०/७२०</td><td>७२०/७२०</td><td>२४५.४ MiB</td><td>०/२</td></tr>
+              <tr><th scope="row">Jetson Xavier NX</th><td>६ फ्रेम/सेकेन्ड</td><td>७१७/७२०</td><td>७१२/७२०</td><td>७२०/७२०</td><td>७१८/७२०</td><td>२४८.० MiB</td><td>१/२</td></tr>
+              <tr><th scope="row">Jetson AGX Orin</th><td>६ फ्रेम/सेकेन्ड</td><td>७२०/७२०</td><td>७२०/७२०</td><td>७२०/७२०</td><td>७२०/७२०</td><td>२४५.५ MiB</td><td>२/२</td></tr>
+              <tr><th scope="row">Raspberry Pi 3B+</th><td>१.५ फ्रेम/सेकेन्ड</td><td>३६०/३६०</td><td>३१२/३६०</td><td>३६०/३६०</td><td>३६०/३६०</td><td>२५४.६ MiB</td><td>०/२</td></tr>
+              <tr><th scope="row">Raspberry Pi 3B+</th><td>२.२५ फ्रेम/सेकेन्ड</td><td>५४०/५४०</td><td>१६९/५४०</td><td>५४०/५४०</td><td>५१९/५४०</td><td>२५१.५ MiB</td><td>०/२</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section id="sustained" aria-labelledby="arm-sustained-title">
+      <h2 id="arm-sustained-title">१२० सेकेन्डसम्म कुन फ्रेम दरमा सर्त पूरा हुन्छन्?</h2>
+      <p class="arm-lead">Nano र AGX Orin मा हरेक सत्रमा ट्र्याकिङ र सेग्मेन्टेसनका छवटा छुट्याइएका फ्रेम दरका जोडी परीक्षण गरिए। सत्र A र B मा फ्रेम नियमित अन्तरमा आए। सत्र C मा ट्र्याकिङका फ्रेम छोटो र लामो अन्तरमा पालैपालो आए र सेग्मेन्टेसन अलि पछि सुरु भयो। सत्रका इनपुट पनि फरक छन्।</p>
+      <div class="arm-canvas" data-sustained>
+        <div class="arm-controls" data-controls hidden>
+          <label>बोर्ड<select data-reference-board><option value="nano">Jetson Nano</option><option value="orin">Jetson AGX Orin</option></select></label>
+          <label>इनपुट सत्र<select data-session><option value="session-a">A · नियमित आगमन</option><option value="session-b">B · नियमित आगमन</option><option value="session-c">C · ट्र्याकिङको अनियमित आगमन</option></select></label>
+          <label>ट्र्याकिङ / सेग्मेन्टेसनको फ्रेम दर<select data-rate-pair><option value="0">४.५ / ५ फ्रेम/सेकेन्ड</option></select></label>
+        </div>
+        <p class="arm-context" aria-live="polite"><strong data-selected-pair>Jetson Nano · A · नियमित आगमन · ४.५ / ५ फ्रेम/सेकेन्ड</strong> · <span data-session-result>छानिएको समूहमा ६ मध्ये ५ परीक्षणले सबै सर्त पूरा गरे।</span></p>
+          <div class="arm-results" role="group" aria-label="छानिएको परीक्षणका नतिजा" aria-live="polite" aria-atomic="true">
+            <article class="arm-result" data-task="tracking">
+              <h3>मानिस पत्ता लगाएर पछ्याउने</h3>
+              <dl class="arm-delivery">
+                <div data-mode="solo" style="--delivery:100.0%"><dt>एक्लै · समयमै</dt><dd><strong>१००.०%</strong><span data-count>५४० / ५४०</span></dd><i aria-hidden="true"></i></div>
+                <div data-mode="shared" style="--delivery:100.0%"><dt>सँगै · समयमै</dt><dd><strong>१००.०%</strong><span data-count>५४० / ५४०</span></dd><i aria-hidden="true"></i></div>
+              </dl>
+              <p class="arm-difference">समयमै आएका फ्रेमको फरक <strong data-difference>०.० प्रतिशत बिन्दु</strong></p>
+              <dl class="arm-task-metrics"><div><dt>कायम रहेको न्यूनतम गुणस्तर</dt><dd data-quality>१००.०%</dd></div><div><dt>p95 समय · एक्लै → सँगै</dt><dd data-p95>१६३.६ → १६८.० मि.से.</dd></div></dl>
+            </article>
+            <article class="arm-result" data-task="segmentation">
+              <h3>तस्बिरमा मानिसको भाग छुट्याउने</h3>
+              <dl class="arm-delivery">
+                <div data-mode="solo" style="--delivery:100.0%"><dt>एक्लै · समयमै</dt><dd><strong>१००.०%</strong><span data-count>६०० / ६००</span></dd><i aria-hidden="true"></i></div>
+                <div data-mode="shared" style="--delivery:100.0%"><dt>सँगै · समयमै</dt><dd><strong>१००.०%</strong><span data-count>६०० / ६००</span></dd><i aria-hidden="true"></i></div>
+              </dl>
+              <p class="arm-difference">समयमै आएका फ्रेमको फरक <strong data-difference>०.० प्रतिशत बिन्दु</strong></p>
+              <dl class="arm-task-metrics"><div><dt>कायम रहेको न्यूनतम गुणस्तर</dt><dd data-quality>१००.०%</dd></div><div><dt>p95 समय · एक्लै → सँगै</dt><dd data-p95>९८.९ → ९९.४ मि.से.</dd></div></dl>
+            </article>
+            <dl class="arm-foot-metrics"><div><dt>दुवै प्रक्रियाको उच्चतम RSS</dt><dd><span data-memory>२४८.२ MiB</span> <span class="arm-over-memory" data-memory-limit hidden>२५६ MiB भन्दा बढी</span></dd></div><div><dt>तीनै सर्त पूरा भएका परीक्षण</dt><dd data-pass>१ / १</dd></div></dl>
+          </div>
+        <noscript><p class="arm-small">Jetson Nano · सत्र A · ट्र्याकिङ ४.५ / सेग्मेन्टेसन ५ फ्रेम/सेकेन्ड</p></noscript>
+      </div>
+      <p class="arm-small">जम्मा ३६ मध्ये २० परीक्षण सफल भए। अनियमित आगमन भएको सत्रका १२ वटै परीक्षणमा कम्तीमा एउटा सर्त पूरा भएन। सत्रअनुसार दृश्य पनि फरक भएकाले यो तुलना फ्रेमको आगमनको असर मात्र मापन गर्दैन।</p>
+    </section>
+
+    <section id="methods" aria-labelledby="arm-method-title">
+      <h2 id="arm-method-title">परीक्षण कसरी चल्छ</h2>
+      <div class="arm-methods">
+        <div><h3>दुई काम</h3><p>YOLOX-Nano ले MOT17 भिडियोमा मानिस पत्ता लगाउँछ र ट्र्याकरले फ्रेमहरूमा उनीहरूको परिचय जोड्छ। PP-HumanSeg ले तस्बिरमा मानिस र पृष्ठभूमि छुट्याउँछ। त्यसको नतिजा COCO का चिह्नसँग दाँजिन्छ।</p></div>
+        <div><h3>मिल्दो परीक्षण</h3><p>एक्लै र सँगै चलाउँदा तस्बिर, मोडेल, फ्रेम दर र रनटाइम एउटै राखिन्छ। सँगै चलाउँदा दुवै प्रक्रिया एउटै बोर्डमा चल्छन्। प्रति सेकेन्ड ६ फ्रेममा प्रत्येक फ्रेमले तोकिएको आगमन समयदेखि करिब १६७ मिलिसेकेन्ड पाउँछ।</p></div>
+        <div><h3>तीन मापन</h3><p>समयमै आएका फ्रेमलाई दिनुपर्ने सबै फ्रेमसँग दाँजिन्छ। HOTA र औसत IoU ले ट्र्याकिङ र सेग्मेन्टेसनको गुणस्तर एक्लैको नतिजासँग दाँज्छन्। उच्चतम संयुक्त RSS ले दुवै प्रक्रियाले प्रयोग गरेको मेमोरी देखाउँछ।</p></div>
+      </div>
+    </section>
+
+    <section id="sources" class="arm-source" aria-labelledby="arm-source-title">
+      <h2 id="arm-source-title">डेटा, कोड र स्रोत</h2>
+      <p>यो पृष्ठले दीपक घिमिरे र सहकर्मीहरूले सार्वजनिक गरेका परीक्षणका नतिजा समेट्छ। GitHub मा परीक्षणको सेटिङ, विश्लेषणको कोड र योगदानकर्ताको विवरण छन्।</p>
+      <p><a href="https://github.com/ghimiredhikura/arm-vision-limits" target="_blank" rel="noopener">परीक्षणको GitHub <span aria-hidden="true">↗</span></a> · <a href="https://github.com/ghimiredhikura/arm-vision-limits/tree/bbe72eaadc979d98e20578204cf18732dcde1635/data" target="_blank" rel="noopener">मूल मापन <span aria-hidden="true">↗</span></a> · <a href="https://github.com/ghimiredhikura/arm-vision-limits/blob/main/CITATION.cff" target="_blank" rel="noopener">लेखक र उद्धरण <span aria-hidden="true">↗</span></a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">डेटाको लाइसेन्स · CC BY 4.0 <span aria-hidden="true">↗</span></a></p>
+      <p>दृश्य र उपकरणका स्रोत · <a href="https://motchallenge.net/data/MOT17/" target="_blank" rel="noopener">MOT17</a> · <a href="https://commons.wikimedia.org/wiki/File:NVidia_Jetson_Orin_AGX.png" target="_blank" rel="noopener">Auledas को Orin बोर्डको तस्बिर · CC BY 4.0</a></p>
+    </section>
+  </main>
+  <footer class="site-footer"><p>दीपक घिमिरे, विद्यावारिधि · कम्प्युटर दृष्टि, एज एआई, रोबोटिक्स र स्वचालित प्रणाली</p></footer>
+  <script src="../../assets/js/main.js?v=22"></script>
+  <script src="../../assets/js/arm-vision-data.js?v=1"></script>
+  <script src="../../assets/js/arm-vision.js?v=1"></script>
+</body>
+</html>

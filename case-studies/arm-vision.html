@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compare matched solo and concurrent person-tracking and segmentation trials on five ARM boards.">
+  <title>Can two vision tasks share one board? | Deepak Ghimire, Ph.D.</title>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=7">
+  <link rel="stylesheet" href="../assets/css/redesign.css?v=97">
+  <link rel="stylesheet" href="../assets/css/pages.css?v=1">
+  <link rel="stylesheet" href="../assets/css/enhancement.css?v=3">
+  <link rel="stylesheet" href="../assets/css/arm-vision.css?v=1">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/dg.svg">
+  <link rel="canonical" href="https://ghimiredeepak.com.np/case-studies/arm-vision.html">
+  <link rel="alternate" hreflang="en" href="https://ghimiredeepak.com.np/case-studies/arm-vision.html">
+  <link rel="alternate" hreflang="ne" href="https://ghimiredeepak.com.np/ne/case-studies/arm-vision.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Can two vision tasks share one board?">
+  <meta property="og:description" content="Compare matched solo and concurrent person-tracking and segmentation trials on five ARM boards.">
+  <meta property="og:url" content="https://ghimiredeepak.com.np/case-studies/arm-vision.html">
+  <meta property="og:image" content="https://ghimiredeepak.com.np/assets/images/projects/shared-board-small.webp">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Deepak Ghimire home"><span class="brand-mark"><img src="../assets/images/deepak-portrait.jpg" alt="" width="43" height="43"></span><span>Deepak Ghimire, Ph.D.</span></a>
+    <span class="language-switch" role="group" aria-label="Language"><a class="active-lang" aria-current="page" href="arm-vision.html" lang="en" hreflang="en" aria-label="English">EN</a><span aria-hidden="true">|</span><a href="../ne/case-studies/arm-vision.html" lang="ne" hreflang="ne">नेपाली</a></span>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main menu">
+      <a href="../index.html">Home</a>
+      <a class="active" aria-current="location" href="../projects.html">Projects</a>
+      <a href="../publications.html">Publications</a>
+      <a href="../writing.html">Writing</a>
+      <a href="../gallery.html">Gallery</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </header>
+  <main id="main-content" class="enhance-study arm-case" tabindex="-1">
+    <div class="study-nav"><a href="../projects.html#arm">← All projects</a></div>
+    <p class="study-kicker">2026 · ARM edge inference</p>
+    <h1>Can two vision tasks share one board?</h1>
+    <p class="study-lead">The benchmark tests whether a person tracker and a segmenter can keep up on one ARM board. Compare matched runs to see when sharing the board costs frames, affects the output, or exceeds the memory budget.</p>
+    <nav class="arm-jump" aria-label="On this page">
+      <a href="#compare">Compare boards</a>
+      <a href="#sustained">120-second tests</a>
+      <a href="#methods">Benchmark design</a>
+      <a href="#sources">Data and code</a>
+    </nav>
+
+    <section id="compare" aria-labelledby="arm-compare-title">
+      <h2 id="arm-compare-title">Compare solo and shared runs</h2>
+      <p class="arm-lead">Start with CPU inference at 6 frames per second per task on the Pi 4B and all three Jetsons. On Jetson, switch inference for either task from LiteRT on the CPU to TensorRT on the GPU. Preprocessing and tracking still run on the CPU.</p>
+      <div class="arm-bench-split">
+        <div class="arm-canvas" data-compare>
+          <div class="arm-controls" data-controls hidden>
+            <label>Board and input rate<select data-board>
+              <option value="pi3-low">Raspberry Pi 3B+ · 1.5 fps</option>
+              <option value="pi3-high">Raspberry Pi 3B+ · 2.25 fps</option>
+              <option value="pi4">Raspberry Pi 4B · 6 fps</option>
+              <option value="nano" selected>Jetson Nano · 6 fps</option>
+              <option value="xavier">Jetson Xavier NX · 6 fps</option>
+              <option value="orin">Jetson AGX Orin · 6 fps</option>
+            </select></label>
+            <label>Tracking / segmentation inference<select data-route><option value="litert+litert">CPU / CPU</option></select></label>
+          </div>
+          <p class="arm-context" aria-live="polite"><span data-condition>Jetson Nano · 6 fps per task · two 60-second runs</span> · <span data-selected-route>CPU / CPU</span></p>
+          <p class="arm-condition-note" data-pi3-note hidden>The Pi 3B+ used lower input rates and reported active undervoltage. Read these results in the context of that supply condition.</p>
+          <p class="arm-condition-note" data-pi4-note hidden>The Pi 4B tracker missed all deadlines even when it ran alone. Its solo timed quality is zero, so relative tracking quality is undefined.</p>
+          <div class="arm-results" role="group" aria-label="Selected benchmark results" aria-live="polite" aria-atomic="true">
+            <article class="arm-result" data-task="tracking">
+              <h3>Tracking by detection</h3>
+              <dl class="arm-delivery">
+                <div data-mode="solo" style="--delivery:99.2%"><dt>Solo · on time</dt><dd><strong>99.2%</strong><span data-count>714 / 720</span></dd><i aria-hidden="true"></i></div>
+                <div data-mode="shared" style="--delivery:84.9%"><dt>Shared · on time</dt><dd><strong>84.9%</strong><span data-count>611 / 720</span></dd><i aria-hidden="true"></i></div>
+              </dl>
+              <p class="arm-difference">Change in on-time delivery <strong data-difference class="arm-drop">−14.3 pp</strong></p>
+              <dl class="arm-task-metrics"><div><dt>Lowest quality retained</dt><dd data-quality>84.1%</dd></div><div><dt>p95 latency · solo → shared</dt><dd data-p95>160.4 → 171.9 ms</dd></div></dl>
+            </article>
+            <article class="arm-result" data-task="segmentation">
+              <h3>Person segmentation</h3>
+              <dl class="arm-delivery">
+                <div data-mode="solo" style="--delivery:100.0%"><dt>Solo · on time</dt><dd><strong>100.0%</strong><span data-count>720 / 720</span></dd><i aria-hidden="true"></i></div>
+                <div data-mode="shared" style="--delivery:100.0%"><dt>Shared · on time</dt><dd><strong>100.0%</strong><span data-count>720 / 720</span></dd><i aria-hidden="true"></i></div>
+              </dl>
+              <p class="arm-difference">Change in on-time delivery <strong data-difference>0.0 pp</strong></p>
+              <dl class="arm-task-metrics"><div><dt>Lowest quality retained</dt><dd data-quality>100.0%</dd></div><div><dt>p95 latency · solo → shared</dt><dd data-p95>102.4 → 105.6 ms</dd></div></dl>
+            </article>
+            <dl class="arm-foot-metrics"><div><dt>Peak combined worker RSS</dt><dd><span data-memory>245.4 MiB</span> <span class="arm-over-memory" data-memory-limit hidden>over 256 MiB</span></dd></div><div><dt>Runs meeting all three limits</dt><dd data-pass>0 / 2</dd></div></dl>
+          </div>
+          <noscript><p class="arm-small">The full board comparison is available in the table below.</p></noscript>
+        </div>
+        <figure class="arm-illustration">
+          <div class="arm-visual-pair">
+            <img src="../assets/images/projects/arm-shared-scene.webp" width="660" height="792" alt="Tracks 5 and 6 with detected boxes, paths and green person masks on a street scene." decoding="async">
+            <div><p>Jetson AGX Orin</p><img src="../assets/images/projects/arm-orin-board.webp" width="450" height="405" alt="" decoding="async"></div>
+          </div>
+          <figcaption>Orin tracking on MOT17-04, frame 1047. The green masks come from a separate PP-HumanSeg pass on the same frame.</figcaption>
+        </figure>
+      </div>
+      <p class="arm-small">A shared run passes if each task delivers at least 99% of frames on time and retains at least 95% of its solo quality, with no more than 256 MiB combined worker RSS.</p>
+      <p class="arm-small">Frame counts are summed across the two runs. Quality is the lower retained score. Tail latency (p95) is the median of the two run-level 95th-percentile latencies. A dash marks an unavailable or undefined value.</p>
+      <p class="arm-small">The CPU runs on Pi 4B use Raspberry Pi OS. The Pi 3B+ rows use lower frame rates under observed undervoltage.</p>
+      <details open data-board-table>
+        <summary>CPU measurements for all boards</summary>
+        <div class="arm-table-wrap" tabindex="0" role="region" aria-label="CPU measurements for all boards">
+          <table>
+            <thead><tr><th scope="col">Board</th><th scope="col">Rate per task</th><th scope="col">Tracking solo</th><th scope="col">Tracking shared</th><th scope="col">Segmentation solo</th><th scope="col">Segmentation shared</th><th scope="col">Peak RSS</th><th scope="col">Passed</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Raspberry Pi 4B</th><td>6 fps</td><td>0/720</td><td>0/720</td><td>720/720</td><td>720/720</td><td>246.9 MiB</td><td>0/2</td></tr>
+              <tr><th scope="row">Jetson Nano</th><td>6 fps</td><td>714/720</td><td>611/720</td><td>720/720</td><td>720/720</td><td>245.4 MiB</td><td>0/2</td></tr>
+              <tr><th scope="row">Jetson Xavier NX</th><td>6 fps</td><td>717/720</td><td>712/720</td><td>720/720</td><td>718/720</td><td>248.0 MiB</td><td>1/2</td></tr>
+              <tr><th scope="row">Jetson AGX Orin</th><td>6 fps</td><td>720/720</td><td>720/720</td><td>720/720</td><td>720/720</td><td>245.5 MiB</td><td>2/2</td></tr>
+              <tr><th scope="row">Raspberry Pi 3B+</th><td>1.5 fps</td><td>360/360</td><td>312/360</td><td>360/360</td><td>360/360</td><td>254.6 MiB</td><td>0/2</td></tr>
+              <tr><th scope="row">Raspberry Pi 3B+</th><td>2.25 fps</td><td>540/540</td><td>169/540</td><td>540/540</td><td>519/540</td><td>251.5 MiB</td><td>0/2</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section id="sustained" aria-labelledby="arm-sustained-title">
+      <h2 id="arm-sustained-title">Which rate pairs hold for 120 seconds?</h2>
+      <p class="arm-lead">The Nano and AGX Orin each ran six reserved tracking and segmentation rate pairs per session. Sessions A and B offered frames at regular intervals. Session C used bursty tracking arrivals and a staggered segmentation start. The sessions also use different inputs.</p>
+      <div class="arm-canvas" data-sustained>
+        <div class="arm-controls" data-controls hidden>
+          <label>Board<select data-reference-board><option value="nano">Jetson Nano</option><option value="orin">Jetson AGX Orin</option></select></label>
+          <label>Input session<select data-session><option value="session-a">A · regular arrivals</option><option value="session-b">B · regular arrivals</option><option value="session-c">C · bursty tracking</option></select></label>
+          <label>Tracking / segmentation rate<select data-rate-pair><option value="0">4.5 / 5 fps</option></select></label>
+        </div>
+        <p class="arm-context" aria-live="polite"><strong data-selected-pair>Jetson Nano · A · regular arrivals · 4.5 / 5 fps</strong> · <span data-session-result>5 of 6 rate pairs met every limit in this session.</span></p>
+          <div class="arm-results" role="group" aria-label="Selected benchmark results" aria-live="polite" aria-atomic="true">
+            <article class="arm-result" data-task="tracking">
+              <h3>Tracking by detection</h3>
+              <dl class="arm-delivery">
+                <div data-mode="solo" style="--delivery:100.0%"><dt>Solo · on time</dt><dd><strong>100.0%</strong><span data-count>540 / 540</span></dd><i aria-hidden="true"></i></div>
+                <div data-mode="shared" style="--delivery:100.0%"><dt>Shared · on time</dt><dd><strong>100.0%</strong><span data-count>540 / 540</span></dd><i aria-hidden="true"></i></div>
+              </dl>
+              <p class="arm-difference">Change in on-time delivery <strong data-difference>0.0 pp</strong></p>
+              <dl class="arm-task-metrics"><div><dt>Lowest quality retained</dt><dd data-quality>100.0%</dd></div><div><dt>p95 latency · solo → shared</dt><dd data-p95>163.6 → 168.0 ms</dd></div></dl>
+            </article>
+            <article class="arm-result" data-task="segmentation">
+              <h3>Person segmentation</h3>
+              <dl class="arm-delivery">
+                <div data-mode="solo" style="--delivery:100.0%"><dt>Solo · on time</dt><dd><strong>100.0%</strong><span data-count>600 / 600</span></dd><i aria-hidden="true"></i></div>
+                <div data-mode="shared" style="--delivery:100.0%"><dt>Shared · on time</dt><dd><strong>100.0%</strong><span data-count>600 / 600</span></dd><i aria-hidden="true"></i></div>
+              </dl>
+              <p class="arm-difference">Change in on-time delivery <strong data-difference>0.0 pp</strong></p>
+              <dl class="arm-task-metrics"><div><dt>Lowest quality retained</dt><dd data-quality>100.0%</dd></div><div><dt>p95 latency · solo → shared</dt><dd data-p95>98.9 → 99.4 ms</dd></div></dl>
+            </article>
+            <dl class="arm-foot-metrics"><div><dt>Peak combined worker RSS</dt><dd><span data-memory>248.2 MiB</span> <span class="arm-over-memory" data-memory-limit hidden>over 256 MiB</span></dd></div><div><dt>Runs meeting all three limits</dt><dd data-pass>1 / 1</dd></div></dl>
+          </div>
+        <noscript><p class="arm-small">Jetson Nano · session A · tracking 4.5 fps / segmentation 5 fps</p></noscript>
+      </div>
+      <p class="arm-small">In total, 20 of 36 shared runs passed. All 12 cases in the burst session fell short of at least one limit. Input clips also differ across sessions, so that comparison does not isolate the effect of bursts.</p>
+    </section>
+
+    <section id="methods" aria-labelledby="arm-method-title">
+      <h2 id="arm-method-title">How the benchmark works</h2>
+      <div class="arm-methods">
+        <div><h3>Two workloads</h3><p>YOLOX-Nano detects people in MOT17 video frames, then a tracker assigns IDs across frames. PP-HumanSeg separates person pixels from background and is scored against COCO annotations.</p></div>
+        <div><h3>Matched runs</h3><p>Each solo and shared comparison uses the same labeled inputs, model, task rate and runtime. In the shared test both workers run on the same board. A frame at 6 fps has about 167 ms from its scheduled release until its deadline.</p></div>
+        <div><h3>Three measurements</h3><p>On-time delivery counts frames against all scheduled inputs. HOTA and mean IoU score timed tracking and segmentation against the solo run. Peak combined RSS records the workers’ resident memory.</p></div>
+      </div>
+    </section>
+
+    <section id="sources" class="arm-source" aria-labelledby="arm-source-title">
+      <h2 id="arm-source-title">Data, code and credits</h2>
+      <p>The viewer summarizes the published run logs by Deepak Ghimire and colleagues. The public repository includes the full configuration, analysis code and contributor credits.</p>
+      <p><a href="https://github.com/ghimiredhikura/arm-vision-limits" target="_blank" rel="noopener">Benchmark repository <span aria-hidden="true">↗</span></a> · <a href="https://github.com/ghimiredhikura/arm-vision-limits/tree/bbe72eaadc979d98e20578204cf18732dcde1635/data" target="_blank" rel="noopener">Source measurements <span aria-hidden="true">↗</span></a> · <a href="https://github.com/ghimiredhikura/arm-vision-limits/blob/main/CITATION.cff" target="_blank" rel="noopener">Authors and citation <span aria-hidden="true">↗</span></a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Data license · CC BY 4.0 <span aria-hidden="true">↗</span></a></p>
+      <p>Scene and hardware credits · <a href="https://motchallenge.net/data/MOT17/" target="_blank" rel="noopener">MOT17</a> · <a href="https://commons.wikimedia.org/wiki/File:NVidia_Jetson_Orin_AGX.png" target="_blank" rel="noopener">Orin board photo by Auledas · CC BY 4.0</a></p>
+    </section>
+  </main>
+  <footer class="site-footer"><p>Deepak Ghimire, Ph.D. · Computer vision, edge AI, robotics, and autonomous systems</p></footer>
+  <script src="../assets/js/main.js?v=22"></script>
+  <script src="../assets/js/arm-vision-data.js?v=1"></script>
+  <script src="../assets/js/arm-vision.js?v=1"></script>
+</body>
+</html>
