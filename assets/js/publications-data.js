@@ -631,6 +631,11 @@ window.PUBLICATIONS = [
         "type": "paper"
       },
       {
+        "label": "GitHub",
+        "url": "https://github.com/ghimiredhikura/Emotiric",
+        "type": "code"
+      },
+      {
         "label": "Project details",
         "url": "case-studies/facial-expression-recognition.html",
         "type": "project"

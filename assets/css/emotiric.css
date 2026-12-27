@@ -17,7 +17,7 @@
   outline: 2px solid var(--river);
   outline-offset: 3px;
 }
-.fer-back { display: inline-block; margin-bottom: 20px; font-size: .92rem; }
+.fer-study-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; margin-bottom: 20px; font-size: .92rem; }
 .fer-kicker { font-size: .87rem; font-weight: 700; color: var(--river) !important; }
 .fer-lead { max-width: 70ch; font-size: 1.08rem; }
 .fer-sections {
@@ -141,7 +141,7 @@
 }
 @media (max-width: 525px) {
   .emotiric { padding-top: 14px; }
-  .fer-back { margin-bottom: 13px; }
+  .fer-study-nav { margin-bottom: 13px; }
   .fer-lead { font-size: 1rem; }
   .fer-sections { gap: 6px 13px; margin-bottom: 16px; }
   .fer-section + .fer-section { margin-top: 25px; padding-top: 19px; }
