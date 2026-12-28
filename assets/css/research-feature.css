@@ -1,8 +1,8 @@
 .research-feature {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(210px, 26%, 290px);
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
   align-items: center;
-  gap: 12px clamp(18px, 4vw, 52px);
+  gap: 16px clamp(18px, 3vw, 40px);
   padding: clamp(16px, 2.6vw, 30px);
   border: 1px solid #b2cfce;
   border-inline-start: 4px solid var(--river);
@@ -43,20 +43,6 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.research-feature figure { margin: 0; min-width: 0; }
-.research-feature-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
-.research-feature img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid #b2cfce;
-  border-radius: 4px;
-}
-.research-feature figcaption { font-size: .82rem; color: var(--muted); margin-top: 5px; line-height: 1.45; }
-.projects-page .research-feature {
-  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-  gap: 16px clamp(18px, 3vw, 40px);
-}
 .prune-feature-visual {
   display: grid;
   grid-template: repeat(2, minmax(0, 1fr)) / minmax(0, 1.14fr) minmax(0, 1fr);
@@ -65,7 +51,7 @@
   border-radius: 7px;
   background: #122d37;
 }
-.projects-page .prune-feature-frame {
+.research-feature .prune-feature-frame {
   display: grid;
   grid-template-rows: 1fr auto;
   gap: 0;
@@ -75,11 +61,14 @@
   border-radius: 5px;
   background: #203f48;
   color: #f3faf8;
+  text-decoration: none;
 }
-.prune-feature-frame:hover { border-color: #8dcec0; }
+.research-feature .prune-feature-frame:hover { border-color: #8dcec0; }
 .prune-feature-frame:focus-visible { outline-color: #a3e1d2; outline-offset: 2px; }
 .prune-feature-frame.prune-feature-main { grid-row: span 2; }
 .prune-feature-visual img {
+  display: block;
+  width: 100%;
   height: 82px;
   object-fit: cover;
   border: 0;
@@ -93,12 +82,8 @@
 .prune-feature-frame strong { display: block; color: inherit; font-size: .88rem; }
 .prune-feature-frame small { display: block; color: #c4e2dc; font-size: .77rem; margin-top: 2px; }
 @media (max-width: 880px) {
-  .projects-page .research-feature { grid-template-columns: minmax(0, 1fr); }
+  .research-feature { grid-template-columns: minmax(0, 1fr); }
   .prune-feature-visual { max-width: 650px; }
-}
-@media (max-width: 660px) {
-  .research-feature { grid-template-columns: minmax(0,1fr); }
-  .research-feature figure { max-width: 300px; }
 }
 @media (max-width: 480px) {
   .prune-feature-visual { grid-template: auto / repeat(2, minmax(0, 1fr)); }
