@@ -20,8 +20,10 @@ Static bilingual personal and academic website for Deepak Ghimire.
 | Writing listings | `writing.html` | `ne/writing.html` |
 | Full articles and notes | `writing/` | `ne/writing/` when a separate Nepali version exists |
 | Gallery | `gallery.html` | `ne/gallery.html` |
+| Photo collections | `gallery/*.html` | `ne/gallery/*.html` |
 | Contact | `contact.html` | `ne/contact.html` |
 | Shared behavior | `assets/js/main.js` | Used by both languages |
+| Navigation and research search | `assets/css/header.css` | `assets/js/research-index.js` |
 | Base styles | `assets/css/styles.css` | Used by both languages |
 | Current visual overrides | `assets/css/redesign.css` | Used by both languages |
 | Publication, writing, gallery and contact styles | `assets/css/pages.css` | Used by both languages |
@@ -62,6 +64,12 @@ Use another port if `8000` is already occupied:
 ```powershell
 python -m http.server 8080
 ```
+
+## Refresh research search
+
+After editing projects, publications or their translations, run `node tools/build-research-index.cjs` from the repository root. Include the updated `assets/js/research-index.js` with the page changes. The header loads it when visitors first open search. The generator reads project titles and links from both project pages, paper records from the publication scripts and additional papers from the bilingual metadata in `publications.html`.
+
+To check the search, press `/` on a nested page and look up `LAVIC` or `LASPI`. Check that the project and paper links both open in the current language.
 
 ## Update Selected Projects
 
@@ -387,13 +395,13 @@ The Contact tab links to `contact.html` or `ne/contact.html`. The original homep
 
 ## Add a Gallery Album or Photo
 
-The gallery keeps its filter in the URL (for example, `gallery.html?category=conferences`) and carries it across language changes. Both gallery pages use `assets/js/gallery-data.js`. Add each event once with its English and Nepali titles, date, location, and photos.
+Each gallery homepage links to five collections. For example, `gallery/conferences.html` and `ne/gallery/conferences.html` show the same conference albums. Bookmarks such as `gallery.html?category=conferences` open the corresponding collection. Add each event once in `assets/js/gallery-data.js` with English and Nepali titles, dates, places and captions.
 
 1. Save optimized WebP images in `assets/images/gallery/` (up to 1600 pixels on the longer side). Generate three smaller versions with the same filenames in `viewer/` (900 pixels), `thumbs/` (560 pixels) and `thumbs/small/` (320 pixels), using the longer side and preserving aspect ratio. Use WebP quality around 77, 75 and 72 respectively. Remove unnecessary photo metadata before publishing. The gallery loads the small previews first and requests larger images when visitors open an album.
-2. Add an album to `galleryAlbums`, choosing `conferences`, `work`, `personal`, `travel`, or `nepal` as its category. Keep albums in reverse chronological order, with the latest events first. The order in the file determines the order of albums in both languages and all category filters. Use the optional bilingual `shortDate` field for a compact month/year label on the card. The full `date` is displayed in the photo viewer.
+2. Add an album to `galleryAlbums`, choosing `conferences`, `work`, `personal`, `travel`, or `nepal` as its category. Keep albums in reverse chronological order, with the latest events first. The order in the file determines the order of albums in both languages. Use the optional bilingual `shortDate` field for a compact month/year label on the card. The full `date` is displayed in the photo viewer.
 3. Add each photo with a filename and a short caption in both languages. The first photo is the main image, and up to three appear in the card. Clicking an image opens the complete album.
 4. To add photos to an existing event, append entries to its `photos` array. Optionally set `position` to control the thumbnail crop (for example, `"50% 30%"`) and `tone` to adjust the display of darker (`"dark"`), slightly underexposed (`"muted"`), or oversaturated (`"vivid"`) photos. The viewer shows the entire image.
-5. Increment the gallery data script's version in `gallery.html` and `ne/gallery.html` when updating the albums.
+5. Increment the gallery data script's version in `tools/build-gallery.cjs` when updating albums. That script also sets the five collection covers and their framing. Run `node tools/build-gallery.cjs` to refresh both gallery indexes, counts, fallback links and the ten collection pages. Include the generated HTML in the update. Run it again after changing the gallery headers or footer.
 
 ```js
 {

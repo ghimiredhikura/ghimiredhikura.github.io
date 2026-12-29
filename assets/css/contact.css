@@ -59,7 +59,10 @@
   padding-left: 10px;
   border-left: 1px solid #adc1c5;
   font-size: .9rem;
-  color: var(--muted);
+  color: var(--river);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   line-height: 1.15;
 }
 .contact-profiles { margin-top: clamp(26px, 2.8vw, 40px); }

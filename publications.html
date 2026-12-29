@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Research publications by Deepak Ghimire, with summaries, manuscript figures, and links to papers, PDFs, and code.">
 <title>Research Publications | Deepak Ghimire, Ph.D.</title>
-<link rel="stylesheet" href="assets/css/styles.css?v=7">
-<link rel="stylesheet" href="assets/css/redesign.css?v=97">
-<link rel="stylesheet" href="assets/css/pages.css?v=3">
+<link rel="stylesheet" href="assets/css/styles.css?v=8">
+<link rel="stylesheet" href="assets/css/redesign.css?v=98">
+<link rel="stylesheet" href="assets/css/pages.css?v=6">
   <link rel="icon" type="image/svg+xml" href="assets/images/dg.svg">
   <link rel="canonical" href="https://ghimiredeepak.com.np/publications.html">
   <link rel="alternate" hreflang="en" href="https://ghimiredeepak.com.np/publications.html">
@@ -17,29 +17,36 @@
   <meta property="og:description" content="Research publications by Deepak Ghimire, with summaries, manuscript figures, and links to papers, PDFs, and code.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://ghimiredeepak.com.np/assets/images/deepak-portrait.jpg">
+  <link rel="stylesheet" href="assets/css/header.css?v=3">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header">
-<a class="brand" href="index.html" aria-label="Deepak Ghimire, Ph.D. home">
-      <span class="brand-mark"><img src="assets/images/deepak-portrait.jpg" alt="" width="43" height="43"></span>
-      <span>Deepak Ghimire, Ph.D.</span>
-    </a>
-<span class="language-switch" role="group" aria-label="Language"><a class="active-lang" href="publications.html" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a><span aria-hidden="true">|</span><a href="ne/publications.html" lang="ne" hreflang="ne">नेपाली</a></span>
-<button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
-<nav id="site-nav" class="site-nav" aria-label="Main menu">
-<a href="index.html">Home</a>
-<a href="projects.html">Projects</a>
-<a class="active" aria-current="page" href="publications.html">Publications</a>
-<a href="writing.html">Writing</a>
-<a href="gallery.html">Gallery</a>
+    <a class="research-signature" href="index.html#research-identity" aria-label="Explore research areas" title="Explore research areas">DG</a>
+    <a class="brand" href="index.html" aria-label="Deepak Ghimire home">Deepak Ghimire</a>
+    <div class="header-tools">
+      <button class="research-trigger" type="button" aria-label="Search projects and papers" aria-haspopup="dialog" aria-keyshortcuts="/" hidden>
+        <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <span>Search</span><kbd aria-hidden="true">/</kbd>
+      </button>
+      <span class="language-switch" role="group" aria-label="Language"><a class="active-lang" href="publications.html" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a><a href="ne/publications.html" lang="ne" hreflang="ne">नेपाली</a></span>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    </div>
+    <nav id="site-nav" class="site-nav" aria-label="Main menu">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a class="active" aria-current="page" href="publications.html">Publications</a>
+      <a href="writing.html">Writing</a>
+      <a href="gallery.html">Gallery</a>
       <a href="contact.html">Contact</a>
     </nav>
-</header>
+  </header>
 <main id="main-content" tabindex="-1">
 <header class="page-hero publication-hero">
 <h1>Research publications</h1>
 <p>Search by title, author, year or venue. Open a figure to enlarge it or select paper details for the original research record.</p>
+<p class="publication-profile"><a href="https://www.scopus.com/authid/detail.uri?authorId=36835193600" target="_blank" rel="noopener">Scopus author profile <span aria-hidden="true">↗</span></a></p>
+<p class="report-jump" data-report-jump><a href="#technical-reports">Technical reports &amp; preprints</a></p>
 </header>
 <section class="publication-browser" aria-label="Browse publications">
 <input type="search" class="publication-search" data-publication-search aria-label="Search publications" placeholder="Try “landslide”, “2026” or an author’s name">
@@ -58,7 +65,7 @@
     <option value="all">All types</option>
     <option value="journal">Journal articles</option>
     <option value="conference">Conference papers</option>
-    <option value="preprint">arXiv preprints</option>
+    <option value="preprint">Technical reports &amp; preprints</option>
   </select>
 </label>
 <button type="button" class="clear-filters" data-clear-filters hidden>Clear filters</button>
@@ -66,7 +73,7 @@
 </div>
 </section>
 <section class="publication-list" data-publication-list aria-label="Selected publications"></section>
-<p class="publication-empty" data-publication-empty hidden>No matching papers. Try a different search, topic, or publication type.</p>
+<p class="publication-empty" data-publication-empty hidden>No matching results. Try a different search, topic, or publication type.</p>
 <noscript><a href="https://scholar.google.com/citations?user=pkJSvXwAAAAJ&amp;hl=en">Browse all publications on Google Scholar</a> without JavaScript.</noscript>
 <section class="other-publications" id="additional-papers">
 <div class="section-heading">
@@ -95,14 +102,19 @@
 <li data-topic="systems"><a href="https://scholar.google.com/scholar?q=%22Implementation%20of%20Video%20Security%20Telephony%20System%20on%20Davinci%20Processor%22" target="_blank" rel="noopener"><div class="other-pub-head"><span class="other-pub-type conf">Conference</span><span class="other-pub-meta">Korea Information Science Society Conference &middot; 2011, South Korea</span></div><strong data-title-ne="DaVinci प्रोसेसरमा सुरक्षित भिडियो फोन प्रणालीको विकास">Implementation of Video Security Telephony System on Davinci Processor</strong><span class="other-pub-authors">J. Kim, <b>Deepak Ghimire</b>, J. Lee</span></a></li>
 </ul>
 </section>
+<section class="other-publications technical-reports" id="technical-reports" aria-labelledby="technical-reports-heading">
+  <div class="section-heading"><h2 id="technical-reports-heading">Technical Reports &amp; Preprints</h2></div>
+  <div data-report-list></div>
+  <noscript><p><a href="https://arxiv.org/abs/2612.42667">Monocular Driver Warnings on Embedded Hardware (arXiv:2612.42667)</a></p></noscript>
+</section>
   <a class="back-top" href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
   </main>
 <footer class="site-footer">
 <p>Deepak Ghimire, Ph.D. - Computer Vision, Edge AI, Robotics, and Autonomous Systems</p>
 <p class="copyright">&copy; 2026 Deepak Ghimire. All rights reserved.</p>
 </footer>
-<script src="assets/js/publications-data.js?v=26"></script>
+<script src="assets/js/publications-data.js?v=28"></script>
 <script src="assets/js/publications-ne.js?v=10"></script>
-<script src="assets/js/main.js?v=22"></script>
+<script src="assets/js/main.js?v=27"></script>
 </body>
 </html>

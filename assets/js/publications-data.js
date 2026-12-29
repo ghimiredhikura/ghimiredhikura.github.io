@@ -4,7 +4,7 @@
   To add a new paper, copy this shape into the PUBLICATIONS array:
   {
     topic: "edge-ai", // edge-ai | vision | agri | health | systems
-    type: "journal", // journal | conference
+    type: "journal", // journal | conference | preprint
     venue: "Venue name · Journal/Conference",
     title: "Paper title",
     summary: "Two or three sentence short summary shown before Expand.",
@@ -46,24 +46,34 @@ window.PUBLICATIONS = [
   {
     "topic": "vision",
     "type": "preprint",
-    "venue": "arXiv · cs.CV · Submitted 2026 · DOI pending",
+    "venue": "arXiv:2612.42667 · 2026",
     "title": "Monocular Driver Warnings on Embedded Hardware",
     "summary": "A single road camera supports proximity, lane departure and lead-vehicle departure warnings. The optimized Raspberry Pi 3B+ implementation processes 14.0–24.0 frames per second across four daylight videos, including decoding.",
     "image": "",
     "icon": "driver",
     "links": [
       {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2612.42667",
+        "type": "arxiv"
+      },
+      {
         "label": "PDF",
-        "url": "https://ghimiredeepak.com.np/assets/docs/monocular-driver-warnings.pdf",
+        "url": "https://arxiv.org/pdf/2612.42667",
         "type": "pdf"
       },
       {
         "label": "GitHub",
         "url": "https://github.com/ghimiredhikura/monocular-driver-warnings",
         "type": "github"
+      },
+      {
+        "label": "Project details",
+        "url": "case-studies/driver-assistance.html",
+        "type": "project"
       }
     ],
-    "detailsHtml": "<dl><div><dt>Authors</dt><dd>Deepak Ghimire</dd></div><div><dt>Publication</dt><dd>arXiv, Computer Vision and Pattern Recognition (cs.CV). Submitted under CC BY 4.0.</dd></div></dl>"
+    "detailsHtml": "<dl><div><dt>Author</dt><dd class=\"author-list\"><strong>Deepak Ghimire</strong></dd></div><div><dt>Preprint</dt><dd>arXiv:2612.42667 [cs.CV] · 26 December 2026</dd></div><div><dt>DOI</dt><dd>10.48550/arXiv.2612.42667</dd></div></dl>"
   },
   {
     "topic": "edge-ai",

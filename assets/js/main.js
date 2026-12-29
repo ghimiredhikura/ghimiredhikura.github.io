@@ -3,6 +3,27 @@ const siteNav = document.querySelector(".site-nav");
 const isNepali = document.documentElement.lang === "ne";
 const nepaliDigits = (value) => String(value).replace(/[0-9]/g, (digit) => "०१२३४५६७८९"[Number(digit)]);
 
+// Keep the time-zone label useful to visitors arranging a call from abroad.
+const contactZone = document.querySelector(".contact-zone[data-zone]");
+if (contactZone) {
+  const localClock = new Intl.DateTimeFormat("en-GB", {
+    timeZone: contactZone.dataset.zone, weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  });
+  // Some browsers fall back to English for ne-NP dates.
+  const weekdays = { Sun: "आइत", Mon: "सोम", Tue: "मङ्गल", Wed: "बुध", Thu: "बिही", Fri: "शुक्र", Sat: "शनि" };
+  let timer;
+  function showLocalTime() {
+    clearTimeout(timer);
+    if (document.hidden) return;
+    const now = Date.now();
+    const time = localClock.format(now);
+    contactZone.textContent = (isNepali ? nepaliDigits(time.replace(/^\w+/, day => weekdays[day])) : time) + " KST";
+    timer = setTimeout(showLocalTime, 60000 - now % 60000);
+  }
+  document.addEventListener("visibilitychange", showLocalTime);
+  showLocalTime();
+}
+
 // Keep the same section or filters when changing language, including on local previews.
 const otherLanguage = document.querySelector(".language-switch a:not(.active-lang)");
 const shareFilters = (fields) => {
@@ -35,7 +56,7 @@ if (header && "ResizeObserver" in window) {
   new ResizeObserver(updateHeaderHeight).observe(header);
 }
 
-const syncLanguageHash = otherLanguage && document.querySelector(".page-sections, .writing-page, .projects-page");
+const syncLanguageHash = otherLanguage && document.querySelector(".page-sections, .writing-page, .projects-page, [data-publication-list], .pruning-study");
 if (syncLanguageHash) {
   const syncSection = () => { otherLanguage.hash = location.hash; };
   window.addEventListener("hashchange", syncSection);
@@ -71,6 +92,193 @@ if (navToggle && siteNav) {
     if (event.key === "Escape" && siteNav.classList.contains("open")) {
       setMenuExpanded(false);
       navToggle.focus();
+    }
+  });
+}
+
+// A pixel grid, stacked feature maps and the signal paths into and out of the chip.
+const signature = header?.querySelector(".research-signature");
+if (signature) {
+  const traces = ["M6 8h10l9 9h7", "M3 27h27", "M6 46h10l9-9h7"];
+  const pins = traces.map((path, index) => `
+    <path d="${path}" stroke="#62c8bd" stroke-width="2"/>
+    <path class="signal" pathLength="100" d="${path}" style="--track:${index}"/>`).join("");
+  signature.innerHTML = `
+    <svg viewBox="0 0 96 54" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <defs>
+        <g id="vision-pins" fill="#92edda">
+          <circle cx="6" cy="8" r="3"/><circle cx="3" cy="27" r="3"/><circle cx="6" cy="46" r="3"/>
+        </g>
+        <g id="vision-grid" transform="matrix(1 .55 -1 .55 48 7.75)">
+          <path d="M0 0h4v4H0zM5.5 0h4v4h-4zM0 5.5h4v4H0zM11 5.5h4v4h-4zM5.5 11h4v4h-4zM11 11h4v4h-4z"/>
+          <path fill="currentColor" d="M11 0h4v4h-4zM5 5h5v5H5zM0 11h4v4H0z"/>
+        </g>
+      </defs>
+      <g class="signal-in">${pins}<use href="#vision-pins"/></g>
+      <g class="signal-out" transform="translate(96 0) scale(-1 1)">${pins}<use href="#vision-pins"/></g>
+      <g stroke-width="2.25" fill="#80e6d2" color="#80e6d2">
+        <path d="M48 26 70 38 48 50 26 38Z" fill="#103f48" stroke="#46afa8"/>
+        <use href="#vision-grid" y="22" opacity=".36"/>
+        <path d="M48 15 70 27 48 39 26 27Z" fill="#104c50" stroke="#67d5c5"/>
+        <use href="#vision-grid" y="11" opacity=".6"/>
+        <path d="M48 4 70 16 48 28 26 16Z" fill="#0d333b" stroke="#9ff5e0"/>
+        <use href="#vision-grid" class="signal-pixels" color="#ffbd66"/>
+      </g>
+    </svg>`;
+}
+
+// Use the original English title for a shared, language-independent link.
+function paperAnchor(title) {
+  return "paper-" + title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "");
+}
+
+const researchButton = document.querySelector(".research-trigger");
+if (researchButton) {
+  const home = header.querySelector(".brand").href;
+  const indexURL = new URL("research-index.js?v=2", document.currentScript.src);
+  const label = (en, ne) => isNepali ? ne : en;
+  const normalize = value => value.normalize("NFC").toLowerCase()
+    .replace(/[०-९]/g, d => "०१२३४५६७८९".indexOf(d))
+    .replace(/[‐‑–—-]/g, " ");
+  const highlights = ["ocspruner", "road-surface", "field-lidar", "arm", "facial-expressions"];
+  const demos = { LAVIC: "lavic-demo", OCSPruner: "inference", LAASP: "laasp", GeoBASP: "geobasp", DCAP: "dcap" };
+  const dialog = document.createElement("dialog");
+  dialog.className = "research-search";
+  dialog.setAttribute("aria-labelledby", "research-label");
+  dialog.innerHTML = `
+    <form method="dialog">
+      <div class="research-heading">
+        <label id="research-label" for="research-query"></label>
+        <button type="submit">×</button>
+      </div>
+      <input type="search" id="research-query" autocomplete="off" aria-controls="research-results" autofocus>
+    </form>
+    <p role="status"></p>
+    <div class="research-results" id="research-results"></div>`;
+  document.body.append(dialog);
+  dialog.querySelector("label").textContent = researchButton.getAttribute("aria-label");
+  dialog.querySelector("button").setAttribute("aria-label", label("Close search", "खोज बन्द गर्नुहोस्"));
+  const input = dialog.querySelector("input");
+  input.placeholder = label("Try LAVIC, LiDAR or stereo", "LAVIC, LiDAR वा धानखेत");
+  const status = dialog.querySelector("[role=status]");
+  const results = dialog.querySelector(".research-results");
+  let records;
+  let loading = false;
+
+  function showMatches() {
+    if (!records) return;
+    const words = normalize(input.value).split(/\s+/).filter(Boolean);
+    const matches = words.length
+      ? records.filter(row => words.every(word => row.key.includes(word)))
+      : highlights.map(id => records.find(row => row.id === id)).filter(Boolean);
+    if (!words.length) {
+      status.textContent = label("Featured projects", "प्रमुख परियोजना");
+    } else if (matches.length) {
+      status.textContent = label(matches.length + (matches.length === 1 ? " result" : " results"), nepaliDigits(matches.length) + " नतिजा");
+    } else {
+      status.textContent = label("No matches. Try another topic or author.", "नतिजा भेटिएन। अर्को विषय वा लेखकको नाम खोज्नुहोस्।");
+    }
+    results.replaceChildren();
+    for (const record of matches) {
+      const a = document.createElement("a");
+      const meta = document.createElement("small");
+      const title = document.createElement("strong");
+      title.textContent = isNepali ? record.ne : record.en;
+      if (record.id) {
+        const demo = record.id === "ocspruner" && Object.keys(demos).find(name => words.includes(name.toLowerCase()));
+        const section = demo ? "#" + demos[demo] : "";
+        a.href = new URL(record.url + section, home);
+        meta.textContent = label("Project", "परियोजना");
+        if (demo) meta.textContent += " · " + demo;
+      } else {
+        a.href = new URL("publications.html#" + paperAnchor(record.en), home);
+        const type = record.type === "preprint" ? label("Preprint", "प्रिप्रिन्ट") : label("Paper", "शोधपत्र");
+        const year = record.venue.match(/\b(?:19|20)\d\d\b/)?.[0];
+        meta.textContent = [type, record.alias, isNepali && year ? nepaliDigits(year) : year].filter(Boolean).join(" · ");
+      }
+      a.append(meta, title);
+      results.append(a);
+    }
+    results.scrollTop = 0;
+  }
+
+  // A classic script also works when opening a local page directly from disk.
+  function loadRecords() {
+    if (loading) return;
+    loading = true;
+    status.textContent = label("Loading research…", "अनुसन्धानका विवरण लोड हुँदै छन्…");
+    const script = document.createElement("script");
+    script.src = indexURL;
+    script.onload = () => {
+      loading = false;
+      records = window.RESEARCH_INDEX.map(row => ({
+        ...row, key: normalize([row.en, row.ne, row.tags, row.alias, row.venue].join(" ")),
+      }));
+      showMatches();
+    };
+    script.onerror = () => {
+      loading = false;
+      script.remove();
+      status.textContent = label("Search could not load. Reopen to retry.", "खोज लोड हुन सकेन। फेरि खोल्नुहोस्।");
+      results.replaceChildren();
+      for (const item of siteNav.querySelectorAll('a[href$="projects.html"], a[href$="publications.html"]')) {
+        const link = document.createElement("a");
+        link.href = item.href;
+        link.textContent = item.textContent;
+        results.append(link);
+      }
+    };
+    document.head.append(script);
+  }
+
+  function openResearch() {
+    if (document.querySelector("dialog[open]")) return;
+    if (siteNav.classList.contains("open")) navToggle.click();
+    input.value = "";
+    if (records) showMatches();
+    else loadRecords();
+    dialog.showModal();
+    input.focus();
+    results.scrollTop = 0;
+  }
+  researchButton.hidden = false;
+  researchButton.addEventListener("click", openResearch);
+  input.addEventListener("input", showMatches);
+  document.addEventListener("keydown", event => {
+    if (event.key !== "/" || event.repeat || event.defaultPrevented || event.isComposing ||
+        event.ctrlKey || event.altKey || event.metaKey || document.querySelector("dialog[open]") ||
+        event.target.isContentEditable || event.target.closest("input, textarea, select, [role=textbox]")) return;
+    event.preventDefault();
+    openResearch();
+  });
+  dialog.addEventListener("keydown", event => {
+    if (event.isComposing) return;
+    const current = event.target.closest(".research-results a");
+    if (event.key === "Escape") {
+      event.preventDefault();
+      event.stopPropagation();
+      dialog.close();
+    } else if (event.key === "Enter" && event.target === input) {
+      event.preventDefault();
+      results.firstElementChild?.click();
+    } else if (current || event.target === input) {
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        (current?.nextElementSibling || results.firstElementChild)?.focus();
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        (current ? current.previousElementSibling || input : results.lastElementChild)?.focus();
+      }
+    }
+  });
+  results.addEventListener("click", event => {
+    if (event.target.closest("a")) dialog.close();
+  });
+  dialog.addEventListener("click", event => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) {
+      dialog.close();
     }
   });
 }
@@ -201,7 +409,7 @@ if (siteNav) {
   document.body.appendChild(quickMenu);
   document.body.classList.add("has-quick-menu");
 
-  const desktopQuery = window.matchMedia("(min-width: 901px)");
+  const desktopQuery = window.matchMedia("(min-width: 961px)");
   const quickMenuPositionKey = "deepak-quick-menu-position-v1";
   const quickMenuMargin = 12;
 
@@ -343,6 +551,8 @@ if (siteNav) {
 
 const filterButtons = document.querySelectorAll(".filter-button");
 const publicationList = document.querySelector("[data-publication-list]");
+const reportList = document.querySelector("[data-report-list]");
+const publicationRecords = new Map();
 const newsToggle = document.querySelector("[data-news-toggle]");
 const newsList = document.querySelector("[data-news-list]");
 const experienceToggle = document.querySelector("[data-experience-toggle]");
@@ -395,10 +605,9 @@ const thumbnailSrc = (imagePath) => {
   return `${dir}/thumbs/${file}`;
 };
 
-const nepaliVenue = (venue) => nepaliDigits(venue)
+// Keep identifiers copyable in both languages.
+const nepaliVenue = (venue) => venue.replace(/arXiv:\d+\.\d+|\d+/g, value => value.startsWith("arXiv:") ? value : nepaliDigits(value))
   .replace("Accepted for publication", "प्रकाशनका लागि स्वीकृत")
-  .replace("Submitted", "पेस गरिएको")
-  .replace("DOI pending", "DOI आउन बाँकी")
   .replace("Published online", "अनलाइन प्रकाशित")
   .replace("Open Access", "निःशुल्क पढ्न मिल्छ")
   .replace(/\bJournal(?=\s*\/|$)/, "जर्नल")
@@ -432,17 +641,19 @@ const renderPublicationCard = (publication) => {
       if (link.type === "project") {
         return `<a href="${escapeHtml(link.url)}"><span class="action-icon ${iconClass}"></span>${escapeHtml(label)}</a>`;
       }
-      return `<a href="${escapeHtml(link.url)}" target="_blank" rel="noopener"><span class="action-icon ${iconClass}"></span>${escapeHtml(label)}</a>`;
+      const url = link.url.startsWith("assets/") ? imagePrefix + link.url : link.url;
+      return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener"><span class="action-icon ${iconClass}"></span>${escapeHtml(label)}</a>`;
     })
     .join("");
 
   const details = publication.detailsHtml
     ? `<details class="pub-details">
-        <summary>${isNepali ? "थप जानकारी (अंग्रेजीमा)" : "Paper details"}</summary>
+        <summary>${isNepali ? "थप जानकारी (अंग्रेजीमा)" : publication.type === "preprint" ? "Preprint details" : "Paper details"}</summary>
         <div class="pub-details-body" lang="en">${isNepali ? '<p class="source-language-note" lang="ne">तलको विवरण मूल शोधपत्रकै भाषामा छ।</p>' : ""}${publication.detailsHtml}</div>
       </details>`
     : "";
 
+  const heading = publication.type === "preprint" ? "h3" : "h2";
   return `
     <article class="publication-card" data-topic="${escapeHtml(publication.topic)}" data-type="${escapeHtml(publication.type)}">
       <div class="pub-visual">
@@ -450,7 +661,7 @@ const renderPublicationCard = (publication) => {
         ${visual}
       </div>
       <div class="pub-body">
-        <h2>${escapeHtml(localizedTitle)}</h2>
+        <${heading}>${escapeHtml(localizedTitle)}</${heading}>
         ${isNepali && localizedTitle !== publication.title ? `<p class="pub-original-title" lang="en">${escapeHtml(publication.title)}</p>` : ""}
         <div class="pub-summary-row">
           <p>${escapeHtml(summary)}</p>
@@ -460,9 +671,10 @@ const renderPublicationCard = (publication) => {
     </article>`;
 };
 
-if (publicationList && Array.isArray(window.PUBLICATIONS)) {
-  publicationList.innerHTML = window.PUBLICATIONS.map(renderPublicationCard).join("");
-  publicationList.querySelectorAll(".publication-card").forEach((card) => {
+function renderPublicationList(list, records) {
+  list.innerHTML = records.map(renderPublicationCard).join("");
+  list.querySelectorAll(".publication-card").forEach((card, index) => {
+    publicationRecords.set(card, records[index]);
     // Keep the full affiliation markers in the details, with a short byline above.
     const authors = card.querySelector(".author-list");
     if (!authors) return;
@@ -473,6 +685,13 @@ if (publicationList && Array.isArray(window.PUBLICATIONS)) {
     byline.querySelectorAll("sup, .corresponding-note").forEach((node) => node.remove());
     card.querySelector(".pub-summary-row").before(byline);
   });
+}
+
+if (publicationList && Array.isArray(window.PUBLICATIONS)) {
+  renderPublicationList(publicationList, window.PUBLICATIONS.filter((paper) => paper.type !== "preprint"));
+  if (reportList) {
+    renderPublicationList(reportList, window.PUBLICATIONS.filter((paper) => paper.type === "preprint"));
+  }
 }
 
 const NEWS_VISIBLE_COUNT = 4;
@@ -557,10 +776,8 @@ if (newsToggle) {
       newsExtraItems.forEach((item) => {
         item.hidden = expanded;
       });
+      newsToggle.textContent = expanded ? newsToggle.dataset.moreLabel : newsToggle.dataset.lessLabel;
       if (expanded) keepToggleVisible(newsToggle);
-      newsToggle.textContent = isNepali
-        ? (expanded ? "थप हेर्नुहोस्" : "कम देखाउनुहोस्")
-        : (expanded ? "See more" : "Less");
     });
   } else {
     newsToggle.hidden = true;
@@ -630,16 +847,21 @@ if (lightboxTriggers.length) {
 const search = document.querySelector("[data-publication-search]");
 const typeFilter = document.querySelector("[data-publication-type]");
 const additionalPapers = document.querySelector("#additional-papers");
-if (search && publicationList && additionalPapers) {
+const technicalReports = document.querySelector("#technical-reports");
+if (search && typeFilter && publicationList && additionalPapers) {
   const cards = [...publicationList.querySelectorAll(".publication-card")];
   const archive = [...additionalPapers.querySelectorAll(".other-pub-list > li")];
+  const reports = reportList ? [...reportList.querySelectorAll(".publication-card")] : [];
+  const reportJump = document.querySelector("[data-report-jump]");
   const count = document.querySelector("[data-publication-count]");
   const empty = document.querySelector("[data-publication-empty]");
   const normalizeSearch = (text) =>
     text.normalize("NFC").toLocaleLowerCase()
       .replace(/[०-९]/g, (digit) => "०१२३४५६७८९".indexOf(digit));
-  const entries = [...cards, ...archive].map((element, index) => {
-    const paper = window.PUBLICATIONS[index];
+  const entries = [...cards, ...archive, ...reports].map((element) => {
+    const paper = publicationRecords.get(element);
+    const title = paper?.title || element.querySelector(".other-pub-original, strong[data-title-ne]").textContent.trim();
+    element.id = paperAnchor(title);
     const translated = paper
       ? [window.PUBLICATION_TITLES_NE?.[paper.title], window.PUBLICATION_SUMMARIES_NE?.[paper.title], paper.summary, paper.venue]
       : [element.querySelector("[data-title-ne]")?.dataset.titleNe];
@@ -650,8 +872,8 @@ if (search && publicationList && additionalPapers) {
         .replace(/deepak ghimire|दीपक घिमिरे/g, "deepak ghimire दीपक घिमिरे"),
     };
   });
-  // Number the full list once, so filtering preserves each paper's original position.
-  entries.forEach(({ element }, index) => {
+  // Number the papers once, so filters preserve their positions.
+  [...cards, ...archive].forEach((element, index) => {
     const number = document.createElement("span");
     const label = String(index + 1).padStart(2, "0");
     number.className = "publication-number";
@@ -660,12 +882,14 @@ if (search && publicationList && additionalPapers) {
   });
   const clear = document.querySelector("[data-clear-filters]");
   const topicNames = Array.from(filterButtons, (button) => button.dataset.filter);
+  const typeNames = Array.from(typeFilter.options, (option) => option.value);
+  const totalPapers = cards.length + archive.length;
   let topic;
   const readFilters = () => {
     const params = new URLSearchParams(location.search);
     topic = topicNames.includes(params.get("topic")) ? params.get("topic") : "all";
     search.value = params.get("q") || "";
-    typeFilter.value = ["journal", "conference"].includes(params.get("type")) ? params.get("type") : "all";
+    typeFilter.value = typeNames.includes(params.get("type")) ? params.get("type") : "all";
     updatePublications();
   };
 
@@ -679,16 +903,23 @@ if (search && publicationList && additionalPapers) {
     });
     const visibleCards = cards.filter((card) => !card.hidden).length;
     const visibleArchive = archive.filter((paper) => !paper.hidden).length;
-    const visibleCount = visibleCards + visibleArchive;
+    const visiblePapers = visibleCards + visibleArchive;
+    const visibleReports = reports.filter((report) => !report.hidden).length;
     publicationList.hidden = visibleCards === 0;
     additionalPapers.hidden = visibleArchive === 0;
-    const allVisible = visibleCount === entries.length;
-    count.textContent = isNepali
-      ? (allVisible
-        ? `${nepaliDigits(entries.length)} शोधपत्र`
-        : `${nepaliDigits(entries.length)} मध्ये ${nepaliDigits(visibleCount)} शोधपत्र`)
-      : (allVisible ? `${entries.length} papers` : `${visibleCount} of ${entries.length} papers`);
-    empty.hidden = visibleCount > 0;
+    if (technicalReports) technicalReports.hidden = visibleReports === 0;
+    if (reportJump) reportJump.hidden = visibleReports === 0;
+    const paperCount = isNepali
+      ? `${visiblePapers === totalPapers ? "" : `${nepaliDigits(totalPapers)} मध्ये `}${nepaliDigits(visiblePapers)} शोधपत्र`
+      : `${visiblePapers === totalPapers ? visiblePapers : `${visiblePapers} of ${totalPapers}`} papers`;
+    const reportCount = isNepali
+      ? `${nepaliDigits(visibleReports)} प्राविधिक प्रतिवेदन वा प्रिप्रिन्ट`
+      : `${visibleReports} ${visibleReports === 1 ? "report or preprint" : "reports or preprints"}`;
+    count.textContent = [
+      selectedType === "preprint" || (visiblePapers === 0 && visibleReports > 0) ? "" : paperCount,
+      visibleReports || selectedType === "preprint" ? reportCount : "",
+    ].filter(Boolean).join(" · ");
+    empty.hidden = visiblePapers + visibleReports > 0;
     clear.hidden = !search.value && topic === "all" && selectedType === "all";
     filterButtons.forEach((item) => {
       const active = item.dataset.filter === topic;
@@ -718,6 +949,14 @@ if (search && publicationList && additionalPapers) {
   search.addEventListener("input", updatePublications);
   typeFilter?.addEventListener("change", updatePublications);
   readFilters();
+  // Following a result on this same page may target a paper hidden by local filters.
+  window.addEventListener("hashchange", () => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.hidden && target.id.startsWith("paper-")) {
+      clear.click();
+      target.scrollIntoView();
+    }
+  });
   window.addEventListener("pageshow", (event) => {
     if (event.persisted && location.protocol !== "file:") readFilters();
   });

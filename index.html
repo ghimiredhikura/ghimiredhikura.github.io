@@ -5,21 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Deepak Ghimire, Ph.D. - Computer vision, edge AI, robotics, autonomous systems, ADAS, and efficient machine learning.">
   <title>Deepak Ghimire, Ph.D. - Computer Vision, Edge AI, Robotics, and Autonomous Systems</title>
-  <link rel="stylesheet" href="assets/css/styles.css?v=7">
-  <link rel="stylesheet" href="assets/css/redesign.css?v=97">
+  <link rel="stylesheet" href="assets/css/styles.css?v=8">
+  <link rel="stylesheet" href="assets/css/redesign.css?v=98">
   <link rel="stylesheet" href="assets/css/research-feature.css?v=4">
+  <link rel="stylesheet" href="assets/css/homepage.css?v=7">
+  <link rel="stylesheet" href="assets/css/header.css?v=3">
 </head>
-<body>
+<body class="home-page">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Deepak Ghimire, Ph.D. home">
-      <span class="brand-mark"><img src="assets/images/deepak-portrait.jpg" alt="" width="43" height="43"></span>
-      <span>Deepak Ghimire, Ph.D.</span>
-    </a>
-    <span class="language-switch" role="group" aria-label="Language"><a class="active-lang" href="index.html" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a><span aria-hidden="true">|</span><a href="ne/index.html" lang="ne" hreflang="ne">नेपाली</a></span>
-    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
-      <span></span><span></span><span></span>
-    </button>
+    <a class="research-signature" href="index.html#research-identity" aria-label="Explore research areas" title="Explore research areas">DG</a>
+    <a class="brand" href="index.html" aria-label="Deepak Ghimire home">Deepak Ghimire</a>
+    <div class="header-tools">
+      <button class="research-trigger" type="button" aria-label="Search projects and papers" aria-haspopup="dialog" aria-keyshortcuts="/" hidden>
+        <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <span>Search</span><kbd aria-hidden="true">/</kbd>
+      </button>
+      <span class="language-switch" role="group" aria-label="Language"><a class="active-lang" href="index.html" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a><a href="ne/index.html" lang="ne" hreflang="ne">नेपाली</a></span>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    </div>
     <nav id="site-nav" class="site-nav" aria-label="Main menu">
       <a class="active" aria-current="page" href="index.html">Home</a>
       <a href="projects.html">Projects</a>
@@ -31,16 +35,27 @@
   </header>
 
   <main id="main-content" tabindex="-1">
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">Computer vision · Edge AI · Robotics</p>
-        <h1>Building practical AI systems using images, video, sensors, and other data.</h1>
-        <p class="hero-text">I’m Deepak Ghimire, Ph.D., a senior research engineer working across computer vision, machine learning, and data analysis. I use images, sensor readings, and other data to develop practical systems for robotics, autonomous vehicles, agriculture, and healthcare.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="publications.html"><span class="button-label-long">Explore my research</span><span class="button-label-short">Publications</span><span aria-hidden="true">↗</span></a>
-          <a class="button secondary" href="#contact"><span class="button-label-long">Get in touch</span><span class="button-label-short">Contact</span></a>
+    <section class="home-hero home-full-width" aria-labelledby="home-title">
+      <div class="home-hero-copy">
+        <nav class="home-topics" aria-label="Explore projects by topic">
+          <a href="projects.html#perception">Computer Vision</a>
+          <a href="projects.html#benchmarks">Edge AI</a>
+          <a href="projects.html#conveyor">Robotics</a>
+          <a href="projects.html#tractor">Autonomous Systems</a>
+        </nav>
+        <div class="home-identity">
+          <h1 id="home-title">Deepak Ghimire, Ph.D.</h1>
+          <p class="home-role">Senior Research Engineer</p>
+          <p class="home-institute">Korea Electronics Technology Institute (KETI)</p>
+        </div>
+        <div class="home-bio">
+          <p>I’m a researcher and engineer with over 15 years of experience in computer vision, machine learning and applied AI. My work focuses on visual perception, efficient AI for edge devices, robotics and autonomous systems. I also explore applications of AI in agriculture, healthcare and intelligent transportation.</p>
+          <p>Throughout my career, I’ve combined academic research, university teaching and industry-focused development, bringing research ideas into practical applications.</p>
+        </div>
+        <div class="home-hero-actions">
+          <a class="button primary" href="publications.html">Publications <span aria-hidden="true">→</span></a>
           <details class="cv-download-menu">
-            <summary class="button secondary"><span class="button-label-long">View CV</span><span class="button-label-short">View CV</span></summary>
+            <summary class="button secondary">View CV</summary>
             <div class="cv-download-options">
               <a href="assets/docs/deepak-ghimire-short-cv.pdf?v=20261225" target="_blank" rel="noopener">
                 <strong>Short CV</strong>
@@ -52,85 +67,60 @@
               </a>
             </div>
           </details>
-        </div>
-        <div class="hero-assurance" aria-label="Professional profile">
-          <span><strong>Senior Research Engineer</strong>Korea Electronics Technology Institute (KETI), Korea</span>
-          <span><strong>Ph.D. in CSE</strong>Jeonbuk National University, Korea</span>
+          <a class="button secondary" href="contact.html">Contact</a>
         </div>
       </div>
-      <div class="hero-visual" aria-label="Portrait of Deepak Ghimire">
-        <div class="portrait-frame">
-          <img src="assets/images/deepak-portrait.jpg" alt="Deepak Ghimire">
-        </div>
-        <div class="portrait-caption"><strong>Deepak Ghimire, Ph.D.</strong><span>Research engineer · Computer vision &amp; AI</span></div>
-      </div>
-      <a class="scroll-cue" href="#metrics" aria-label="Scroll to profile metrics">
-        <span class="scroll-line" aria-hidden="true"></span>
-        <span>Scroll</span>
-        <span class="scroll-dot" aria-hidden="true"></span>
-      </a>
+      <figure class="home-portrait">
+        <div><img src="assets/images/deepak-portrait.jpg" alt="Deepak Ghimire, Ph.D." width="401" height="465" fetchpriority="high"></div>
+        <figcaption><svg width="15" height="18" viewBox="0 0 16 20" fill="none" aria-hidden="true"><path d="M8 18Q1 10 1 8a7 7 0 1114 0q0 2-7 10Z" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>Jeonju, South Korea</figcaption>
+      </figure>
     </section>
 
-    <section id="metrics" class="metrics-band" aria-label="Professional metrics">
-      <div>
-        <strong>15+ years</strong>
-        <span>Research and engineering</span>
-      </div>
-      <a href="https://scholar.google.com/citations?user=pkJSvXwAAAAJ&amp;hl=en" target="_blank" rel="noopener">
-        <strong>&gt; 2,100</strong>
-        <span>Google Scholar citations</span>
-      </a>
-      <a href="https://scholar.google.com/citations?user=pkJSvXwAAAAJ&amp;hl=en" target="_blank" rel="noopener">
-        <strong>58</strong>
-        <span>Scholar articles</span>
-      </a>
-      <a href="https://scholar.google.com/citations?user=pkJSvXwAAAAJ&amp;hl=en" target="_blank" rel="noopener">
-        <strong>20</strong>
-        <span>Google Scholar h-index</span>
-      </a>
-      <a href="https://www.webofscience.com/wos/author/record/W-2826-2019" target="_blank" rel="noopener">
-        <strong>60+</strong>
-        <span>Verified peer reviews</span>
-      </a>
-      <div>
-        <strong>4</strong>
-        <span>Languages</span>
-      </div>
+    <section id="metrics" class="home-metrics home-full-width" aria-label="Research metrics">
+      <dl>
+        <div><dt>Years in research</dt><dd>15+</dd></div>
+        <div><dt>Scholar articles</dt><dd>58</dd></div>
+        <div><dt>Citations</dt><dd>2,142</dd></div>
+        <div><dt>h-index</dt><dd>20</dd></div>
+      </dl>
+      <p><a href="https://scholar.google.com/citations?user=pkJSvXwAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar metrics <span aria-hidden="true">↗</span></a> · 9 December 2026</p>
     </section>
 
-    <nav class="page-sections" aria-label="On this page">
+    <nav class="page-sections home-full-width" aria-label="On this page">
       <a href="#featured-research">Featured research</a>
       <a href="#recent-news">Recent news</a>
       <a href="#research-identity">Research areas</a>
       <a href="#independent-projects">Independent projects</a>
       <a href="#experience">Experience</a>
       <a href="#credentials">Education &amp; skills</a>
-      <a href="#contact">Contact</a>
+      <a href="#journey">My journey</a>
     </nav>
 
     <section id="featured-research" class="research-feature" aria-labelledby="featured-research-title">
       <div>
         <p class="section-kicker">Featured Research · 2022–2027</p>
         <h2 id="featured-research-title">Smaller neural networks for real devices</h2>
-        <p class="research-feature-summary">This research develops ways to choose which parts of a vision model to remove and when to remove them. It measures the gains on Jetson hardware and checks what smaller models still recover from stereo road images and satellite imagery of Nepal.</p>
+        <p class="research-feature-summary">LAASP uses training loss to choose which filters to remove. OCSPruner identifies when to prune and measures the speedup on Jetson. LAVIC reduces the visual input to language models.</p>
         <p class="research-feature-latest"><strong>Accepted at ICLR 2027</strong> <a href="case-studies/structured-pruning.html#lavic-demo">LAVIC compresses the visual input to language models <span aria-hidden="true">→</span></a></p>
-        <a class="research-feature-action" href="case-studies/structured-pruning.html">Explore the research and demos <span aria-hidden="true">→</span></a>
+        <a class="research-feature-action home-text-link" href="case-studies/structured-pruning.html">Explore the research and demos <span aria-hidden="true">→</span></a>
       </div>
       <div class="prune-feature-visual">
+        <a class="prune-feature-frame" href="case-studies/structured-pruning.html#lavic-demo">
+          <div class="home-feature-figure"><img src="assets/images/iclr-2027-lavic.webp" width="750" height="302" loading="lazy" decoding="async" alt="Published comparison of how LAVIC groups visual evidence"></div>
+          <span><strong>LAVIC <span class="research-venue">ICLR 2027</span></strong><small>Which visual evidence to keep</small></span>
+        </a>
+        <a class="prune-feature-frame" href="case-studies/structured-pruning.html#laasp">
+          <div class="laasp-result">
+            <span class="laasp-result-model" lang="en">ResNet-50 · ImageNet</span>
+            <span class="laasp-result-bar" aria-hidden="true"></span>
+            <b>42.3% fewer FLOPs</b>
+            <span class="laasp-result-accuracy">Top-5 accuracy: 93.14% → 92.81%</span>
+          </div>
+          <span><strong>LAASP</strong><span class="research-venue laasp-venue">Image and Vision Computing · 2023</span><small>Loss-guided filter pruning</small></span>
+        </a>
         <a class="prune-feature-frame prune-feature-main" href="case-studies/structured-pruning.html#inference">
           <img src="assets/images/projects/pruning/ocspruner-stability.webp" width="1200" height="880" loading="lazy" decoding="async" alt="OCSPruner’s published stability curves with and without regularization">
-          <span><strong>OCSPruner</strong><small>When to prune</small></span>
-        </a>
-        <a class="prune-feature-frame" href="case-studies/structured-pruning.html#lavic-demo">
-          <img src="assets/images/iclr-2027-lavic.webp" width="750" height="302" loading="lazy" decoding="async" alt="Published comparison of how LAVIC groups visual evidence">
-          <span><strong>LAVIC</strong><small>Which visual evidence to keep</small></span>
-        </a>
-        <a class="prune-feature-frame" href="case-studies/structured-pruning.html#applications">
-          <div class="prune-feature-geo">
-            <img src="assets/images/projects/pruning/geo-input.webp" width="225" height="225" loading="lazy" decoding="async" alt="Sentinel-2 input from the Koshi Basin">
-            <img src="assets/images/projects/pruning/geo-25.webp" width="225" height="225" loading="lazy" decoding="async" alt="Predicted landslides in magenta on the same image">
-          </div>
-          <span><strong>GeoBASP</strong><small>What a smaller model still sees</small></span>
+          <span><strong>OCSPruner <span class="research-venue">WACV 2026</span></strong><small>When to prune</small></span>
         </a>
       </div>
     </section>
@@ -140,16 +130,15 @@
         <p class="section-kicker">Recent News</p>
       </div>
       <div class="news-card">
-        <div class="news-list" data-news-list></div>
+        <div id="homepage-news" class="news-list" data-news-list></div>
         <noscript>Enable JavaScript to view recent news.</noscript>
-        <button class="news-toggle" type="button" data-news-toggle aria-expanded="false">See more</button>
+        <button class="home-disclosure home-disclosure-section" type="button" data-news-toggle data-more-label="More news" data-less-label="Show fewer updates" aria-expanded="false" aria-controls="homepage-news">More news</button>
       </div>
     </section>
 
     <section id="research-identity" class="section-grid">
       <div>
-        <p class="section-kicker">Research Identity</p>
-        <h2>Practical AI, grounded in perception.</h2>
+        <h2>Research areas</h2>
       </div>
       <div class="focus-grid">
         <article class="focus-card focus-card-visual">
@@ -160,6 +149,10 @@
               <img src="assets/images/2dand3dperception.webp" alt="2D and 3D perception visual" loading="lazy" decoding="async">
             </button>
           </div>
+          <div class="research-links">
+            <a href="case-studies/laspi.html">Stereo depth <span aria-hidden="true">→</span></a>
+            <a href="projects.html#lidar">LiDAR detection <span aria-hidden="true">→</span></a>
+          </div>
         </article>
         <article class="focus-card focus-card-visual">
           <h3>Efficient Edge AI</h3>
@@ -168,6 +161,10 @@
             <button class="focus-image-button" type="button" data-full-image="assets/images/efficient_edge.webp" data-image-title="Efficient Edge AI" aria-label="Expand efficient edge AI visual">
               <img src="assets/images/efficient_edge.webp" alt="Efficient edge AI visual" loading="lazy" decoding="async">
             </button>
+          </div>
+          <div class="research-links">
+            <a href="case-studies/structured-pruning.html">Model compression <span aria-hidden="true">→</span></a>
+            <a href="case-studies/arm-vision.html#compare">Compare boards <span aria-hidden="true">→</span></a>
           </div>
         </article>
         <article class="focus-card focus-card-visual">
@@ -178,6 +175,10 @@
               <img src="assets/images/robot_autonomy.webp" alt="Robotics and autonomy visual" loading="lazy" decoding="async">
             </button>
           </div>
+          <div class="research-links">
+            <a href="projects.html#conveyor">Robot picking <span aria-hidden="true">→</span></a>
+            <a href="projects.html#tractor">Tractor guidance <span aria-hidden="true">→</span></a>
+          </div>
         </article>
         <article class="focus-card focus-card-visual">
           <h3>Agriculture and Healthcare AI</h3>
@@ -186,6 +187,10 @@
             <button class="focus-image-button" type="button" data-full-image="assets/images/agri_health_ai.webp" data-image-title="Agriculture and Healthcare AI" aria-label="Expand agriculture and healthcare AI visual">
               <img src="assets/images/agri_health_ai.webp" alt="Agriculture and healthcare AI visual" loading="lazy" decoding="async">
             </button>
+          </div>
+          <div class="research-links">
+            <a href="publications.html?topic=agri">Agriculture papers <span aria-hidden="true">→</span></a>
+            <a href="publications.html?topic=health">Healthcare papers <span aria-hidden="true">→</span></a>
           </div>
         </article>
       </div>
@@ -219,7 +224,7 @@
           </div>
           <div class="project-footer">
             <p class="project-role">Creator &amp; Developer</p>
-            <a class="project-visit" href="https://sajilodesk.com/en/" hreflang="en" target="_blank" rel="noopener">Visit website <span aria-hidden="true">↗</span></a>
+            <a class="home-text-link" href="https://sajilodesk.com/en/" hreflang="en" target="_blank" rel="noopener">Visit website <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </article>
@@ -227,10 +232,9 @@
 
     <section class="timeline-section" id="experience">
       <div class="section-heading">
-        <p class="section-kicker">Experience</p>
-        <h2>Academic depth with industry-facing delivery.</h2>
+        <h2>Professional experience</h2>
       </div>
-      <div class="timeline">
+      <div id="career-timeline" class="timeline">
         <article>
           <div class="timeline-meta">
             <span class="timeline-date">Jul 2024 - Present</span>
@@ -241,7 +245,7 @@
           <p class="timeline-org">Korea Electronics Technology Institute (KETI)</p>
           <div class="timeline-summary-row"><p>Lead computer vision and edge-AI R&amp;D for robotics, agriculture, and safety systems.</p>
           <details>
-            <summary>Expand</summary>
+            <summary class="home-disclosure"><span class="show-role-details">See details</span><span class="hide-role-details">Hide details</span></summary>
             <ul>
               <li>Develop RGB/thermal fire and smoke perception for firefighting vehicles, combining detection with temporal verification to reduce false alarms.</li>
               <li>Develop oriented detection and tracking for delta-robot conveyor picking; explore visual prompts for new products without detector retraining.</li>
@@ -262,7 +266,7 @@
           <p class="timeline-org">Soongsil University</p>
           <div class="timeline-summary-row"><p>Developed efficient deep learning methods for edge computing; taught computer vision and deep learning; supervised graduate research.</p>
           <details>
-            <summary>Expand</summary>
+            <summary class="home-disclosure"><span class="show-role-details">See details</span><span class="hide-role-details">Hide details</span></summary>
             <ul>
               <li>Worked on one-shot structured pruning and dataset compression to optimize model performance and resource use.</li>
               <li>Taught Computer Vision and Deep Learning with OpenCV and Python Programming for Image Processing.</li>
@@ -281,7 +285,7 @@
           <p class="timeline-org">BeEmotion.ai</p>
           <div class="timeline-summary-row"><p>Benchmarked edge-AI inference and developed in-car monitoring for driver and occupant behavior.</p>
           <details>
-            <summary>Expand</summary>
+            <summary class="home-disclosure"><span class="show-role-details">See details</span><span class="hide-role-details">Hide details</span></summary>
             <ul>
               <li>Compared nine inference engines for classification and face detection on Raspberry Pi 3B+/4B and NVIDIA Jetson Nano.</li>
               <li>Measured latency, accuracy, and memory use across operating systems and thread settings; worked with ONNX–TVM, AutoTVM, and multicore execution.</li>
@@ -300,7 +304,7 @@
           <p class="timeline-org">Korea Electronics Technology Institute (KETI)</p>
           <div class="timeline-summary-row"><p>Built ADAS, driver monitoring, pedestrian and vehicle detection, stereo depth, and 3D perception systems for real-world clients.</p>
           <details>
-            <summary>Expand</summary>
+            <summary class="home-disclosure"><span class="show-role-details">See details</span><span class="hide-role-details">Hide details</span></summary>
             <ul>
               <li>Developed vision-based ADAS algorithms for driver state monitoring, forward collision warning, and lane departure warning.</li>
               <li>Deployed algorithms into vehicle dashcam systems and Android phones.</li>
@@ -320,7 +324,7 @@
           <p class="timeline-org">Jeonbuk National University</p>
           <div class="timeline-summary-row"><p>Worked on face detection, recognition, facial emotion analysis, driver monitoring, color image enhancement, object detection, and tracking.</p>
           <details>
-            <summary>Expand</summary>
+            <summary class="home-disclosure"><span class="show-role-details">See details</span><span class="hide-role-details">Hide details</span></summary>
             <ul>
               <li>Contributed to M.Sc. and Ph.D. projects in vision-based technologies.</li>
               <li>Developed real-time traffic monitoring for illegal pedestrian crossing detection.</li>
@@ -339,7 +343,7 @@
           <p class="timeline-org">Simon Fraser University, Vision and Media Lab</p>
           <div class="timeline-summary-row"><p>Worked on facial expression analysis with geometric facial feature extraction and tracking techniques.</p>
           <details>
-            <summary>Expand</summary>
+            <summary class="home-disclosure"><span class="show-role-details">See details</span><span class="hide-role-details">Hide details</span></summary>
             <ul>
               <li>Conducted research at the Vision and Media Lab, School of Computing Science.</li>
               <li>Focused on facial landmark tracking and geometric feature extraction for expression analysis.</li>
@@ -357,7 +361,7 @@
           <p class="timeline-org">Lumbini Engineering College, Pokhara University</p>
           <div class="timeline-summary-row"><p>Taught programming, computer graphics, digital signal processing, and image processing with practical lab instruction.</p>
           <details>
-            <summary>Expand</summary>
+            <summary class="home-disclosure"><span class="show-role-details">See details</span><span class="hide-role-details">Hide details</span></summary>
             <ul>
               <li>Taught Object-Oriented Programming in C++, Computer Graphics, Digital Signal Processing, and Image Processing.</li>
               <li>Led hands-on lab sessions and coding-based practical classes.</li>
@@ -367,15 +371,14 @@
           </div>
         </article>
       </div>
-      <button class="news-toggle experience-toggle" type="button" data-experience-toggle data-more-label="See more" data-less-label="Show less" aria-expanded="false">See more</button>
+      <button class="home-disclosure home-disclosure-section" type="button" data-experience-toggle data-more-label="Earlier roles" data-less-label="Hide earlier roles" aria-expanded="false" aria-controls="career-timeline">Earlier roles</button>
     </section>
 
 
 
     <section class="credentials-section" id="credentials">
       <div class="section-heading">
-        <p class="section-kicker">Education, Academic Service &amp; Technical Skills</p>
-        <h2>Research training, academic service, and applied AI.</h2>
+        <h2>Education, skills &amp; service</h2>
       </div>
       <div class="two-column credentials-grid">
       <div class="panel">
@@ -437,7 +440,7 @@
           <div class="service-row">
             <span>Reviewer / Committee</span>
             <div class="service-tags">
-              <span>60+ peer reviews</span>
+              <a class="home-text-link" href="https://www.webofscience.com/wos/author/record/W-2826-2019" target="_blank" rel="noopener" aria-label="60+ peer reviews · View peer review record on Web of Science">60+ peer reviews <span aria-hidden="true">↗</span></a>
               <span>IWPR</span>
               <span>ICSIP</span>
             </div>
@@ -490,97 +493,22 @@
       </div>
     </section>
 
-    <section class="profiles">
-      <div>
-        <p class="section-kicker">Public Profiles</p>
-        <h2>Research presence and contact points.</h2>
-      </div>
-      <div class="profile-links">
-        <div class="profile-group">
-          <p class="profile-group-label">Academic Identity</p>
-          <div class="profile-group-grid academic-grid">
-            <a href="https://scholar.google.com/citations?user=pkJSvXwAAAAJ&hl=en" target="_blank" rel="noopener">
-              <img src="assets/images/google-scholar.webp" alt="">
-              <span>Google Scholar</span>
-            </a>
-            <a href="https://orcid.org/0000-0001-8940-8739" target="_blank" rel="noopener">
-              <img src="assets/images/ORCID_iD.svg" alt="">
-              <span>ORCID</span>
-            </a>
-            <a class="scopus-profile" href="https://www.scopus.com/authid/detail.uri?authorId=36835193600" target="_blank" rel="noopener">
-              <img src="assets/images/scopus.webp" alt="">
-              <span>Scopus</span>
-            </a>
-            <a href="https://www.webofscience.com/wos/author/record/W-2826-2019" target="_blank" rel="noopener">
-              <img src="assets/images/webofscience.webp" alt="">
-              <span>Web of Science</span>
-            </a>
-          </div>
-        </div>
-        <div class="profile-group">
-          <p class="profile-group-label">Professional Presence</p>
-          <div class="profile-group-grid professional-grid">
-            <a href="https://www.linkedin.com/in/ghimire-deepak" target="_blank" rel="noopener">
-              <img src="assets/images/LinkedIn_logo.svg" alt="">
-              <span>LinkedIn</span>
-            </a>
-            <a href="https://github.com/ghimiredhikura" target="_blank" rel="noopener">
-              <img src="assets/images/Octicons-mark-github.svg" alt="">
-              <span>GitHub</span>
-            </a>
-            <a href="https://www.researchgate.net/profile/Deepak-Ghimire" target="_blank" rel="noopener">
-              <img class="researchgate-logo" src="assets/images/ResearchGate_icon_SVG.svg" alt="">
-              <span>ResearchGate</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact-section" id="contact">
-      <div class="contact-intro">
-        <p class="section-kicker">Contact</p>
-        <h2>Let’s connect.</h2>
-        <p>For research collaboration, invited talks, academic service, consulting, or project discussion, send a short message here.</p>
-        <a class="consulting-note consulting-profile" href="https://www.upwork.com/freelancers/~01dba9c23f91603c59" target="_blank" rel="noopener">
-          <img class="upwork-logo" src="assets/images/Upwork-logo.svg" alt="Upwork">
-          <span>
-            <em>Consulting via Upwork</em>
-            <small>Verified profile · 24 jobs · 2,642 hours</small>
-          </span>
-        </a>
-      </div>
-      <form class="contact-form" action="https://formspree.io/f/mqeokgwp" method="POST">
-        <input type="hidden" name="_subject" value="New message from Deepak Ghimire website">
-        <label>
-          <span>Name</span>
-          <input type="text" name="name" autocomplete="name" required>
-        </label>
-        <label>
-          <span>Email</span>
-          <input type="email" name="email" autocomplete="email" required>
-        </label>
-        <label>
-          <span>Phone number <small>(optional)</small></span>
-          <input type="tel" name="phone" autocomplete="tel">
-        </label>
-        <label>
-          <span>Message</span>
-          <textarea name="message" rows="5" required></textarea>
-        </label>
-        <button class="button primary" type="submit">Send Message</button>
-      </form>
-    </section>
-
-    <section class="origin-band">
+    <section id="journey" class="origin-band home-journey" aria-labelledby="journey-title">
       <div class="origin-intro">
         <p class="section-kicker">My Journey</p>
-        <h2>Rooted in Arghakhanchi, Nepal; shaped by research across borders.</h2>
+        <h2 id="journey-title">Rooted in Arghakhanchi, Nepal; shaped by research across borders.</h2>
       </div>
       <div class="origin-copy">
         <p class="origin-lead">My path starts in <strong>Gairagoth, Dhikura</strong>, a hilly village setting in <strong>Arghakhanchi, Nepal</strong>, and continues through engineering study in Butwal, graduate research in Korea, and international work in AI, vision, robotics, and autonomous systems.</p>
         <p class="origin-footprint">Along the way, research visits, conferences, collaborations, and business work have taken me across <strong>Singapore, China, Canada, Korea, Japan, Belgium, Germany, and the USA</strong>.</p>
       </div>
+      <figure class="journey-map">
+        <iframe title="Google map showing the location of Gairagoth" src="https://maps.google.com/maps?q=27.9465%2C83.1025&amp;z=14&amp;hl=en&amp;output=embed" width="420" height="248" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <figcaption>
+          <span>Gairagoth, Dhikura, Arghakhanchi</span>
+          <a class="home-text-link" href="https://www.google.com/maps/search/?api=1&amp;query=27.9465%2C83.1025" target="_blank" rel="noopener">Open in Google Maps <span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
     </section>
   </main>
 
@@ -590,6 +518,6 @@
   </footer>
 
   <script src="assets/js/news-data.js?v=10"></script>
-  <script src="assets/js/main.js?v=20"></script>
+  <script src="assets/js/main.js?v=27"></script>
 </body>
 </html>

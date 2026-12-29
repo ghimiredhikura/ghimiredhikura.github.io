@@ -5,21 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="दीपक घिमिरेको कम्प्युटर दृष्टि, साना उपकरणमै चल्ने कृत्रिम बुद्धिमत्ता, रोबोट र स्वचालित प्रणालीसम्बन्धी अनुसन्धान।">
   <title>दीपक घिमिरे | कम्प्युटर दृष्टि, कृत्रिम बुद्धिमत्ता र रोबोटिक्स</title>
-  <link rel="stylesheet" href="../assets/css/styles.css?v=7">
-  <link rel="stylesheet" href="../assets/css/redesign.css?v=97">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=8">
+  <link rel="stylesheet" href="../assets/css/redesign.css?v=98">
   <link rel="stylesheet" href="../assets/css/research-feature.css?v=4">
+  <link rel="stylesheet" href="../assets/css/homepage.css?v=7">
+  <link rel="stylesheet" href="../assets/css/header.css?v=3">
 </head>
-<body>
+<body class="home-page">
   <a class="skip-link" href="#main-content">सीधै मुख्य भागमा जानुहोस्</a>
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="दीपक घिमिरेको गृहपृष्ठ">
-      <span class="brand-mark"><img src="../assets/images/deepak-portrait.jpg" alt="" width="43" height="43"></span>
-      <span>दीपक घिमिरे, विद्यावारिधि</span>
-    </a>
-    <span class="language-switch" role="group" aria-label="Language"><a href="../index.html" lang="en" hreflang="en" aria-label="English">EN</a><span aria-hidden="true">|</span><a href="index.html" class="active-lang" lang="ne" hreflang="ne" aria-current="page">नेपाली</a></span>
-    <button class="nav-toggle" aria-label="मेनु खोल्नुहोस्" aria-expanded="false" aria-controls="site-nav">
-      <span></span><span></span><span></span>
-    </button>
+    <a class="research-signature" href="index.html#research-identity" aria-label="अनुसन्धानका क्षेत्र हेर्नुहोस्" title="अनुसन्धानका क्षेत्र हेर्नुहोस्">DG</a>
+    <a class="brand" href="index.html" aria-label="दीपक घिमिरेको गृहपृष्ठ">दीपक घिमिरे</a>
+    <div class="header-tools">
+      <button class="research-trigger" type="button" aria-label="परियोजना र शोधपत्र खोज्नुहोस्" aria-haspopup="dialog" aria-keyshortcuts="/" hidden>
+        <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <span>खोज्नुहोस्</span><kbd aria-hidden="true">/</kbd>
+      </button>
+      <span class="language-switch" role="group" aria-label="भाषा"><a href="../index.html" lang="en" hreflang="en" aria-label="English">EN</a><a href="index.html" class="active-lang" lang="ne" hreflang="ne" aria-current="page">नेपाली</a></span>
+      <button class="nav-toggle" type="button" aria-label="मेनु खोल्नुहोस्" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    </div>
     <nav id="site-nav" class="site-nav" aria-label="मुख्य मेनु">
       <a class="active" aria-current="page" href="index.html">गृहपृष्ठ</a>
       <a href="projects.html">परियोजना</a>
@@ -31,16 +35,27 @@
   </header>
 
   <main id="main-content" tabindex="-1">
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">कम्प्युटर दृष्टि · कृत्रिम बुद्धिमत्ता · रोबोटिक्स</p>
-        <h1>तस्बिर, भिडियो, सेन्सर र अन्य तथ्याङ्कको प्रयोगबाट व्यावहारिक एआई प्रणाली बनाउँदै।</h1>
-        <p class="hero-text">म दीपक घिमिरे, वरिष्ठ अनुसन्धान इन्जिनियर हुँ। तस्बिर, भिडियो, सेन्सरबाट आएका सूचना र अन्य तथ्याङ्क विश्लेषण गरी रोबोट, स्वचालित सवारी, कृषि र स्वास्थ्यका लागि उपयोगी प्रणाली विकास गर्छु।</p>
-        <div class="hero-actions">
-          <a class="button primary" href="publications.html"><span class="button-label-long">प्रकाशनहरू हेर्नुहोस्</span><span class="button-label-short">प्रकाशनहरू</span><span aria-hidden="true">↗</span></a>
-          <a class="button secondary" href="#contact"><span class="button-label-long">सम्पर्क गर्नुहोस्</span><span class="button-label-short">सम्पर्क</span></a>
+    <section class="home-hero home-full-width" aria-labelledby="home-title">
+      <div class="home-hero-copy">
+        <nav class="home-topics" aria-label="विषयअनुसार परियोजना हेर्नुहोस्">
+          <a href="projects.html#perception">कम्प्युटर भिजन</a>
+          <a href="projects.html#benchmarks">एज एआई</a>
+          <a href="projects.html#conveyor">रोबोटिक्स</a>
+          <a href="projects.html#tractor">स्वचालित प्रणाली</a>
+        </nav>
+        <div class="home-identity">
+          <h1 id="home-title">दीपक घिमिरे, पीएचडी</h1>
+          <p class="home-role">वरिष्ठ अनुसन्धान इन्जिनियर</p>
+          <p class="home-institute">कोरिया इलेक्ट्रोनिक्स टेक्नोलोजी इन्स्टिच्युट (KETI)</p>
+        </div>
+        <div class="home-bio">
+          <p>म विगत १५ वर्षभन्दा बढी समयदेखि कम्प्युटर भिजन, मेसिन लर्निङ र कृत्रिम बुद्धिमत्ता (एआई) का क्षेत्रमा काम गर्दै आएको छु। रोबोट र स्वचालित सवारीसाधनलाई आफ्नो वरपरको वातावरण बुझ्न सघाउने प्रविधि विकास गर्नु र साना उपकरणमा पनि एआई प्रभावकारी रूपमा चलाउन सकिने उपाय खोज्नु मेरो अनुसन्धानका मुख्य विषय हुन्। कृषि, स्वास्थ्य र यातायातका क्षेत्रमा एआईको प्रयोगबारे पनि अनुसन्धान गर्छु।</p>
+          <p>यस क्रममा मैले विश्वविद्यालयमा पढाउने, विद्यार्थीहरूको अनुसन्धानमा मार्गदर्शन गर्ने र अनुसन्धानबाट हासिल गरेको ज्ञानलाई व्यवहारमा उतार्ने प्रविधि विकास गर्ने अवसर पाएको छु।</p>
+        </div>
+        <div class="home-hero-actions">
+          <a class="button primary" href="publications.html">प्रकाशनहरू <span aria-hidden="true">→</span></a>
           <details class="cv-download-menu">
-            <summary class="button secondary"><span class="button-label-long">CV हेर्नुहोस्</span><span class="button-label-short">CV हेर्नुहोस्</span></summary>
+            <summary class="button secondary">CV हेर्नुहोस्</summary>
             <div class="cv-download-options">
               <a href="../assets/docs/deepak-ghimire-short-cv.pdf?v=20261225" target="_blank" rel="noopener">
                 <strong>संक्षिप्त CV</strong>
@@ -52,87 +67,60 @@
               </a>
             </div>
           </details>
-        </div>
-        <div class="hero-assurance" aria-label="व्यावसायिक परिचय">
-          <span><strong>वरिष्ठ अनुसन्धान इन्जिनियर</strong>कोरिया इलेक्ट्रोनिक्स टेक्नोलोजी इन्स्टिच्युट (KETI), कोरिया</span>
-          <span><strong>कम्प्युटर विज्ञानमा विद्यावारिधि</strong>जिओनबुक राष्ट्रिय विश्वविद्यालय, कोरिया</span>
+          <a class="button secondary" href="contact.html">सम्पर्क</a>
         </div>
       </div>
-      <div class="hero-visual" aria-label="दीपक घिमिरेको तस्वीर">
-        <div class="portrait-frame">
-          <img src="../assets/images/deepak-portrait.jpg" alt="दीपक घिमिरे">
-        </div>
-        <div class="portrait-caption">
-<strong>दीपक घिमिरे, विद्यावारिधि</strong><span>अनुसन्धान इन्जिनियर · कम्प्युटर दृष्टि र कृत्रिम बुद्धिमत्ता</span>
-</div>
-      </div>
-      <a class="scroll-cue" href="#metrics" aria-label="अनुसन्धान उपलब्धिमा जानुहोस्">
-        <span class="scroll-line" aria-hidden="true"></span>
-        <span>तल हेर्नुहोस्</span>
-        <span class="scroll-dot" aria-hidden="true"></span>
-      </a>
+      <figure class="home-portrait">
+        <div><img src="../assets/images/deepak-portrait.jpg" alt="दीपक घिमिरे, पीएचडी" width="401" height="465" fetchpriority="high"></div>
+        <figcaption><svg width="15" height="18" viewBox="0 0 16 20" fill="none" aria-hidden="true"><path d="M8 18Q1 10 1 8a7 7 0 1114 0q0 2-7 10Z" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>जिओन्जु, दक्षिण कोरिया</figcaption>
+      </figure>
     </section>
 
-    <section id="metrics" class="metrics-band" aria-label="अनुसन्धान उपलब्धि">
-      <div>
-        <strong>१५+ वर्ष</strong>
-        <span>अनुसन्धान र इन्जिनियरिङ</span>
-      </div>
-      <a href="https://scholar.google.com/citations?user=pkJSvXwAAAAJ&amp;hl=en" target="_blank" rel="noopener">
-        <strong>&gt; २,१००</strong>
-        <span>गुगल स्कलर उद्धरण</span>
-      </a>
-      <a href="https://scholar.google.com/citations?user=pkJSvXwAAAAJ&amp;hl=en" target="_blank" rel="noopener">
-        <strong>५८</strong>
-        <span>सूचीकृत शोधलेख</span>
-      </a>
-      <a href="https://scholar.google.com/citations?user=pkJSvXwAAAAJ&amp;hl=en" target="_blank" rel="noopener">
-        <strong>२०</strong>
-        <span>गुगल स्कलर एच–सूचकाङ्क</span>
-      </a>
-      <a href="https://www.webofscience.com/wos/author/record/W-2826-2019" target="_blank" rel="noopener">
-        <strong>६०+</strong>
-        <span>प्रमाणित सहकर्मी समीक्षा</span>
-      </a>
-      <div>
-        <strong>४</strong>
-        <span>भाषाहरू</span>
-      </div>
+    <section id="metrics" class="home-metrics home-full-width" aria-label="अनुसन्धान उपलब्धि">
+      <dl>
+        <div><dt>अनुसन्धान अनुभव (वर्ष)</dt><dd>१५+</dd></div>
+        <div><dt>गुगल स्कलरका लेख</dt><dd>५८</dd></div>
+        <div><dt>उद्धरण</dt><dd>२,१४२</dd></div>
+        <div><dt>एच–सूचकाङ्क</dt><dd>२०</dd></div>
+      </dl>
+      <p><a href="https://scholar.google.com/citations?user=pkJSvXwAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">गुगल स्कलरको तथ्याङ्क <span aria-hidden="true">↗</span></a> · ९ डिसेम्बर २०२६</p>
     </section>
 
-    <nav class="page-sections" aria-label="यस पृष्ठमा">
+    <nav class="page-sections home-full-width" aria-label="यस पृष्ठमा">
       <a href="#featured-research">प्रमुख अनुसन्धान</a>
       <a href="#recent-news">हालका समाचार</a>
       <a href="#research-identity">अनुसन्धान</a>
       <a href="#independent-projects">व्यक्तिगत परियोजना</a>
       <a href="#experience">अनुभव</a>
       <a href="#credentials">शिक्षा र सीप</a>
-      <a href="#contact">सम्पर्क</a>
+      <a href="#journey">मेरो यात्रा</a>
     </nav>
 
     <section id="featured-research" class="research-feature" aria-labelledby="featured-research-title">
       <div>
         <p class="section-kicker">प्रमुख अनुसन्धान · २०२२–२०२७</p>
         <h2 id="featured-research-title">साना उपकरणमा चल्ने न्युरल नेटवर्क</h2>
-        <p class="research-feature-summary">यस अनुसन्धानले दृष्टि मोडेलका कुन भाग कहिले हटाउन सकिन्छ भन्ने विधि विकास गर्छ। Jetson उपकरणमा गति नापिन्छ र साना मोडेलले सडकको उचाइ तथा नेपालका भूउपग्रह तस्बिरमा पहिरो कति सही पहिचान गर्छन् भन्ने जाँचिन्छ।</p>
+        <p class="research-feature-summary">LAASP ले तालिमको त्रुटि हेरेर कुन फिल्टर हटाउने भनेर छान्छ। OCSPruner ले कहिले छाँट्ने भनेर पत्ता लगाउँछ र Jetson मा गति कति बढ्छ भन्ने नाप्छ। LAVIC ले भाषा मोडेलमा पठाइने दृश्य सूचना घटाउँछ।</p>
         <p class="research-feature-latest"><strong>ICLR २०२७ मा स्वीकृत</strong> <a href="case-studies/structured-pruning.html#lavic-demo">LAVIC ले भाषा मोडेलमा जाने दृश्य टोकन घटाउँछ <span aria-hidden="true">→</span></a></p>
-        <a class="research-feature-action" href="case-studies/structured-pruning.html">अनुसन्धान र डेमो हेर्नुहोस् <span aria-hidden="true">→</span></a>
+        <a class="research-feature-action home-text-link" href="case-studies/structured-pruning.html">अनुसन्धान र डेमो हेर्नुहोस् <span aria-hidden="true">→</span></a>
       </div>
       <div class="prune-feature-visual">
+        <a class="prune-feature-frame" href="case-studies/structured-pruning.html#lavic-demo">
+          <div class="home-feature-figure"><img src="../assets/images/iclr-2027-lavic.webp" width="750" height="302" loading="lazy" decoding="async" alt="LAVIC ले दृश्य सूचना कसरी समूहबद्ध गर्छ भन्ने प्रकाशित तुलना"></div>
+          <span><strong>LAVIC <span class="research-venue">ICLR २०२७</span></strong><small>कुन दृश्य सूचना राख्ने?</small></span>
+        </a>
+        <a class="prune-feature-frame" href="case-studies/structured-pruning.html#laasp">
+          <div class="laasp-result">
+            <span class="laasp-result-model" lang="en">ResNet-50 · ImageNet</span>
+            <span class="laasp-result-bar" aria-hidden="true"></span>
+            <b>४२.३% कम गणना</b>
+            <span class="laasp-result-accuracy">शीर्ष ५ अनुमानको शुद्धता: ९३.१४% → ९२.८१%</span>
+          </div>
+          <span><strong>LAASP</strong><span class="research-venue laasp-venue">Image and Vision Computing · २०२३</span><small>त्रुटि हेरेर फिल्टर छाँट्ने</small></span>
+        </a>
         <a class="prune-feature-frame prune-feature-main" href="case-studies/structured-pruning.html#inference">
           <img src="../assets/images/projects/pruning/ocspruner-stability.webp" width="1200" height="880" loading="lazy" decoding="async" alt="नियमितीकरण गर्दा र नगर्दा OCSPruner को च्यानल छनोटको स्थिरता">
-          <span><strong>OCSPruner</strong><small>कहिले छाँट्ने?</small></span>
-        </a>
-        <a class="prune-feature-frame" href="case-studies/structured-pruning.html#lavic-demo">
-          <img src="../assets/images/iclr-2027-lavic.webp" width="750" height="302" loading="lazy" decoding="async" alt="LAVIC ले दृश्य सूचना कसरी समूहबद्ध गर्छ भन्ने प्रकाशित तुलना">
-          <span><strong>LAVIC</strong><small>कुन दृश्य सूचना राख्ने?</small></span>
-        </a>
-        <a class="prune-feature-frame" href="case-studies/structured-pruning.html#applications">
-          <div class="prune-feature-geo">
-            <img src="../assets/images/projects/pruning/geo-input.webp" width="225" height="225" loading="lazy" decoding="async" alt="कोशी जलाधारको Sentinel-2 तस्बिर">
-            <img src="../assets/images/projects/pruning/geo-25.webp" width="225" height="225" loading="lazy" decoding="async" alt="सोही तस्बिरमा अनुमानित पहिरो गुलाबी रङमा">
-          </div>
-          <span><strong>GeoBASP</strong><small>सानो मोडेलले के देख्छ?</small></span>
+          <span><strong>OCSPruner <span class="research-venue">WACV २०२६</span></strong><small>कहिले छाँट्ने?</small></span>
         </a>
       </div>
     </section>
@@ -142,16 +130,15 @@
         <p class="section-kicker">हालका समाचार</p>
       </div>
       <div class="news-card">
-        <div class="news-list" data-news-list></div>
+        <div id="homepage-news" class="news-list" data-news-list></div>
         <noscript>हालका समाचार हेर्न ब्राउजरमा जाभास्क्रिप्ट सक्रिय गर्नुहोस्।</noscript>
-        <button class="news-toggle" type="button" data-news-toggle aria-expanded="false">थप हेर्नुहोस्</button>
+        <button class="home-disclosure home-disclosure-section" type="button" data-news-toggle data-more-label="थप समाचार" data-less-label="कम समाचार देखाउनुहोस्" aria-expanded="false" aria-controls="homepage-news">थप समाचार</button>
       </div>
     </section>
 
     <section id="research-identity" class="section-grid">
       <div>
-        <p class="section-kicker">अनुसन्धानका क्षेत्र</p>
-        <h2>परिवेश बुझ्ने र व्यवहारमा काम लाग्ने एआई।</h2>
+        <h2>अनुसन्धानका क्षेत्र</h2>
       </div>
       <div class="focus-grid">
         <article class="focus-card focus-card-visual">
@@ -162,6 +149,10 @@
               <img src="../assets/images/2dand3dperception.webp" alt="तस्वीरबाट वस्तु र दूरी बुझ्ने अनुसन्धानको चित्र" loading="lazy" decoding="async">
             </button>
           </div>
+          <div class="research-links">
+            <a href="case-studies/laspi.html">स्टेरियोबाट दूरी मापन <span aria-hidden="true">→</span></a>
+            <a href="projects.html#lidar">लाइडारबाट वस्तु पहिचान <span aria-hidden="true">→</span></a>
+          </div>
         </article>
         <article class="focus-card focus-card-visual">
           <h3>साना उपकरणमै चल्ने कृत्रिम बुद्धिमत्ता</h3>
@@ -170,6 +161,10 @@
             <button class="focus-image-button" type="button" data-full-image="../assets/images/efficient_edge.webp" data-image-title="साना उपकरणमै चल्ने कृत्रिम बुद्धिमत्ता" aria-label="साना उपकरणमै चल्ने कृत्रिम बुद्धिमत्ताको चित्र ठूलो बनाउनुहोस्">
               <img src="../assets/images/efficient_edge.webp" alt="साना उपकरणमै चल्ने कृत्रिम बुद्धिमत्ताको अनुसन्धान चित्र" loading="lazy" decoding="async">
             </button>
+          </div>
+          <div class="research-links">
+            <a href="case-studies/structured-pruning.html">मोडेल छँटाइ <span aria-hidden="true">→</span></a>
+            <a href="case-studies/arm-vision.html#compare">बोर्डहरूको तुलना <span aria-hidden="true">→</span></a>
           </div>
         </article>
         <article class="focus-card focus-card-visual">
@@ -180,6 +175,10 @@
               <img src="../assets/images/robot_autonomy.webp" alt="रोबोट र स्वचालित प्रणालीसम्बन्धी अनुसन्धानको चित्र" loading="lazy" decoding="async">
             </button>
           </div>
+          <div class="research-links">
+            <a href="projects.html#conveyor">रोबोटले प्याकेट टिप्ने विधि <span aria-hidden="true">→</span></a>
+            <a href="projects.html#tractor">ट्र्याक्टरलाई मार्गदर्शन <span aria-hidden="true">→</span></a>
+          </div>
         </article>
         <article class="focus-card focus-card-visual">
           <h3>कृषि र स्वास्थ्यमा कृत्रिम बुद्धिमत्ता</h3>
@@ -188,6 +187,10 @@
             <button class="focus-image-button" type="button" data-full-image="../assets/images/agri_health_ai.webp" data-image-title="कृषि र स्वास्थ्यमा कृत्रिम बुद्धिमत्ता" aria-label="कृषि र स्वास्थ्यमा कृत्रिम बुद्धिमत्ताको चित्र ठूलो बनाउनुहोस्">
               <img src="../assets/images/agri_health_ai.webp" alt="कृषि र स्वास्थ्यमा कृत्रिम बुद्धिमत्ताको अनुसन्धान चित्र" loading="lazy" decoding="async">
             </button>
+          </div>
+          <div class="research-links">
+            <a href="publications.html?topic=agri">कृषिका शोधपत्र <span aria-hidden="true">→</span></a>
+            <a href="publications.html?topic=health">स्वास्थ्यका शोधपत्र <span aria-hidden="true">→</span></a>
           </div>
         </article>
       </div>
@@ -221,7 +224,7 @@
           </div>
           <div class="project-footer">
             <p class="project-role">मैले बनाएको वेबसाइट</p>
-            <a class="project-visit" href="https://sajilodesk.com/ne/" hreflang="ne" target="_blank" rel="noopener">वेबसाइट हेर्नुहोस् <span aria-hidden="true">↗</span></a>
+            <a class="home-text-link" href="https://sajilodesk.com/ne/" hreflang="ne" target="_blank" rel="noopener">वेबसाइट हेर्नुहोस् <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </article>
@@ -229,10 +232,9 @@
 
     <section class="timeline-section" id="experience">
       <div class="section-heading">
-        <p class="section-kicker">अनुभव</p>
-        <h2>विश्वविद्यालयको अनुसन्धानदेखि उद्योगका परियोजनासम्म।</h2>
+        <h2>व्यावसायिक अनुभव</h2>
       </div>
-      <div class="timeline">
+      <div id="career-timeline" class="timeline">
         <article>
           <div class="timeline-meta">
             <span class="timeline-date">जुलाई २०२४ – हालसम्म</span>
@@ -244,7 +246,7 @@
           <div class="timeline-summary-row">
 <p>रोबोटिक्स, कृषि र सुरक्षाका लागि कम्प्युटर दृष्टि तथा साना उपकरणमै चल्ने एआईको अनुसन्धान र विकासको नेतृत्व गर्दै।</p>
           <details>
-            <summary>विस्तारमा</summary>
+            <summary class="home-disclosure"><span class="show-role-details">विवरण हेर्नुहोस्</span><span class="hide-role-details">विवरण लुकाउनुहोस्</span></summary>
             <ul>
               <li>अग्निनियन्त्रण सवारीका लागि साधारण र तापीय क्यामेराबाट आगो तथा धुवाँ पहिचान; भिडियोको क्रम हेरेर गलत चेतावनी घटाउने विधि विकास।</li>
               <li>कन्भेयरमा वस्तुको दिशा र चाल पहिचान गरेर डेल्टा रोबोटले टिप्ने प्रणाली विकास; मोडेल फेरि नसिकाई नयाँ सामान चिन्न चित्रबाट निर्देशन दिने विधिको अध्ययन।</li>
@@ -267,7 +269,7 @@
           <div class="timeline-summary-row">
 <p>गहन सिकाइका मोडेल साना उपकरणमा पनि चल्ने गरी हलुका बनाउने अनुसन्धान गरेँ। साथै कम्प्युटर दृष्टि पढाएँ र स्नातकोत्तर विद्यार्थीलाई अनुसन्धानमा मार्गदर्शन गरेँ।</p>
           <details>
-            <summary>विस्तारमा</summary>
+            <summary class="home-disclosure"><span class="show-role-details">विवरण हेर्नुहोस्</span><span class="hide-role-details">विवरण लुकाउनुहोस्</span></summary>
             <ul>
               <li>गहन सिकाइ मोडेलका कम उपयोगी भाग एकै चरणमा हटाएर त्यसलाई हलुका बनाउने र मोडेल सिकाउन चाहिने तथ्याङ्क घटाउने विधिमा काम।</li>
               <li>OpenCV र पाइथन प्रयोग गरी कम्प्युटर दृष्टि, गहन सिकाइ तथा तस्वीर प्रशोधन अध्यापन।</li>
@@ -288,7 +290,7 @@
           <div class="timeline-summary-row">
 <p>साना उपकरणमा एआईको कार्यक्षमता परीक्षण र चालक तथा यात्रुको अवस्था बुझ्ने सवारीभित्रको निगरानी प्रणाली विकासमा योगदान गरेँ।</p>
           <details>
-            <summary>विस्तारमा</summary>
+            <summary class="home-disclosure"><span class="show-role-details">विवरण हेर्नुहोस्</span><span class="hide-role-details">विवरण लुकाउनुहोस्</span></summary>
             <ul>
               <li>Raspberry Pi 3B+/4B र NVIDIA Jetson Nano मा तस्वीर वर्गीकरण तथा अनुहार पहिचानका लागि मोडेल चलाउने नौवटा प्रणालीको तुलना।</li>
               <li>विभिन्न अपरेटिङ सिस्टम र समानान्तर कार्यको सेटिङमा गति, शुद्धता र मेमोरी खपत परीक्षण; ONNX–TVM, AutoTVM र धेरै कोर प्रयोग गरेर गति बढाउने काम।</li>
@@ -309,7 +311,7 @@
           <div class="timeline-summary-row">
 <p>चालकलाई जोखिमबारे सचेत गराउने, सडकमा मानिस र सवारी चिन्न सक्ने तथा दुई क्यामेराबाट दूरी अनुमान गर्ने प्रणाली विकास गरेँ।</p>
           <details>
-            <summary>विस्तारमा</summary>
+            <summary class="home-disclosure"><span class="show-role-details">विवरण हेर्नुहोस्</span><span class="hide-role-details">विवरण लुकाउनुहोस्</span></summary>
             <ul>
               <li>चालकको अवस्था, अगाडिको ठक्कर र लेनबाट बाहिरिने जोखिम पहिचान गर्ने कम्प्युटर दृष्टिमा आधारित चालक सहायता विधि विकास।</li>
               <li>सवारीको ड्यासक्याम प्रणाली र एन्ड्रोइड फोनमा ती विधि प्रयोग।</li>
@@ -331,7 +333,7 @@
           <div class="timeline-summary-row">
 <p>अनुहार र भाव चिन्न, चालकको अवस्था बुझ्न, तस्वीर स्पष्ट बनाउन तथा भिडियोमा चलिरहेका वस्तु पछ्याउन अनुसन्धान गरेँ।</p>
           <details>
-            <summary>विस्तारमा</summary>
+            <summary class="home-disclosure"><span class="show-role-details">विवरण हेर्नुहोस्</span><span class="hide-role-details">विवरण लुकाउनुहोस्</span></summary>
             <ul>
               <li>कम्प्युटर दृष्टिसम्बन्धी स्नातकोत्तर र विद्यावारिधि परियोजनामा योगदान।</li>
               <li>अनधिकृत रूपमा सडक पार गर्ने गतिविधि तत्काल पहिचान गर्न ट्राफिक निगरानी प्रणाली विकास।</li>
@@ -352,7 +354,7 @@
           <div class="timeline-summary-row">
 <p>अनुहारका मुख्य बिन्दुको आकार र चाल अध्ययन गरेर भाव कसरी बदलिन्छ भन्ने विश्लेषण गरेँ।</p>
           <details>
-            <summary>विस्तारमा</summary>
+            <summary class="home-disclosure"><span class="show-role-details">विवरण हेर्नुहोस्</span><span class="hide-role-details">विवरण लुकाउनुहोस्</span></summary>
             <ul>
               <li>कम्प्युटिङ विज्ञान विद्यालयको दृष्टि तथा सञ्चार प्रयोगशालामा अनुसन्धान।</li>
               <li>अनुहारका आँखा, मुखजस्ता भागका मुख्य बिन्दु पछ्याएर भावसँग सम्बन्धित आकार र चालका सङ्केत निकालेँ।</li>
@@ -372,7 +374,7 @@
           <div class="timeline-summary-row">
 <p>प्रोग्रामिङ, कम्प्युटर ग्राफिक्स, डिजिटल सङ्केत र तस्वीर प्रशोधनका विषय प्रयोगशालासहित पढाएँ।</p>
           <details>
-            <summary>विस्तारमा</summary>
+            <summary class="home-disclosure"><span class="show-role-details">विवरण हेर्नुहोस्</span><span class="hide-role-details">विवरण लुकाउनुहोस्</span></summary>
             <ul>
               <li>C++ मा वस्तुमुखी प्रोग्रामिङ, कम्प्युटर ग्राफिक्स, डिजिटल सङ्केत र तस्वीर प्रशोधन अध्यापन।</li>
               <li>प्रयोगशाला र प्रोग्राम लेखनमा आधारित व्यावहारिक कक्षाको नेतृत्व।</li>
@@ -383,15 +385,14 @@
           </div>
         </article>
       </div>
-      <button class="news-toggle experience-toggle" type="button" data-experience-toggle data-more-label="थप अनुभव हेर्नुहोस्" data-less-label="कम देखाउनुहोस्" aria-expanded="false">थप अनुभव हेर्नुहोस्</button>
+      <button class="home-disclosure home-disclosure-section" type="button" data-experience-toggle data-more-label="अघिल्लो अनुभव हेर्नुहोस्" data-less-label="अघिल्लो अनुभव लुकाउनुहोस्" aria-expanded="false" aria-controls="career-timeline">अघिल्लो अनुभव हेर्नुहोस्</button>
     </section>
 
 
 
     <section class="credentials-section" id="credentials">
       <div class="section-heading">
-        <p class="section-kicker">शिक्षा, प्राज्ञिक सेवा र प्राविधिक सीप</p>
-        <h2>उच्च शिक्षा, प्राज्ञिक सेवा र व्यावहारिक एआई।</h2>
+        <h2>शिक्षा, सीप र प्राज्ञिक सेवा</h2>
       </div>
       <div class="two-column credentials-grid">
       <div class="panel">
@@ -453,7 +454,7 @@
           <div class="service-row">
             <span>समीक्षक / समिति</span>
             <div class="service-tags">
-              <span>६०+ शोधपत्र समीक्षा</span>
+              <a class="home-text-link" href="https://www.webofscience.com/wos/author/record/W-2826-2019" target="_blank" rel="noopener" aria-label="६०+ शोधपत्र समीक्षा · Web of Science मा समीक्षा अभिलेख हेर्नुहोस्">६०+ शोधपत्र समीक्षा <span aria-hidden="true">↗</span></a>
               <span>IWPR</span>
               <span>ICSIP</span>
             </div>
@@ -506,97 +507,22 @@
       </div>
     </section>
 
-    <section class="profiles">
-      <div>
-        <p class="section-kicker">सार्वजनिक प्रोफाइल</p>
-        <h2>मेरो काम र प्रकाशन अन्यत्र पनि हेर्नुहोस्।</h2>
-      </div>
-      <div class="profile-links">
-        <div class="profile-group">
-          <p class="profile-group-label">शैक्षिक परिचय</p>
-          <div class="profile-group-grid academic-grid">
-            <a href="https://scholar.google.com/citations?user=pkJSvXwAAAAJ&amp;hl=en" target="_blank" rel="noopener">
-              <img src="../assets/images/google-scholar.webp" alt="">
-              <span>Google Scholar</span>
-            </a>
-            <a href="https://orcid.org/0000-0001-8940-8739" target="_blank" rel="noopener">
-              <img src="../assets/images/ORCID_iD.svg" alt="">
-              <span>ORCID</span>
-            </a>
-            <a class="scopus-profile" href="https://www.scopus.com/authid/detail.uri?authorId=36835193600" target="_blank" rel="noopener">
-              <img src="../assets/images/scopus.webp" alt="">
-              <span>Scopus</span>
-            </a>
-            <a href="https://www.webofscience.com/wos/author/record/W-2826-2019" target="_blank" rel="noopener">
-              <img src="../assets/images/webofscience.webp" alt="">
-              <span>Web of Science</span>
-            </a>
-          </div>
-        </div>
-        <div class="profile-group">
-          <p class="profile-group-label">व्यावसायिक प्रोफाइल</p>
-          <div class="profile-group-grid professional-grid">
-            <a href="https://www.linkedin.com/in/ghimire-deepak" target="_blank" rel="noopener">
-              <img src="../assets/images/LinkedIn_logo.svg" alt="">
-              <span>LinkedIn</span>
-            </a>
-            <a href="https://github.com/ghimiredhikura" target="_blank" rel="noopener">
-              <img src="../assets/images/Octicons-mark-github.svg" alt="">
-              <span>GitHub</span>
-            </a>
-            <a href="https://www.researchgate.net/profile/Deepak-Ghimire" target="_blank" rel="noopener">
-              <img class="researchgate-logo" src="../assets/images/ResearchGate_icon_SVG.svg" alt="">
-              <span>ResearchGate</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact-section" id="contact">
-      <div class="contact-intro">
-        <p class="section-kicker">सम्पर्क</p>
-        <h2>सहकार्यका लागि सम्पर्क।</h2>
-        <p>अनुसन्धान सहकार्य, आमन्त्रित व्याख्यान, शैक्षिक सेवा, परामर्श वा परियोजनाबारे छलफल गर्न यहाँ सन्देश पठाउनुहोस्।</p>
-        <a class="consulting-note consulting-profile" href="https://www.upwork.com/freelancers/~01dba9c23f91603c59" target="_blank" rel="noopener">
-          <img class="upwork-logo" src="../assets/images/Upwork-logo.svg" alt="Upwork">
-          <span>
-            <em>अपवर्कमार्फत परामर्श</em>
-            <small>प्रमाणित प्रोफाइल · २४ काम · २,६४२ घण्टा</small>
-          </span>
-        </a>
-      </div>
-      <form class="contact-form" action="https://formspree.io/f/mqeokgwp" method="POST">
-        <input type="hidden" name="_subject" value="New message from Deepak Ghimire website">
-        <label>
-          <span>नाम</span>
-          <input type="text" name="name" autocomplete="name" required>
-        </label>
-        <label>
-          <span>इमेल</span>
-          <input type="email" name="email" autocomplete="email" required>
-        </label>
-        <label>
-          <span>फोन नम्बर <small>(नदिए पनि हुन्छ)</small></span>
-          <input type="tel" name="phone" autocomplete="tel">
-        </label>
-        <label>
-          <span>सन्देश</span>
-          <textarea name="message" rows="5" required></textarea>
-        </label>
-        <button class="button primary" type="submit">सन्देश पठाउनुहोस्</button>
-      </form>
-    </section>
-
-    <section class="origin-band">
+    <section id="journey" class="origin-band home-journey" aria-labelledby="journey-title">
       <div class="origin-intro">
         <p class="section-kicker">मेरो यात्रा</p>
-        <h2>अर्घाखाँचीबाट सुरु भएको यात्रा, अनुसन्धानले जोडेको संसार।</h2>
+        <h2 id="journey-title">अर्घाखाँचीबाट सुरु भएको यात्रा, अनुसन्धानले जोडेको संसार।</h2>
       </div>
       <div class="origin-copy">
         <p class="origin-lead">म <strong>अर्घाखाँचीको ढिकुरास्थित गैरागोठ</strong>मा हुर्किएँ। बुटवलमा इन्जिनियरिङ पढेँ, कोरियामा स्नातकोत्तर र विद्यावारिधि अनुसन्धान गरेँ, अनि विभिन्न देशका टोलीसँग कृत्रिम बुद्धिमत्ता, कम्प्युटर दृष्टि र रोबोटका परियोजनामा काम गर्ने अवसर पाएँ।</p>
         <p class="origin-footprint">यस क्रममा अनुसन्धान भ्रमण, सम्मेलन, सहकार्य र व्यावसायिक कामका लागि म <strong>सिंगापुर, चीन, क्यानडा, कोरिया, जापान, बेल्जियम, जर्मनी र अमेरिका</strong> पुगेको छु।</p>
       </div>
+      <figure class="journey-map">
+        <iframe title="गैरागोठको स्थान देखाउने गुगल नक्सा" src="https://maps.google.com/maps?q=27.9465%2C83.1025&amp;z=14&amp;hl=ne&amp;output=embed" width="420" height="248" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <figcaption>
+          <span>गैरागोठ, ढिकुरा, अर्घाखाँची</span>
+          <a class="home-text-link" href="https://www.google.com/maps/search/?api=1&amp;query=27.9465%2C83.1025" target="_blank" rel="noopener">गुगल नक्सामा खोल्नुहोस् <span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
     </section>
   </main>
 
@@ -607,6 +533,6 @@
 
   <script src="../assets/js/news-data.js?v=10"></script>
   <script src="../assets/js/news-ne.js?v=10"></script>
-  <script src="../assets/js/main.js?v=20"></script>
+  <script src="../assets/js/main.js?v=27"></script>
 </body>
 </html>

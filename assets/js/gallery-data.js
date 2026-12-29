@@ -201,3 +201,5 @@ const galleryAlbums = [
     ],
   },
 ];
+
+if (typeof module !== "undefined") module.exports = galleryAlbums;

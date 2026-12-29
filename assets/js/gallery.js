@@ -1,23 +1,13 @@
 (() => {
   const language = document.documentElement.lang === "ne" ? "ne" : "en";
   const ne = language === "ne";
-  const base = `${ne ? "../" : ""}assets/images/gallery/`;
+  const base = new URL("../images/gallery/", document.currentScript.src).href;
   const local = (value) => value[language];
   const number = (value) => ne
     ? String(value).replace(/\d/g, (digit) => "०१२३४५६७८९"[Number(digit)])
     : String(value);
-  const categories = {
-    all: { en: "All photos", ne: "सबै फोटो" },
-    conferences: { en: "Conferences", ne: "सम्मेलन" },
-    work: { en: "Research & work", ne: "काम र अनुसन्धान" },
-    personal: { en: "Family & personal life", ne: "घरपरिवार" },
-    travel: { en: "Personal travel", ne: "घुमफिर" },
-    nepal: { en: "Nepal visits", ne: "नेपाल जाँदा" },
-  };
   const photoCount = (count) => ne ? `${number(count)} फोटो` : `${count} ${count === 1 ? "photo" : "photos"}`;
-  const filters = document.querySelector(".gallery-filters");
   const grid = document.querySelector(".gallery-albums");
-  const count = document.querySelector(".gallery-count");
   const previewImages = new Map();
   const pendingImages = new Map();
   const imageRevision = "?v=2";
@@ -28,7 +18,11 @@
   function loadPreview(img, highPriority = false) {
     if (img.hasAttribute("src")) return;
     img.fetchPriority = highPriority ? "high" : "auto";
-    if (img.dataset.large) img.srcset = `${img.dataset.src} 1x, ${img.dataset.large} 2x`;
+    if (img.dataset.large) {
+      img.srcset = img.offsetWidth > 320
+        ? `${img.dataset.large} 1x, ${img.dataset.viewer} 2x`
+        : `${img.dataset.src} 1x, ${img.dataset.large} 2x`;
+    }
     img.src = img.dataset.src;
   }
 
@@ -107,6 +101,11 @@
     Array.from(thumbnails.children).forEach((button, i) => {
       button.setAttribute("aria-current", String(i === index));
     });
+    if (thumb && thumbnails.scrollWidth > thumbnails.clientWidth) {
+      const active = thumbnails.children[index];
+      const center = active.getBoundingClientRect().left + active.offsetWidth / 2;
+      thumbnails.scrollLeft += center - thumbnails.getBoundingClientRect().left - thumbnails.clientWidth / 2;
+    }
 
     const url = detailUrl(photo);
     loadDetail(url, "high").then(() => {
@@ -142,8 +141,8 @@
       thumb.addEventListener("click", () => showPhoto(i));
       return thumb;
     }));
-    showPhoto(index);
     dialog.showModal();
+    showPhoto(index);
     document.body.classList.add("lightbox-open");
   }
 
@@ -153,6 +152,13 @@
     swipeStart = event.pointerType === "touch" && event.isPrimary ? event : null;
     if (swipeStart) image.setPointerCapture(event.pointerId);
   });
+  // A horizontal flick can otherwise consume the next tap on the close button.
+  image.addEventListener("touchmove", (event) => {
+    if (!swipeStart || !event.cancelable || event.touches.length !== 1) return;
+    const dx = Math.abs(event.touches[0].clientX - swipeStart.clientX);
+    const dy = Math.abs(event.touches[0].clientY - swipeStart.clientY);
+    if (dx > 10 && dx > dy * 1.5) event.preventDefault();
+  }, { passive: false });
   image.addEventListener("pointercancel", () => { swipeStart = null; });
   image.addEventListener("pointerup", (event) => {
     if (!swipeStart || event.pointerId !== swipeStart.pointerId) return;
@@ -186,7 +192,8 @@
   });
 
   // Two or three images are visible together; every photo opens at its own position in the album.
-  const cards = galleryAlbums.map((album) => {
+  for (const album of galleryAlbums) {
+    if (album.category !== grid.dataset.category) continue;
     const event = document.createElement("article");
     event.className = "gallery-event";
     event.dataset.category = album.category;
@@ -203,7 +210,10 @@
       const img = document.createElement("img");
       img.dataset.src = previewUrl(photo, true);
       // The larger cover uses a sharper thumbnail on high-density screens.
-      if (i === 0) img.dataset.large = previewUrl(photo);
+      if (i === 0) {
+        img.dataset.large = previewUrl(photo);
+        img.dataset.viewer = `${base}viewer/${photo.file}${imageRevision}`;
+      }
       img.alt = photo[language];
       img.dataset.tone = photo.tone || "";
       img.decoding = "async";
@@ -245,30 +255,7 @@
     info.append(heading, place, details);
     event.append(pictures, info);
     grid.append(event);
-    return { event, album };
-  });
-
-  function filterAlbums(category) {
-    shareFilters({ category: category === "all" ? "" : category });
-    const visible = cards.filter(({ album }) => category === "all" || album.category === category);
-    cards.forEach(({ event, album }) => { event.hidden = category !== "all" && album.category !== category; });
-    Array.from(filters.children).forEach((button) => {
-      button.setAttribute("aria-pressed", String(button.dataset.category === category));
-    });
-    const photoTotal = visible.reduce((sum, { album }) => sum + album.photos.length, 0);
-    count.textContent = `${number(visible.length)} ${ne ? "एल्बम" : visible.length === 1 ? "album" : "albums"} · ${photoCount(photoTotal)}`;
   }
-
-  Object.entries(categories).forEach(([category, label]) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.dataset.category = category;
-    button.textContent = local(label);
-    button.addEventListener("click", () => filterAlbums(category));
-    filters.append(button);
-  });
-  const selected = new URLSearchParams(location.search).get("category");
-  filterAlbums(Object.hasOwn(categories, selected) ? selected : "all");
 
   let firstCover = true;
   previewImages.forEach((img) => {

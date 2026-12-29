@@ -28,7 +28,6 @@ html { scroll-padding-top: 0; }
 
 .projects-intro { column-gap: 16px; }
 .projects-intro .project-scope { flex-basis: 100%; font-size: .95rem; }
-.site-header { background: white; }
 .projects-intro > nav:first-of-type { gap: 4px 17px; }
 .directory-toggle {
   padding: 6px 11px;

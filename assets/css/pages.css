@@ -50,7 +50,12 @@ main { margin-inline: auto; }
 .clear-filters { color: var(--river); font-weight: 650; padding: 6px 3px; text-decoration: underline; text-underline-offset: 3px; border: 0; background: transparent; cursor: pointer; min-height: 40px; }
 .publication-card { padding: 21px 0; }
 .publication-card .pub-body { min-width: 0; overflow-wrap: anywhere; padding: 0; }
-.publication-card h2 { line-height: 1.35; margin-bottom: 7px; }
+.publication-card :is(h2, h3) { line-height: 1.35; margin-bottom: 7px; }
+.technical-reports { margin-top: 24px; scroll-margin-top: calc(var(--header-height, 80px) + 12px); }
+.publication-hero > .report-jump { margin-top: 7px; }
+.publication-hero > .publication-profile { margin-top: 7px; }
+.publication-profile a { color: var(--river); font-weight: 700; text-underline-offset: 3px; }
+.technical-reports .publication-card h3 { font-size: 1.25rem; }
 .publication-card .pub-authors { font-size: .92rem; line-height: 1.5; margin: 0 0 8px; color: #486166; }
 .pub-authors strong { color: var(--river); }
 .pub-summary-row > p, .pub-details dd { font-size: 1rem; line-height: 1.6; }
@@ -65,6 +70,22 @@ html[lang="ne"] .publication-card[data-topic="systems"] .pub-visual::after { con
 .writing-entry-copy h3 a { display: block; color: inherit; text-decoration: none; }
 .writing-entry { padding-block: 22px; }
 .writing-entry:target { background: var(--surface-tint); outline: 6px solid var(--surface-tint); }
+/* Make a deep link easy to locate, including in two-column lists. */
+.publication-card:target .publication-number,
+.other-pub-list li:target .publication-number {
+  background: var(--river);
+  color: white;
+  border-color: var(--river);
+}
+.publication-card:target :is(h2, h3),
+.other-pub-list li:target strong,
+.projects-page .project-section:target > h2,
+.projects-page article:target :is(h2, h3),
+.enhance-study :target > :is(h2, h3) {
+  color: var(--river);
+  box-shadow: -4px 0 #48a498;
+  padding-inline-start: 10px;
+}
 .writing-entry-actions a { display: inline-block; padding-block: 6px; }
 .article-body p { font-size: 1.075rem; line-height: 1.84; }
 .article-byline time { color: var(--muted); font-weight: 500; font-size: .95rem; }
@@ -86,5 +107,7 @@ html[lang="ne"] :is(.writing-entry p, .pub-summary-row > p) { line-height: 1.78;
   html[lang="en"] .writing-entry-actions .read-separator { display: none; }
   html[lang="en"] .writing-entry-actions { gap: 0 20px; }
   .pub-actions { gap: 6px; }
-  .writing-entry-copy h3, .publication-card h2 { font-size: 1.17rem; }
+  .writing-entry-copy h3, .publication-card h2, .technical-reports .publication-card h3 { font-size: 1.17rem; }
+  .technical-reports .pub-visual { height: auto; min-height: 0; }
+  .technical-reports .pub-visual .pub-icon, .technical-reports .pub-visual::after { display: none; }
 }
