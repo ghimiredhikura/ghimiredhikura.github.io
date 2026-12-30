@@ -653,7 +653,6 @@ const renderPublicationCard = (publication) => {
       </details>`
     : "";
 
-  const heading = publication.type === "preprint" ? "h3" : "h2";
   return `
     <article class="publication-card" data-topic="${escapeHtml(publication.topic)}" data-type="${escapeHtml(publication.type)}">
       <div class="pub-visual">
@@ -661,7 +660,7 @@ const renderPublicationCard = (publication) => {
         ${visual}
       </div>
       <div class="pub-body">
-        <${heading}>${escapeHtml(localizedTitle)}</${heading}>
+        <h3>${escapeHtml(localizedTitle)}</h3>
         ${isNepali && localizedTitle !== publication.title ? `<p class="pub-original-title" lang="en">${escapeHtml(publication.title)}</p>` : ""}
         <div class="pub-summary-row">
           <p>${escapeHtml(summary)}</p>
@@ -852,7 +851,6 @@ if (search && typeFilter && publicationList && additionalPapers) {
   const cards = [...publicationList.querySelectorAll(".publication-card")];
   const archive = [...additionalPapers.querySelectorAll(".other-pub-list > li")];
   const reports = reportList ? [...reportList.querySelectorAll(".publication-card")] : [];
-  const reportJump = document.querySelector("[data-report-jump]");
   const count = document.querySelector("[data-publication-count]");
   const empty = document.querySelector("[data-publication-empty]");
   const normalizeSearch = (text) =>
@@ -878,8 +876,44 @@ if (search && typeFilter && publicationList && additionalPapers) {
     const label = String(index + 1).padStart(2, "0");
     number.className = "publication-number";
     number.textContent = isNepali ? nepaliDigits(label) : label;
-    element.querySelector(".pub-body h2, .other-pub-head").prepend(number);
+    element.querySelector(".pub-body h3, .other-pub-head").prepend(number);
   });
+
+  // Group each list independently. Read the venue, never a year in the paper title.
+  const yearGroups = [];
+  function groupByYear(papers, container) {
+    const isArchive = container.matches("ul");
+    const years = new Map();
+    for (const paper of papers) {
+      const venue = paper.querySelector(".pub-meta, .other-pub-meta").textContent;
+      const year = normalizeSearch(venue).match(/\b(?:19|20)\d{2}\b/)?.[0];
+      if (!years.has(year)) years.set(year, []);
+      years.get(year).push(paper);
+    }
+    const sections = document.createDocumentFragment();
+    for (const [year, items] of years) {
+      const section = document.createElement("section");
+      section.className = "publication-year";
+      const heading = document.createElement(isArchive ? "h3" : "h2");
+      heading.className = "year-divider";
+      heading.textContent = year
+        ? (isNepali ? nepaliDigits(year) : year)
+        : (isNepali ? "अन्य" : "Other");
+      const total = document.createElement("span");
+      heading.append(total);
+      section.append(heading);
+      const list = isArchive ? container.cloneNode(false) : section;
+      list.append(...items);
+      if (isArchive) section.append(list);
+      sections.append(section);
+      yearGroups.push({ section, items, total });
+    }
+    if (isArchive) container.replaceWith(sections);
+    else container.replaceChildren(sections);
+  }
+  groupByYear(cards, publicationList);
+  groupByYear(archive, additionalPapers.querySelector(".other-pub-list"));
+
   const clear = document.querySelector("[data-clear-filters]");
   const topicNames = Array.from(filterButtons, (button) => button.dataset.filter);
   const typeNames = Array.from(typeFilter.options, (option) => option.value);
@@ -901,6 +935,11 @@ if (search && typeFilter && publicationList && additionalPapers) {
         (selectedType !== "all" && type !== selectedType) ||
         !words.every((word) => searchText.includes(word));
     });
+    for (const { section, items, total } of yearGroups) {
+      const n = items.filter(item => !item.hidden).length;
+      section.hidden = n === 0;
+      total.textContent = isNepali ? `${nepaliDigits(n)} शोधपत्र` : `${n} ${n === 1 ? "paper" : "papers"}`;
+    }
     const visibleCards = cards.filter((card) => !card.hidden).length;
     const visibleArchive = archive.filter((paper) => !paper.hidden).length;
     const visiblePapers = visibleCards + visibleArchive;
@@ -908,7 +947,6 @@ if (search && typeFilter && publicationList && additionalPapers) {
     publicationList.hidden = visibleCards === 0;
     additionalPapers.hidden = visibleArchive === 0;
     if (technicalReports) technicalReports.hidden = visibleReports === 0;
-    if (reportJump) reportJump.hidden = visibleReports === 0;
     const paperCount = isNepali
       ? `${visiblePapers === totalPapers ? "" : `${nepaliDigits(totalPapers)} मध्ये `}${nepaliDigits(visiblePapers)} शोधपत्र`
       : `${visiblePapers === totalPapers ? visiblePapers : `${visiblePapers} of ${totalPapers}`} papers`;
