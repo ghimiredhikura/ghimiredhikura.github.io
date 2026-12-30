@@ -234,9 +234,14 @@ html[lang="en"] .home-topics {
 
 .home-page .page-sections a { min-height: 48px; }
 
-@media (min-width: 481px) {
-  .home-page .prune-feature-visual { grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr); }
-  .home-page .prune-feature-main { grid-area: 1 / 2 / span 2; }
+.home-page .prune-feature-visual {
+  grid-template: auto auto / minmax(0, 1fr) minmax(0, 1.14fr);
+}
+.home-page .prune-feature-main { grid-area: 1 / 2 / span 2; }
+
+@media (max-width: 480px) {
+  .home-page .prune-feature-visual { grid-template: auto / minmax(0, 1fr); }
+  .home-page .prune-feature-main { grid-area: auto; }
 }
 
 .home-page .research-venue {
@@ -260,6 +265,7 @@ html[lang="en"] .home-topics {
   align-items: center;
   background: #fff;
 }
+.home-feature-figure img { height: auto; }
 
 .laasp-result {
   display: grid;
